@@ -192,41 +192,39 @@
     transition: none;
   }
 }
-  
+
 /* LeiBox interaction adaptations. See NOTICE.md. */
-[data-ui-page] { --ei-blue:#1f5fbf; --ei-motion:cubic-bezier(.2,.8,.2,1); }
-[data-ui-page] :is(button,a,input,select,summary):focus-visible {outline:3px solid #6d9dde;outline-offset:3px}
-[data-ui-page=shell] .switcher {position:relative;isolation:isolate;padding:5px;gap:6px;border-radius:12px;background:#edf2f8}
-[data-ui-page=shell] .switcher button {position:relative;z-index:1;border-radius:8px;transition:color 160ms,box-shadow 160ms,transform 160ms;background:rgba(255,255,255,.64)}
-[data-ui-page=shell] .switcher button[aria-selected=true] {color:white;background:transparent;border-color:transparent;box-shadow:none}
-.ei-nav-indicator {position:absolute;left:0;top:0;z-index:0;border-radius:8px;background:linear-gradient(145deg,#286bce,#1b55af);box-shadow:0 3px 9px #1f5fbf26,inset 0 1px #ffffff2b;pointer-events:none;transition:transform 320ms var(--ei-motion),width 320ms var(--ei-motion),height 320ms var(--ei-motion)}
+[data-ui-page] { --ei-blue:#1d55a5; --ei-motion:cubic-bezier(.2,.8,.2,1); }
+[data-ui-page] :is(button,a,input,select,summary):focus-visible {outline:2px solid #4a81ce;outline-offset:3px}
+[data-ui-page=shell] .switcher {position:relative;isolation:isolate}
+[data-ui-page=shell] .switcher button {z-index:1;transition:border-color 160ms,transform 160ms var(--ei-motion)}
+.ei-nav-indicator {position:absolute;left:0;top:0;z-index:2;width:24px;height:2px;border-radius:2px;background:#8bb6f4;pointer-events:none;transition:transform 280ms var(--ei-motion)}
 [data-ui-page=shell] .switcher button:active {transform:scale(.97)}
 [data-ui-page] :is(.detail-button,.type-shortcuts button,.actions button,[data-copy-target],#back-overview) {transition:box-shadow 180ms,border-color 180ms,transform 180ms}
 [data-ui-page] :is(.detail-button,.type-shortcuts button,[data-copy-target],#back-overview):active {transform:translateY(1px) scale(.985)}
 @media(hover:hover) and (pointer:fine){
- [data-ui-page] :is(.job-card,.event,.tool-entry) {transition:border-color 200ms,box-shadow 200ms,transform 200ms}
- [data-ui-page] :is(.job-card,.event,.tool-entry):hover {transform:translateY(-2px);border-color:#95b5df;box-shadow:0 9px 25px #183b6610,0 1px 3px #183b6609}
- [data-ui-page="public-exams.html"] main li a {transition:background 180ms,color 180ms,padding 180ms}
- [data-ui-page="public-exams.html"] main li a:hover {padding-left:12px;padding-right:12px}
+ [data-ui-page] :is(.job-card,.event,.tool-entry) {transition:background-color 200ms,border-color 200ms,box-shadow 200ms}
+ [data-ui-page] :is(.job-card,.event,.tool-entry):hover {border-color:#95b5df;box-shadow:0 6px 18px #183b6610}
+ [data-ui-page="public-exams.html"] main li a {transition:background-color 180ms,color 180ms}
  [data-ui-page="public-exams.html"] .arrow {transition:transform 180ms}
  [data-ui-page="public-exams.html"] a:hover .arrow {transform:translate(2px,-2px)}
 }
 [data-ui-page] :is(.job-card,.event,.tool-entry):focus-within {border-color:#95b5df}
 [data-ui-page] :is(.event,.job-card) {opacity:1!important}
-[data-ui-page] dialog[open] {animation:ei-dialog-in 220ms var(--ei-motion)}
-@keyframes ei-dialog-in {from {opacity:.92;transform:translateY(7px)} to {opacity:1;transform:none}}
-.ei-reading-progress {position:fixed;z-index:9;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#8ebce9,#1f5fbf);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.ei-backtop {position:fixed!important;z-index:8;right:22px;bottom:22px;--button-font-size:12px;--button-padding-x:1.1em;--button-padding-y:.9em;--button-surface-start:#fcfdff;--button-surface-end:#e2ebf7;--button-text-start:#183f79;--button-text-end:#245aa8;--button-press-scale:.97;--button-hover-text-scale:1}
-.ei-backtop[hidden],.ei-copy-toast[hidden] {display:none!important}
+[data-ui-page] dialog[open] {animation:ei-dialog-in 200ms var(--ei-motion)}
+@keyframes ei-dialog-in {from {opacity:.95;transform:translateY(5px)} to {opacity:1;transform:none}}
+.ei-reading-progress {position:fixed;z-index:9;top:0;left:0;width:100%;height:2px;background:#4a81ce;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.ei-backtop {position:fixed!important;z-index:8;right:20px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:44px;height:44px;--button-font-size:16px;--button-padding-x:0;--button-padding-y:0;--button-surface-start:#fcfdff;--button-surface-end:#e2ebf7;--button-text-start:#183f79;--button-text-end:#245aa8;--button-press-scale:.97;--button-hover-text-scale:1}
+.ei-backtop .button-inner {display:grid;place-items:center;height:44px}
+.ei-backtop[hidden] {display:none!important}
 .ei-backtop .button-inner span {font-family:"Microsoft YaHei",sans-serif!important;letter-spacing:0!important;font-weight:600!important}
-.ei-copy-toast {position:fixed;z-index:12;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;border:1px solid #c9ded2;border-radius:12px;background:#f4fcf7;color:#196b40;box-shadow:0 8px 32px #15472b1a;font:600 14px/1.5 "Microsoft YaHei",sans-serif;white-space:nowrap;pointer-events:none}
 [data-ui-page] .ei-copy-done {border-color:#58a778!important;box-shadow:0 0 0 3px #58a7781a}
 [data-ui-page="interview.html"] body {padding-bottom:84px}
 .ei-reader {position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:min(580px,calc(100% - 32px));padding:8px;border:1px solid #cbd9e9;border-radius:14px;background:rgba(255,255,255,.97);box-shadow:0 8px 32px #183b6620;z-index:10;font:14px/1.5 "Microsoft YaHei",sans-serif;color:#20344f}
-.ei-reader button {flex:none;border:1px solid #d7e2ee;border-radius:8px;background:#f5f8fc;color:#214e89;font:inherit;min-width:40px;min-height:40px;padding:8px;cursor:pointer}
+.ei-reader button {flex:none;border:1px solid #d7e2ee;border-radius:8px;background:#f5f8fc;color:#214e89;font:inherit;min-width:44px;min-height:44px;padding:8px;cursor:pointer}
 .ei-reader button:disabled {opacity:.4;cursor:default}
 .ei-reader-current {min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [data-ui-page="interview.html"] #toc-groups a[aria-current=location] {color:#1f5fbf;font-weight:700;background:#edf4fe;box-shadow:0 0 0 4px #edf4fe;border-radius:3px}
 [data-ui-page="interview.html"] .ei-backtop {bottom:90px}
-@media(max-width:600px){.ei-backtop{right:14px;bottom:16px}.ei-reader{gap:6px;bottom:10px;font-size:12px}.ei-reader button{min-width:36px;padding:7px}.ei-copy-toast{bottom:76px;max-width:calc(100% - 24px);white-space:normal;text-align:center}}
+@media(max-width:600px){.ei-backtop{right:14px}.ei-reader{gap:6px;bottom:calc(10px + env(safe-area-inset-bottom,0px));font-size:12px}.ei-reader button{padding:7px}}
 @media(prefers-reduced-motion:reduce){[data-ui-page] *,[data-ui-page] *::before,[data-ui-page] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

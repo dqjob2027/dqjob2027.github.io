@@ -32,7 +32,6 @@ svg text{user-select:none;-webkit-user-select:none;pointer-events:none}
 .brand{padding-bottom:3px}
 .brand h1{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:2px;color:#e8ebf3}
 .brand h1 em{font-style:normal;color:var(--gold2)}
-.brand h1 span{font-family:var(--sans);font-size:10px;color:#5f677b;letter-spacing:.6px;margin-left:8px;vertical-align:2px}
 .brand .sub{font-size:11px;color:var(--mut);margin-top:4px;letter-spacing:.5px}
 .row1 .right{margin-left:auto;display:flex;gap:8px;padding-bottom:4px}
 
@@ -51,9 +50,10 @@ svg text{user-select:none;-webkit-user-select:none;pointer-events:none}
 select.btn{appearance:none;padding-right:20px;background-image:linear-gradient(45deg,transparent 50%,#798296 50%),linear-gradient(135deg,#798296 50%,transparent 50%);
   background-position:calc(100% - 11px) 11px,calc(100% - 7px) 11px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--txt2);cursor:pointer;user-select:none}
-.chk input{display:none}
+.chk input{position:absolute;width:1px;height:1px;opacity:0}
 .chk b{width:13px;height:13px;border-radius:2px;border:1px solid rgba(255,255,255,.28);
   background:rgba(255,255,255,.05);display:inline-block;position:relative;transition:.15s}
+.chk input:focus-visible+b{outline:2px solid var(--gold2);outline-offset:2px}
 .chk input:checked+b{background:var(--blue);border-color:var(--blue)}
 .chk input:checked+b::after{content:"";position:absolute;left:4px;top:1px;width:3px;height:7px;
   border:1.6px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
@@ -63,6 +63,7 @@ select.btn{appearance:none;padding-right:20px;background-image:linear-gradient(4
 .tabs button{height:26px;padding:0 13px;border:0;background:transparent;color:var(--txt2);
   font-size:12px;cursor:pointer;font-family:var(--sans);transition:.16s}
 .tabs button+button{border-left:1px solid var(--line)}
+.tabs button:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
 .tabs button.on{background:rgba(201,162,39,.18);color:var(--gold2);font-weight:600}
 .tabs button i{font-style:normal;font-size:9.5px;color:#7a8194;margin-left:4px;
   font-variant-numeric:tabular-nums}
@@ -205,8 +206,6 @@ select.btn{appearance:none;padding-right:20px;background-image:linear-gradient(4
 .card.gold .ctag{color:var(--gold2)}
 .cdate{display:flex;align-items:center;gap:8px;font-size:12px;color:#cdd4e2;
   font-variant-numeric:tabular-nums;margin-bottom:5px}
-.cdate .pill{font-size:9.5px;color:#8a92a6;border:1px solid rgba(255,255,255,.16);
-  border-radius:99px;padding:1px 7px;letter-spacing:.4px}
 .ctitle{font-family:var(--serif);font-size:19px;font-weight:600;color:#f2f5fb;line-height:1.4;
   letter-spacing:.4px;margin-bottom:7px}
 .cdesc{font-size:12.5px;line-height:1.8;color:#aeb6c8;text-align:justify}
@@ -298,7 +297,6 @@ select.btn{appearance:none;padding-right:20px;background-image:linear-gradient(4
   #hud{position:sticky;top:0;z-index:40;padding:8px 12px 7px}
   #bigYear{font-size:30px;min-width:80px}
   .brand h1{font-size:12.5px;letter-spacing:1px}
-  .brand h1 span{display:none}
   .brand .sub{font-size:10px;margin-top:3px}
   .row1 .right{display:none}
   .row2{gap:8px;margin-top:7px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none}
@@ -366,6 +364,10 @@ body.ipad #hint{font-size:11px;letter-spacing:.2px}
   body.ipad .ptitle{font-size:27px}
   body.ipad #bigYear{font-size:34px}
 }
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body class="ipad">
@@ -383,7 +385,7 @@ body.ipad #hint{font-size:11px;letter-spacing:.2px}
     <div class="row1">
       <div id="bigYear">1840</div>
       <div class="brand">
-        <h1>史纲 <em>·</em> 毛中特 时间轴<span>v1.0 · 考点联动版</span></h1>
+        <h1>史纲 <em>·</em> 毛中特 <em>·</em> 马原 时间轴</h1>
         <div class="sub" id="subline">上编 · 旧民主主义革命时期（1840—1919）</div>
       </div>
       <div class="right">
@@ -392,10 +394,10 @@ body.ipad #hint{font-size:11px;letter-spacing:.2px}
     </div>
     <div class="row2">
       <div class="grp">
-        <button class="btn nav" id="btnPrev" title="上一个考点（←）">‹</button>
+        <button class="btn nav" id="btnPrev" aria-label="上一个考点" title="上一个考点（←）">‹</button>
         <button class="btn" id="btnPlay"><i>▶</i><span>播放</span></button>
-        <button class="btn nav" id="btnNext" title="下一个考点（→）">›</button>
-        <select class="btn" id="selSpeed">
+        <button class="btn nav" id="btnNext" aria-label="下一个考点" title="下一个考点（→）">›</button>
+        <select class="btn" id="selSpeed" aria-label="播放速度">
           <option value="0.5">0.5X</option>
           <option value="1" selected>1X</option>
           <option value="2">2X</option>
@@ -415,8 +417,8 @@ body.ipad #hint{font-size:11px;letter-spacing:.2px}
         <button data-tr="马原">马原</button>
       </div></div>
       <div class="grp"><div class="srch" id="srch">
-        <span class="ico">⌕</span>
-        <input id="q" type="search" placeholder="搜索事件 / 地点 / 年份" autocomplete="off" enterkeyhint="search">
+        <span class="ico" aria-hidden="true">⌕</span>
+        <input id="q" type="search" aria-label="搜索事件、地点或年份" placeholder="搜索事件 / 地点 / 年份" autocomplete="off" enterkeyhint="search">
         <button id="qgo" type="button">搜索</button>
       </div></div>
     </div>
@@ -467,7 +469,7 @@ body.ipad #hint{font-size:11px;letter-spacing:.2px}
       <div class="card" style="margin-top:10px">
         <div class="in">
           <div class="ctag">事件定位</div>
-          <div class="cdate"><span id="cDate">1856年10月23日</span><span class="pill">时间轴</span></div>
+          <div class="cdate"><span id="cDate">1856年10月23日</span></div>
           <div class="ctitle" id="cTitle">第二次鸦片战争</div>
           <div class="cdesc" id="cDesc"></div>
         </div>
@@ -492,9 +494,9 @@ body.ipad #hint{font-size:11px;letter-spacing:.2px}
       </div>
     </div>
     <div id="zoom">
-      <button id="zin">＋</button>
-      <button id="zout">－</button>
-      <button id="zrst" class="r">复位</button>
+      <button id="zin" aria-label="放大地图">＋</button>
+      <button id="zout" aria-label="缩小地图">－</button>
+      <button id="zrst" class="r" aria-label="重置地图缩放">复位</button>
     </div>
   </main>
 

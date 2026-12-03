@@ -7,14 +7,14 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5f7fb;
+      --paper: #f3f6fa;
       --surface: #ffffff;
       --surface-2: #eef4f8;
-      --ink: #182231;
+      --ink: #17263b;
       --muted: #5d6b7d;
-      --line: #d7e0ea;
+      --line: #dbe4ee;
       --line-strong: #b8c7d8;
-      --blue: #1f5fbf;
+      --blue: #1d55a5;
       --cyan: #087ea4;
       --green: #157a55;
       --amber: #af6e12;
@@ -34,11 +34,7 @@
     body {
       margin: 0;
       font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-      background:
-        linear-gradient(90deg, rgba(31, 95, 191, 0.06) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(8, 126, 164, 0.05) 1px, transparent 1px),
-        var(--paper);
-      background-size: 34px 34px;
+      background: var(--paper);
       color: var(--ink);
       line-height: 1.55;
     }
@@ -55,7 +51,7 @@
     }
 
     .page-shell {
-      min-height: 100vh;
+      min-height: 100dvh;
     }
 
     .band {
@@ -117,11 +113,7 @@
     }
 
     .hero {
-      padding: 30px 0 24px;
-    }
-
-    .hero-layout {
-      max-width: 900px;
+      padding: 30px 0 14px;
     }
 
     .title-row {
@@ -133,9 +125,9 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(28px, 4.6vw, 52px);
-      line-height: 1.08;
-      letter-spacing: 0;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.16;
+      letter-spacing: -.035em;
       white-space: nowrap;
     }
 
@@ -176,29 +168,31 @@
       outline: none;
     }
 
-    .log-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 22px;
-      background: rgba(24, 34, 49, 0.42);
-    }
-
-    .log-modal-backdrop[hidden] {
-      display: none;
-    }
-
     .log-modal {
-      width: min(720px, calc(100vw - 28px));
-      max-height: min(78vh, 720px);
+      width: min(720px, calc(100% - 24px));
+      max-height: min(84dvh, 720px);
+      margin: auto;
+      padding: 0;
       overflow: auto;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
+      overscroll-behavior: contain;
+      border: 1px solid var(--line);
+      border-radius: 16px;
       background: var(--surface);
+      color: var(--ink);
       box-shadow: var(--shadow);
+    }
+
+    .log-modal::backdrop {
+      background: rgba(23, 38, 59, .46);
+    }
+
+    .log-modal[open] {
+      animation: log-open 190ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    @keyframes log-open {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .log-modal-head {
@@ -221,8 +215,8 @@
     }
 
     .log-close {
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--line);
       border-radius: 50%;
       background: #fff;
@@ -288,13 +282,6 @@
       color: var(--green);
     }
 
-    .log-foot {
-      margin: 0;
-      padding: 0 18px 18px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
     .board-switch {
       display: inline-flex;
       margin-top: 16px;
@@ -324,19 +311,12 @@
       box-shadow: 0 2px 8px rgba(31, 95, 191, 0.2);
     }
 
-    .lead {
-      max-width: 820px;
-      margin: 14px 0 0;
-      color: #344054;
-      font-size: 17px;
-    }
-
     main {
-      padding: 24px 0 54px;
+      padding: 0 0 48px;
     }
 
     .section {
-      margin-top: 24px;
+      margin-top: 8px;
     }
 
     .section-head {
@@ -353,18 +333,11 @@
       letter-spacing: 0;
     }
 
-    .section-subtitle {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
     .filter-panel {
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.94);
       border-radius: var(--radius);
       padding: 14px;
-      box-shadow: var(--shadow);
     }
 
     .filter-group {
@@ -372,10 +345,27 @@
       gap: 8px;
     }
 
-    .filter-group + .filter-grid,
-    .filter-grid + .filter-group,
-    .filter-group + .filter-group {
+    .filter-choices {
+      margin-top: 10px;
+    }
+
+    .filter-choices > summary {
+      background: var(--surface-2);
+    }
+
+    .filter-choices-body {
+      padding: 12px 0 0;
+    }
+
+    .filter-choices-body > .filter-group + .filter-group {
       margin-top: 12px;
+    }
+
+    .filter-selection {
+      margin-inline-start: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
     }
 
     .filter-label {
@@ -430,7 +420,7 @@
       background: #fff;
       color: #344054;
       border-radius: 999px;
-      min-height: 34px;
+      min-height: 40px;
       padding: 0 12px;
       cursor: pointer;
       transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
@@ -451,15 +441,48 @@
     }
 
     .platform-search {
-      margin-top: 22px;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
     }
 
-    .platform-search-head {
-      margin-bottom: 12px;
+    :is(.platform-search, .hero-notice, .filter-choices, .job-details) > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      list-style: none;
     }
 
-    .platform-search-head h2 {
-      font-size: 19px;
+    :is(.platform-search, .hero-notice, .filter-choices, .job-details) > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    :is(.platform-search, .hero-notice, .filter-choices, .job-details) > summary::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      margin: 0 3px 3px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+      transition: transform 160ms ease;
+    }
+
+    :is(.platform-search, .hero-notice, .filter-choices, .job-details)[open] > summary::after {
+      transform: translateY(3px) rotate(225deg);
+    }
+
+    .platform-search .platform-grid {
+      padding: 0 12px 12px;
     }
 
     .platform-grid {
@@ -481,13 +504,6 @@
       margin: 0 0 4px;
       font-size: 16px;
       letter-spacing: 0;
-    }
-
-    .platform-card p {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.55;
     }
 
     .platform-links {
@@ -551,7 +567,6 @@
       border-radius: var(--radius);
       padding: 16px;
       background: var(--surface);
-      box-shadow: 0 10px 26px rgba(24, 34, 49, 0.06);
       min-width: 0;
     }
 
@@ -564,19 +579,21 @@
 
     .company-name {
       margin: 0;
-      font-size: 20px;
-      line-height: 1.28;
-      letter-spacing: 0;
-      color: var(--ink);
-      font-weight: 800;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 650;
+      overflow-wrap: anywhere;
     }
 
     .job-card .job-title {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.35;
+      margin: 4px 0 0;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 750;
+      line-height: 1.4;
+      letter-spacing: -.015em;
+      overflow-wrap: anywhere;
     }
 
     .status {
@@ -591,10 +608,10 @@
       text-align: center;
     }
 
-    .status.open { background: var(--green); }
-    .status.verify { background: var(--amber); }
-    .status.watch { background: var(--cyan); }
-    .status.closed { background: var(--red); }
+    .status.open { color: #0d6141; background: #e6f5ee; }
+    .status.verify { color: #79440a; background: #fdf2dd; }
+    .status.watch { color: #14546e; background: #e8f2f8; }
+    .status.closed { color: #73352e; background: #faeeeb; }
 
     .meta-row,
     .tag-row {
@@ -670,7 +687,7 @@
     .action {
       border: 1px solid var(--line-strong);
       border-radius: var(--radius);
-      min-height: 38px;
+      min-height: 44px;
       padding: 0 12px;
       display: inline-flex;
       align-items: center;
@@ -689,7 +706,8 @@
     }
 
     .empty {
-      border: 1px dashed var(--line-strong);
+      grid-column: 1 / -1;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 34px;
       background: rgba(255, 255, 255, 0.86);
@@ -697,31 +715,55 @@
       text-align: center;
     }
 
-    .notice-panel {
-      border: 1px solid #f2c98a;
-      background: #fff8eb;
-      border-radius: var(--radius);
-      padding: 16px;
-      color: #634008;
+    .hero-notice {
+      width: fit-content;
+      max-width: 100%;
+      margin-top: 8px;
     }
 
-    .notice-panel h2 {
-      font-size: 19px;
+    .hero-notice[open] {
+      border: 1px solid #ead8b9;
+      background: #fff9ed;
     }
+
+    .hero-notice > summary { justify-content: flex-start; }
 
     .notice-list {
-      margin: 10px 0 0;
-      padding-left: 20px;
+      margin: 0;
+      padding: 0 16px 12px 32px;
+      color: #634008;
+      font-size: 14px;
     }
 
-    .notice-list li {
-      margin: 6px 0;
+    .notice-list li + li { margin-top: 5px; }
+
+    .job-details {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
-    .hero-notice {
-      margin-top: 18px;
-      max-width: 820px;
-      box-shadow: none;
+    .job-details > summary { padding-inline: 0; }
+
+    .job-detail-body {
+      display: grid;
+      gap: 10px;
+      padding-bottom: 14px;
+    }
+
+    :is(.filter-chip, .action, .log-button, .log-close, summary):focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    :is(.action, .log-button, summary) {
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    :is(.action, .log-button, summary):active { transform: translateY(1px); }
+
+    @media (hover: hover) {
+      :is(.action:not(.primary), summary):hover { background: var(--surface-2); }
+      .action.primary[href]:hover { background: #174782; }
     }
 
     .toast {
@@ -787,9 +829,16 @@
         font-size: 34px;
       }
 
-      .job-grid,
-      .filter-grid {
+      .job-grid {
         grid-template-columns: 1fr;
+      }
+
+      .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filter-grid > .search {
+        grid-column: 1 / -1;
       }
 
       .platform-grid {
@@ -805,7 +854,6 @@
       .topbar,
       .title-row,
       .section-head,
-      .result-head,
       .job-top {
         align-items: stretch;
         flex-direction: column;
@@ -816,13 +864,12 @@
       }
 
       h1 {
-        font-size: 18px;
+        font-size: 28px;
       }
 
       .major-card,
       .job-card,
-      .filter-panel,
-      .notice-panel {
+      .filter-panel {
         padding: 13px;
       }
 
@@ -834,62 +881,53 @@
         grid-template-columns: 1fr;
       }
     }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      :is(.action, .log-button, .filter-chip, .toast, summary, summary::after) { transition: none; }
+      :is(.action, .log-button, summary):active { transform: none; }
+      .log-modal[open] { animation: none; }
+    }
   </style>
 </head>
 <body>
   <div class="page-shell">
     <header class="wrap hero">
-      <div class="hero-layout">
-        <div>
-          <div class="title-row">
-            <h1>2027届就业机会</h1>
-            <div class="update-tools">
-              <span class="update-date">更新日期：2026年12月3日</span>
-              <button class="log-button" type="button" data-log-open aria-haspopup="dialog">更新日志</button>
-            </div>
-          </div>
-          <nav class="board-switch" aria-label="招聘活动与就业实习机会切换">
-            <a href="./events/">招聘活动</a>
-            <a class="active" href="./jobs.html" aria-current="page">找工作</a>
-            <a href="./">找实习</a>
-          </nav>
-          <p class="lead">面向六个本科专业及新一代电子信息技术（含量子技术等）、交通运输工程、电气工程三个研究生专业，全国岗位均可浏览。</p>
-          <section class="notice-panel hero-notice" aria-labelledby="noticeTitle">
-            <h2 id="noticeTitle">投递提醒</h2>
-            <ul class="notice-list">
-              <li>2027 届秋招岗位将陆续开放，投递前请确认毕业年份、工作城市和岗位时效。</li>
-              <li>凡要求缴纳培训费、押金、服装费、体检费或承诺“包录用”的信息，都不要相信。</li>
-            </ul>
-          </section>
+      <div class="title-row">
+        <h1>2027届就业机会</h1>
+        <div class="update-tools">
+          <span class="update-date">更新日期：2026年12月3日</span>
+          <button class="log-button" type="button" data-log-open aria-haspopup="dialog">更新日志</button>
         </div>
       </div>
+      <nav class="board-switch" aria-label="招聘活动与就业实习机会切换">
+        <a href="./events/">招聘活动</a>
+        <a class="active" href="./jobs.html" aria-current="page">找工作</a>
+        <a href="./">找实习</a>
+      </nav>
+      <details class="hero-notice">
+        <summary><span aria-hidden="true">ⓘ</span> 投递提醒</summary>
+        <ul class="notice-list">
+          <li>2027 届秋招岗位将陆续开放，投递前请确认毕业年份、工作城市和岗位时效。</li>
+          <li>凡要求缴纳培训费、押金、服装费、体检费或承诺“包录用”的信息，都不要相信。</li>
+        </ul>
+      </details>
     </header>
-    <div class="log-modal-backdrop" data-log-modal hidden>
-      <section class="log-modal" role="dialog" aria-modal="true" aria-labelledby="logTitle">
-        <div class="log-modal-head">
-          <h2 id="logTitle">历史更新日志</h2>
-          <button class="log-close" type="button" data-log-close aria-label="关闭更新日志">×</button>
-        </div>
-        <div class="log-list" id="updateLogList"></div>
-        <p class="log-foot">仅记录本站上线后的主要新增卡片和入口维护，岗位状态仍以企业页面为准。</p>
-      </section>
-    </div>
+    <dialog class="log-modal" data-log-modal aria-labelledby="logTitle">
+      <div class="log-modal-head">
+        <h2 id="logTitle">更新日志</h2>
+        <button class="log-close" type="button" data-log-close autofocus aria-label="关闭更新日志">×</button>
+      </div>
+      <div class="log-list" id="updateLogList"></div>
+    </dialog>
     <main class="wrap">
       <section class="section" aria-labelledby="filterTitle">
         <div class="section-head">
-          <div>
-            <h2 id="filterTitle">筛选岗位</h2>
-            <p class="section-subtitle">可按专业、城市、岗位状态、专业方向和关键词筛选。通信工程同学也可投递“电子类、电子信息类、嵌入式相关”岗位。</p>
-          </div>
+          <h2 id="filterTitle">筛选岗位</h2>
         </div>
 
         <div class="filter-panel">
-          <div class="filter-group">
-            <div class="filter-label">专业</div>
-            <div class="chip-row" id="majorChips"></div>
-          </div>
           <div class="filter-grid">
-            <input class="search" id="searchInput" type="search" placeholder="搜索企业、岗位、专业要求或工作内容">
+            <input class="search" id="searchInput" type="search" aria-label="搜索岗位" placeholder="企业、岗位或专业关键词">
             <select id="citySelect" aria-label="城市筛选">
               <option value="all">全部城市</option>
             </select>
@@ -901,21 +939,28 @@
               <option value="已截止仅参考">已截止仅参考</option>
             </select>
           </div>
-          <div class="filter-group">
-            <div class="filter-label">专业方向</div>
-            <div class="chip-row" id="directionChips"></div>
-          </div>
+          <details class="filter-choices">
+            <summary>
+              <span>专业与方向 <span class="filter-selection" id="filterSelection" hidden></span></span>
+            </summary>
+            <div class="filter-choices-body">
+              <div class="filter-group">
+                <div class="filter-label">专业</div>
+                <div class="chip-row" id="majorChips"></div>
+              </div>
+              <div class="filter-group">
+                <div class="filter-label">专业方向</div>
+                <div class="chip-row" id="directionChips"></div>
+              </div>
+            </div>
+          </details>
         </div>
 
-        <section class="platform-search" aria-labelledby="platformSearchTitle">
-          <div class="platform-search-head">
-            <h2 id="platformSearchTitle">五大招聘平台实时检索</h2>
-            <p class="section-subtitle">九个专业的链接均为全国搜索。打开平台后建议切换为“最新发布”，并核对招聘届别与工作城市。</p>
-          </div>
+        <details class="platform-search">
+          <summary>招聘平台检索</summary>
           <div class="platform-grid">
             <article class="platform-card" style="--platform-color: #00a76f;">
               <h3>BOSS直聘</h3>
-              <p>九专业 · 全国搜索</p>
               <div class="platform-links">
                 <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BA%94%E5%B1%8A%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
                 <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E9%80%9A%E4%BF%A1%E5%BA%94%E5%B1%8A%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
@@ -928,7 +973,6 @@
 
             <article class="platform-card" style="--platform-color: #e5484d;">
               <h3>前程无忧 51JOB</h3>
-              <p>九专业 · 全国搜索</p>
               <div class="platform-links">
                 <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
                 <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E9%80%9A%E4%BF%A1%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
@@ -941,7 +985,6 @@
 
             <article class="platform-card" style="--platform-color: #2563eb;">
               <h3>智联招聘</h3>
-              <p>九专业 · 全国搜索</p>
               <div class="platform-links">
                 <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
                 <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E9%80%9A%E4%BF%A1%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
@@ -954,7 +997,6 @@
 
             <article class="platform-card" style="--platform-color: #f08c00;">
               <h3>猎聘</h3>
-              <p>九专业 · 全国搜索</p>
               <div class="platform-links">
                 <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%B7%9E%20%E5%B5%8C%E5%85%A5%E5%BC%8F%20%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
                 <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%BB%BA%20%E9%80%9A%E4%BF%A1%20%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
@@ -967,7 +1009,6 @@
 
             <article class="platform-card" style="--platform-color: #7c3aed;">
               <h3>实习僧</h3>
-              <p>九专业 · 全国搜索</p>
               <div class="platform-links">
                 <a class="platform-link" href="https://www.shixiseng.com/campus?keyword=%E7%A6%8F%E5%B7%9E%E5%B5%8C%E5%85%A5%E5%BC%8F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
                 <a class="platform-link" href="https://www.shixiseng.com/campus?keyword=%E7%A6%8F%E5%BB%BA%E9%80%9A%E4%BF%A1" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
@@ -978,10 +1019,10 @@
               </div>
             </article>
           </div>
-        </section>
+        </details>
 
         <div class="result-head">
-          <span id="resultCount">正在加载岗位</span>
+          <span id="resultCount" role="status">正在加载岗位</span>
           <button class="action" id="resetButton" type="button">清空筛选</button>
         </div>
 
@@ -992,13 +1033,13 @@
 
     <footer>
       <div class="wrap footer-content">
-        <span>信息来源包括企业官网、校招官网、学校就业网，以及 BOSS直聘、前程无忧51JOB、智联招聘、猎聘、实习僧等平台公开页面。页面为年级就业信息整理用途，最近检索日期为 2026-10-30。</span>
+        <span>信息来源包括企业官网、高校就业网及招聘平台。</span>
         <span class="visit-counter" aria-live="polite">访问次数：<strong class="visit-count-value" id="visitCount">统计中</strong></span>
       </div>
     </footer>
   </div>
 
-  <div class="toast" id="toast">已复制投递链接</div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script>
     const majors = [
@@ -21271,6 +21312,7 @@
 
     const majorChips = document.getElementById("majorChips");
     const directionChips = document.getElementById("directionChips");
+    const filterSelection = document.getElementById("filterSelection");
     const jobList = document.getElementById("jobList");
     const resultCount = document.getElementById("resultCount");
     const searchInput = document.getElementById("searchInput");
@@ -21294,7 +21336,7 @@
         const count = major.id === "all" ? jobs.length : jobs.filter(job => job.majors.includes(major.id)).length;
         const active = state.major === major.id ? " active" : "";
         return `
-          <button class="filter-chip${active}" type="button" data-major="${major.id}">
+          <button class="filter-chip${active}" type="button" data-major="${major.id}" aria-pressed="${state.major === major.id}">
             ${major.label}<span class="chip-count">${count}</span>
           </button>
         `;
@@ -21303,7 +21345,9 @@
       majorChips.querySelectorAll("[data-major]").forEach(button => {
         button.addEventListener("click", () => {
           state.major = button.dataset.major;
+          const hadFocus = document.activeElement === button;
           render();
+          if (hadFocus) majorChips.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
         });
       });
     }
@@ -21313,13 +21357,15 @@
       directionChips.innerHTML = chips.map(direction => {
         const label = direction === "all" ? "全部方向" : direction;
         const active = state.direction === direction ? " active" : "";
-        return `<button class="filter-chip${active}" type="button" data-direction="${direction}">${label}</button>`;
+        return `<button class="filter-chip${active}" type="button" data-direction="${direction}" aria-pressed="${state.direction === direction}">${label}</button>`;
       }).join("");
 
       directionChips.querySelectorAll("[data-direction]").forEach(button => {
         button.addEventListener("click", () => {
           state.direction = button.dataset.direction;
+          const hadFocus = document.activeElement === button;
           render();
+          if (hadFocus) directionChips.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
         });
       });
     }
@@ -21361,10 +21407,10 @@
 
     function renderJobs() {
       const filtered = sortJobs(jobs.filter(jobMatches));
-      resultCount.textContent = `当前显示 ${filtered.length} 条岗位，共 ${jobs.length} 条`;
+      resultCount.textContent = `显示 ${filtered.length} / ${jobs.length} 个岗位`;
 
       if (!filtered.length) {
-        jobList.innerHTML = `<div class="empty">没有匹配的岗位。可以清空筛选，或换一个专业方向试试。</div>`;
+        jobList.innerHTML = `<div class="empty">没有匹配的岗位</div>`;
         return;
       }
 
@@ -21387,16 +21433,21 @@
             ${job.majors.map(major => `<span class="fit-tag major">${major}</span>`).join("")}
           </div>
 
-          <div class="field"><strong>企业简介</strong><p>${job.intro}</p></div>
           <div class="field"><strong>需求专业</strong><p>${job.requirements}</p></div>
-          <div class="field"><strong>工作内容</strong><p>${job.content}</p></div>
           ${job.duration ? `<div class="field"><strong>招聘批次</strong><p>${job.duration}</p></div>` : ""}
           ${job.benefits ? `<div class="field"><strong>薪资福利</strong><p>${job.benefits}</p></div>` : ""}
           ${job.note ? `<div class="field"><strong>投递说明</strong><p>${job.note}</p></div>` : ""}
-          <div class="field"><strong>推荐理由</strong><p>${job.reason}</p></div>
+          <details class="job-details">
+            <summary>岗位详情</summary>
+            <div class="job-detail-body">
+              <div class="field"><strong>企业简介</strong><p>${job.intro}</p></div>
+              <div class="field"><strong>工作内容</strong><p>${job.content}</p></div>
+              <div class="field"><strong>推荐理由</strong><p>${job.reason}</p></div>
+            </div>
+          </details>
 
           <div class="link-box">
-            <div class="url">${job.displayUrl || job.url}</div>
+            ${job.displayUrl && job.displayUrl !== job.url ? `<div class="url">${job.displayUrl}</div>` : ""}
             <div class="button-row">
               <a class="action primary" href="${job.url}" target="_blank" rel="noopener">${job.actionLabel || "打开投递页"}</a>
               <button class="action" type="button" data-copy="${job.copyValue || job.url}">${job.copyLabel || "复制网址"}</button>
@@ -21449,17 +21500,13 @@
     }
 
     function openUpdateLog() {
-      if (!logModal) return;
-      logModal.hidden = false;
+      if (!logModal || logModal.open) return;
+      logModal.showModal();
       document.body.style.overflow = "hidden";
-      logCloseButton?.focus();
     }
 
     function closeUpdateLog() {
-      if (!logModal) return;
-      logModal.hidden = true;
-      document.body.style.overflow = "";
-      logOpenButton?.focus();
+      logModal?.close();
     }
 
     async function updateVisitCount() {
@@ -21511,6 +21558,10 @@
     function render() {
       renderMajorChips();
       renderDirectionChips();
+      const selectedMajor = state.major === "all" ? "" : state.major;
+      const selectedDirection = state.direction === "all" ? "" : state.direction;
+      filterSelection.textContent = [selectedMajor, selectedDirection].filter(Boolean).join(" · ");
+      filterSelection.hidden = !filterSelection.textContent;
       renderJobs();
     }
 
@@ -21534,8 +21585,9 @@
     logModal?.addEventListener("click", event => {
       if (event.target === logModal) closeUpdateLog();
     });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && logModal && !logModal.hidden) closeUpdateLog();
+    logModal?.addEventListener("close", () => {
+      document.body.style.overflow = "";
+      logOpenButton?.focus();
     });
     resetButton.addEventListener("click", () => {
       state.major = "all";

@@ -16,8 +16,7 @@ function navigation() {
   function position() {
     const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
     if (!selected) return;
-    indicator.style.transform = `translate(${selected.offsetLeft}px,${selected.offsetTop}px)`;
-    indicator.style.width = selected.offsetWidth + 'px'; indicator.style.height = selected.offsetHeight + 'px';
+    indicator.style.transform = `translate(${selected.offsetLeft + (selected.offsetWidth - 24) / 2}px,${selected.offsetTop + selected.offsetHeight - 5}px)`;
   }
   new ResizeObserver(position).observe(rail);
   new MutationObserver(position).observe(rail, {subtree: true, attributes: true, attributeFilter: ['aria-selected']});
@@ -29,7 +28,14 @@ function navigation() {
     else if (event.key === 'Home') next = 0;
     else if (event.key === 'End') next = tabs.length - 1;
     else return;
-    event.preventDefault(); tabs[next].focus();
+    event.preventDefault();
+    tabs.forEach((tab, tabIndex) => { tab.tabIndex = tabIndex === next ? 0 : -1; });
+    tabs[next].focus();
+  });
+  rail.addEventListener('focusout', event => {
+    if (!rail.contains(event.relatedTarget)) {
+      tabs.forEach(tab => { tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1; });
+    }
   });
   const frame = document.querySelector('#content');
   function enhance() {
@@ -37,7 +43,7 @@ function navigation() {
     const link = doc.createElement('link'); link.rel = 'stylesheet'; link.href = styleURL;
     const script = doc.createElement('script'); script.type = 'module'; script.src = scriptURL; script.dataset.eiInteractions = '';
     doc.head.append(link, script);
-    animate(frame, [{opacity: .92, transform: 'translateY(5px)'}, {opacity: 1, transform: 'none'}]);
+    animate(frame, [{opacity: .96}, {opacity: 1}], 180);
   }
   frame.addEventListener('load', enhance); enhance(); position();
 }
@@ -49,7 +55,7 @@ function pageInteractions() {
   const top = document.createElement('button'); top.type = 'button'; top.className = 'tactile-button ei-backtop'; top.hidden = true;
   top.setAttribute('aria-label', '返回页面顶部');
   // Original LeiBox tactile surface structure, recoloured to the calendar's blue.
-  top.innerHTML = '<span class="button-outer"><span class="button-inner"><span>↑ 返回顶部</span></span></span>';
+  top.innerHTML = '<span class="button-outer" aria-hidden="true"><span class="button-inner"><span>↑</span></span></span>';
   top.addEventListener('click', () => window.scrollTo({top: 0, behavior: reduced.matches ? 'instant' : 'smooth'}));
   document.body.append(progress, top);
   let frame = 0;
@@ -64,20 +70,16 @@ function pageInteractions() {
   const resize = new ResizeObserver(request); resize.observe(document.body);
   window.addEventListener('pagehide', () => {resize.disconnect(); cancelAnimationFrame(frame);}, {once: true});
 
-  // Keep the existing copy success/failure message as the authoritative result.
-  const toast = document.createElement('div'); toast.className = 'ei-copy-toast'; toast.setAttribute('aria-hidden', 'true'); toast.hidden = true;
-  document.body.append(toast); let toastTimer;
   for (const button of document.querySelectorAll('[data-copy-status]')) {
     const status = document.getElementById(button.dataset.copyStatus); if (!status) continue;
     new MutationObserver(() => {
       const success = /已复制|复制成功/.test(status.textContent) && !/失败/.test(status.textContent);
       button.classList.toggle('ei-copy-done', success);
-      if (success) { clearTimeout(toastTimer); toast.textContent = '✓ 已复制，可粘贴使用'; toast.hidden = false; toastTimer = setTimeout(() => {toast.hidden = true;}, 2400); }
     }).observe(status, {childList: true, subtree: true, characterData: true});
   }
   document.addEventListener('click', event => {
     const entry = event.target.closest('[data-tool-target]');
-    if (entry) requestAnimationFrame(() => animate(document.getElementById(entry.dataset.toolTarget), [{opacity: .9, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], 260));
+    if (entry) requestAnimationFrame(() => animate(document.getElementById(entry.dataset.toolTarget), [{opacity: .96, transform: 'translateY(4px)'}, {opacity: 1, transform: 'none'}], 200));
   });
 
   let reader, anchors = [], links = [], active = -1;
@@ -98,7 +100,10 @@ function pageInteractions() {
     let left = 0, right = anchors.length - 1, current = 0;
     while (left <= right) { const mid = (left + right) >> 1; if (anchors[mid].getBoundingClientRect().top <= 48) {current = mid; left = mid + 1;} else right = mid - 1; }
     if (active === current) return; active = current;
-    reader.querySelector('.ei-reader-current').textContent = `${active + 1} / ${anchors.length} · ${links[active].textContent}`;
+    const label = `${active + 1} / ${anchors.length} · ${links[active]?.textContent ?? ''}`;
+    const currentLabel = reader.querySelector('.ei-reader-current');
+    currentLabel.textContent = label;
+    currentLabel.title = label;
     reader.querySelector('[data-reader=previous]').disabled = active === 0;
     reader.querySelector('[data-reader=next]').disabled = active === anchors.length - 1;
     links.forEach((link, index) => index === active ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));

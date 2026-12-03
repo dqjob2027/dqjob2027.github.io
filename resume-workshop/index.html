@@ -16,7 +16,7 @@
       <span class="logo">📄 简历工坊</span>
       <span class="divider"></span>
       <span id="resume-title" class="resume-title"></span>
-      <select id="resume-select" class="resume-select" title="切换简历"></select>
+      <select id="resume-select" class="resume-select" aria-label="切换简历"></select>
     </div>
     <div class="topbar-right">
       <span id="wc-badge" class="wc-badge" title="当前简历总字数"></span>
@@ -33,12 +33,11 @@
 
   <div class="app-body">
     <aside class="sidebar">
-      <div class="sidebar-label">功能模块</div>
-      <nav id="module-nav" class="module-nav"></nav>
+      <nav id="module-nav" class="module-nav" aria-label="简历编辑模块"></nav>
       <div class="sidebar-footer">
-        <label class="switch" title="实时预览开关">
+        <label class="switch">
           <input type="checkbox" id="preview-switch" checked>
-          <span class="switch-slider"></span>
+          <span class="switch-slider" aria-hidden="true"></span>
           <span class="switch-text">实时预览</span>
         </label>
       </div>
@@ -46,9 +45,9 @@
 
     <main id="editor" class="editor-pane"></main>
 
-    <aside id="preview-pane" class="preview-pane">
+    <aside id="preview-pane" class="preview-pane" aria-label="简历预览">
       <div class="preview-toolbar">
-        <span>👁️ 实时预览（修改后自动更新）</span>
+        <span>简历预览</span>
       </div>
       <div id="preview-scroll" class="preview-scroll">
         <div id="resume-page" class="resume-page"></div>

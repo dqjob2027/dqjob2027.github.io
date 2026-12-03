@@ -1,4 +1,4 @@
-import { sections, readState, unread, markRead, extractJobs, jobItem } from './new-items-core.mjs';
+import { sections, chinaDay, readState, unread, markRead, extractJobs, jobItem } from './new-items-core.mjs';
 
 const frame = document.querySelector('#content');
 const labels = { events: '招聘活动', jobs: '找工作', internships: '找实习' };
@@ -26,7 +26,7 @@ const badges = Object.fromEntries(sections.map(key => {
 const dialog = document.createElement('dialog');
 dialog.className = 'new-items-dialog'; dialog.id = 'new-items-dialog';
 dialog.setAttribute('aria-labelledby', 'new-items-title'); dialog.setAttribute('aria-describedby', 'new-items-hint');
-dialog.innerHTML = '<div class="new-items-head"><div><p>本次新增</p><h2 id="new-items-title"></h2></div><button type="button" class="new-items-close" aria-label="关闭新增提醒">关闭</button></div><p id="new-items-hint">点击一条信息可查看具体内容。关闭后，该栏目的本次提醒会标为已读。</p><div class="new-items-list"></div><div class="new-items-foot"><button type="button">我知道了</button></div>';
+dialog.innerHTML = '<div class="new-items-head"><h2 id="new-items-title" tabindex="-1"></h2><button type="button" class="new-items-close" aria-label="关闭新增提醒并标为已读">×</button></div><div class="new-items-list"></div><div class="new-items-foot"><p id="new-items-hint">关闭后，本批提醒将标为已读。</p><button type="button">标为已读</button></div>';
 document.body.append(dialog);
 function positionDialog() { dialog.style.setProperty('--new-items-top', `${Math.ceil(document.querySelector('.site-nav').getBoundingClientRect().bottom) + 12}px`); }
 window.addEventListener('resize', positionDialog);
@@ -47,23 +47,29 @@ function showNew() {
   if (!items.length) return;
   shown = { key, items };
   const total = document.createElement('span'); total.className = 'new-items-total'; total.textContent = `新增${items.length}${key === 'events' ? '场' : '条'}`;
-  dialog.querySelector('h2').replaceChildren(document.createTextNode(`${labels[key]} · `), total);
+  const titleHeading = dialog.querySelector('h2');
+  titleHeading.replaceChildren(document.createTextNode(labels[key]), total);
   const list = dialog.querySelector('.new-items-list'); list.replaceChildren();
+  const today = chinaDay();
+  const showDates = items.some(item => item.addedDate !== today);
   let day = '';
   for (const item of items) {
-    if (item.addedDate !== day) {
+    if (showDates && item.addedDate !== day) {
       day = item.addedDate;
-      const heading = document.createElement('h3'); heading.textContent = `${day} 新增`; list.append(heading);
+      const heading = document.createElement('h3'); heading.textContent = day; list.append(heading);
     }
     const row = document.createElement('button'); row.type = 'button'; row.className = 'new-item';
     const title = document.createElement('strong'); title.textContent = item.company ? `${item.company} · ${item.title}` : item.title;
-    const meta = document.createElement('span'); meta.textContent = item.meta || '';
-    const action = document.createElement('span'); action.className = 'new-item-action'; action.textContent = key === 'events' ? '查看活动 →' : '查看岗位 →';
-    row.append(title, meta, action);
+    row.append(title);
+    if (item.meta) {
+      const meta = document.createElement('span'); meta.textContent = item.meta;
+      row.append(meta);
+    }
     row.addEventListener('click', () => { pending = { key, item }; dialog.close(); });
     list.append(row);
   }
   list.scrollTop = 0; positionDialog(); dialog.showModal();
+  titleHeading.focus({ preventScroll: true });
 }
 function locate({ key, item }) {
   if (key === 'events') {

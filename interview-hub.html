@@ -7,38 +7,33 @@
   <link rel="stylesheet" href="./visit-counter.css">
   <script defer src="./visit-counter.js"></script>
   <style>
-    :root{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:#17202c;background:#f8fafc}
-    *{box-sizing:border-box}body{margin:0}main{width:min(1100px,100%);margin:auto;padding:32px 28px 64px}
-    .page-heading{margin-bottom:22px}h1{margin:0;font-size:clamp(30px,4vw,40px);line-height:1.25;letter-spacing:-.035em}
-    .lead{margin:10px 0 0;color:#596579;font-size:14px;line-height:1.8}
+    :root{--ink:#17263b;--muted:#526176;--accent:#1d55a5;--line:#dbe4ee;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f3f6fa}
+    *{box-sizing:border-box}body{margin:0}main{width:min(1100px,100%);margin:auto;padding:40px 28px 64px}
+    .page-heading{margin-bottom:24px}h1{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-.03em}
     .tool-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .tool-entry{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px 22px;border:1px solid #c9d5e5;border-radius:10px;background:#fff;color:#17202c;text-decoration:none;transition:border-color .18s,background .18s,transform .18s}
-    .tool-entry:hover{border-color:#1f5fbf;background:#f3f7fe}.tool-entry:active{transform:translateY(1px)}
-    .tool-entry:focus-visible{outline:3px solid rgba(31,95,191,.28);outline-offset:3px}
+    .tool-entry{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;min-height:106px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;text-decoration:none;transition:border-color .18s,background .18s,box-shadow .2s,transform .18s cubic-bezier(.2,.8,.2,1)}
+    .tool-entry:active{transform:translateY(1px)}.tool-entry:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     .entry-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .entry-title{font-size:18px;font-weight:700;line-height:1.45}.entry-arrow{color:#1f5fbf;font-size:21px}
-    .entry-description{color:#596579;font-size:14px;line-height:1.6}
-    .entry-action{align-self:flex-end;margin-top:auto;color:#1f5fbf;font-size:12px;font-weight:600}
-    @media(max-width:600px){main{padding:22px 16px 44px}.page-heading{margin-bottom:18px}h1{font-size:28px}.lead{margin-top:6px;font-size:12px}.tool-overview{gap:9px}.tool-entry{gap:6px;padding:12px}.entry-title{font-size:14px}.entry-description{font-size:12px;line-height:1.5}.entry-action{align-self:flex-start;font-size:11px}.entry-arrow{display:none}}
-    @media(prefers-reduced-motion:reduce){.tool-entry{transition:none}}
+    .entry-title{font-size:19px;font-weight:750;line-height:1.4}.entry-arrow{color:var(--accent);font-size:21px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+    .entry-description{color:var(--muted);font-size:14px;line-height:1.55}
+    @media(hover:hover) and (pointer:fine){.tool-entry:hover{border-color:#97b5dd;background:#f8fbff;box-shadow:0 8px 22px #1d55a510}.tool-entry:hover .entry-arrow{transform:translateX(3px)}}
+    @media(max-width:600px){main{padding:28px 16px 48px}.page-heading{margin-bottom:18px}.tool-overview{grid-template-columns:1fr;gap:9px}.tool-entry{min-height:78px;gap:4px;padding:12px 15px}.entry-title{font-size:17px}}
+    @media(prefers-reduced-motion:reduce){.tool-entry,.entry-arrow{transition:none}.tool-entry:active,.tool-entry:hover .entry-arrow{transform:none}}
   </style>
 </head>
 <body>
   <main>
     <header class="page-heading">
       <h1>面试</h1>
-      <p class="lead">查阅高频面试题，练习无领导小组讨论。</p>
     </header>
     <nav class="tool-overview" aria-label="面试模块">
       <a class="tool-entry" href="./interview.html">
         <span class="entry-heading"><span class="entry-title">面试100问</span><span class="entry-arrow" aria-hidden="true">→</span></span>
-        <span class="entry-description">按目录查看高频面试题，支持在线阅读和 PDF 下载。</span>
-        <span class="entry-action">查看题库</span>
+        <span class="entry-description">高频面试题 · 在线阅读与 PDF</span>
       </a>
       <a class="tool-entry" href="./interview-group.html">
         <span class="entry-heading"><span class="entry-title">无领导小组面试</span><span class="entry-arrow" aria-hidden="true">→</span></span>
-        <span class="entry-description">从个人陈述、自由讨论到小组汇报，掌握每个环节怎么做。</span>
-        <span class="entry-action">查看实战技巧</span>
+        <span class="entry-description">个人陈述、自由讨论与小组汇报</span>
       </a>
     </nav>
   </main>
