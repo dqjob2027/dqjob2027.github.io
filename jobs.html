@@ -241,46 +241,31 @@
     .log-entry {
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 13px;
       background: #fbfdff;
     }
 
     .log-date {
-      margin: 0 0 10px;
+      min-height: 44px;
+      padding: 11px 13px;
       color: var(--ink);
       font-weight: 850;
+      cursor: pointer;
     }
 
     .log-items {
       display: grid;
       gap: 8px;
       margin: 0;
-      padding: 0;
+      padding: 0 13px 12px;
       list-style: none;
     }
 
     .log-item {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 8px;
-      align-items: start;
       color: #344054;
       font-size: 14px;
     }
 
-    .log-kind {
-      border-radius: 999px;
-      padding: 2px 7px;
-      background: #eef4ff;
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .log-kind.work {
-      background: #ecfdf3;
-      color: var(--green);
-    }
+    .log-item p { margin: 2px 0 0; }
 
     .board-switch {
       display: inline-flex;
@@ -587,7 +572,7 @@
     }
 
     .job-card .job-title {
-      margin: 4px 0 0;
+      margin: 0 0 3px;
       color: var(--ink);
       font-size: 19px;
       font-weight: 750;
@@ -598,6 +583,7 @@
 
     .status {
       flex: 0 0 auto;
+      align-self: flex-start;
       border-radius: 999px;
       padding: 5px 9px;
       color: #fff;
@@ -613,40 +599,21 @@
     .status.watch { color: #14546e; background: #e8f2f8; }
     .status.closed { color: #73352e; background: #faeeeb; }
 
-    .meta-row,
-    .tag-row {
+    .meta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
     }
 
-    .meta,
-    .fit-tag {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px 8px;
-      background: #fbfdff;
-      color: #344054;
-      font-size: 12px;
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    .fit-tag.major {
-      border-color: #c8ddff;
-      background: #eef5ff;
-      color: #174ea6;
-      font-weight: 700;
-    }
-
-    .job-card p {
+    .job-card .field p {
       margin: 0;
       color: #344054;
       font-size: 14px;
-    }
-
-    .job-card .source {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
     }
 
     .field {
@@ -655,7 +622,7 @@
       overflow-wrap: anywhere;
     }
 
-    .field strong {
+    .field > strong {
       color: var(--ink);
       font-size: 13px;
     }
@@ -749,6 +716,8 @@
       gap: 10px;
       padding-bottom: 14px;
     }
+
+    .job-card .field-copy p + p { margin-top: 5px; }
 
     :is(.filter-chip, .action, .log-button, .log-close, summary):focus-visible {
       outline: 2px solid var(--blue);
@@ -902,12 +871,12 @@
       <nav class="board-switch" aria-label="招聘活动与就业实习机会切换">
         <a href="./events/">招聘活动</a>
         <a class="active" href="./jobs.html" aria-current="page">找工作</a>
-        <a href="./">找实习</a>
+        <a href="./internships.html">找实习</a>
       </nav>
       <details class="hero-notice">
         <summary><span aria-hidden="true">ⓘ</span> 投递提醒</summary>
         <ul class="notice-list">
-          <li>2027 届秋招岗位将陆续开放，投递前请确认毕业年份、工作城市和岗位时效。</li>
+          <li>投递前核对毕业届别与岗位开放状态。</li>
           <li>凡要求缴纳培训费、押金、服装费、体检费或承诺“包录用”的信息，都不要相信。</li>
         </ul>
       </details>
@@ -933,10 +902,10 @@
             </select>
             <select id="statusSelect" aria-label="岗位状态筛选">
               <option value="all">全部状态</option>
-              <option value="正在投递">正在投递</option>
-              <option value="投递时请确认招聘时效性">投递时请确认招聘时效性</option>
+              <option value="正在投递">可投递</option>
+              <option value="投递时请确认招聘时效性">开放待确认</option>
               <option value="关注补录">关注补录</option>
-              <option value="已截止仅参考">已截止仅参考</option>
+              <option value="已截止仅参考">已截止</option>
             </select>
           </div>
           <details class="filter-choices">
@@ -5596,18 +5565,18 @@
                 "电气调试"
         ],
         "intro": "企业在高校就业网本场公告、关联职位及官方附件发布了4项与本页专业匹配的就业岗位。活动资料未单独提供完整企业业务简介，详情可查看原招聘简章。",
-        "requirements": "按11月18日最新本场逐岗表：制程质量管理技术员明确本科，学院匹配电子信息工程、微电子科学与工程、电气工程及其自动化、电气工程与智能控制，另要求CET4、Office及数据分析基础；电芯工艺技术员在学院专业中仅列电气工程及其自动化，相关实习和技术管理意愿优先；电气技术员列电子信息工程、电气工程及其自动化、建筑电气与智能化、电气工程与智能控制，卡面本科、正文大专及以上，电力/电气或机电背景及厂房运维经验优先，需PLC、变频器及弱电维护基础；暖通技术员在学院专业中列建筑电气与智能化、电气工程与智能控制，正文另有暖通/制冷及维修经验条件，须向企业确认。最新四岗表未列通信，不沿用旧方向推断，也不扩展至硕士。",
+        "requirements": "<strong>制程质量管理技术员</strong> · 本科。电子信息工程、微电子科学与工程、电气工程及其自动化、电气工程与智能控制。需英语四级、Office 及数据分析基础。<br><strong>电芯工艺技术员</strong> · 学院专业中列电气工程及其自动化。相关实习经历、愿从事技术管理者优先。<br><strong>电气技术员</strong> · 电子信息工程、电气工程及其自动化、建筑电气与智能化、电气工程与智能控制。职位卡为本科，正文为大专及以上，须确认学历要求。电力、电气或机电背景及厂房运维经验优先，需 PLC、变频器及弱电维护基础。<br><strong>暖通技术员</strong> · 学院专业中列建筑电气与智能化、电气工程与智能控制。正文另有暖通或制冷及维修经验条件，部分原文无法辨认，须向企业确认。<br>本场四岗专业表未列通信工程。",
         "content": "1. 制程质量管理技术员（15人）；工作地点：福建省福鼎市。具体职责见对应招聘简章。<br>2. 电芯工艺技术员（14人）；工作地点：福建省福鼎市。具体职责见对应招聘简章。<br>3. 电气技术员（3人）；工作地点：福建省福鼎市。具体职责见对应招聘简章。<br>4. 暖通技术员（3人）；工作地点：福建省福鼎市。具体职责见对应招聘简章。",
-        "note": "招聘活动来源：<br><a href=\"https://fjut.jysd.com/teachin/view/id/214071\" target=\"_blank\" rel=\"noopener\">2026-11-30 宁德时代（福鼎）新能源科技有限公司</a><br>高校就业网本场公告、关联职位及官方附件（2026年11月10日核对）<br>活动补充岗位均须另行确认招聘时效性；宣讲/招聘会日期不是报名截止日期。活动已结束不代表岗位仍开放，报名期限、届别、专业、学历及投递渠道请逐岗确认。卡片专业标签为各岗位匹配专业的合并，不代表全部岗位接受全部专业。明确不限专业的岗位并非专业技术岗。<br>2026年11月18日采用本场最新已审核四个关联职位资料，逐岗专业与薪资以新表替换旧方向匹配；标签是各岗专业合并，并非所有岗位接受所有标签。暖通部分原文字体异常，未宣称完整资格无疑义。",
+        "note": "",
         "reason": "将招聘活动中的具体就业岗位纳入专业筛选，保留逐岗学历、地点、待遇及来源。",
-        "source": "高校就业网本场公告、关联职位及官方附件招聘活动已审核岗位数据；补充核对日期2026-11-10；2026-11-18同步本场最新审核四岗专业、人数、条件及工资数值，保留原新增日期",
+        "source": "福建理工大学就业网公告、关联职位及附件（11月18日更新）",
         "url": "https://fjut.jysd.com/teachin/view/id/214071",
         "actionLabel": "查看招聘简章",
-        "benefits": "11月18日本场四个关联职位均列8000至9000，未标币种及计薪周期，不补为月薪；不再沿用旧卡8000至10000数值。未公布各岗每日工时和食宿。",
+        "benefits": "四个岗位均列 8000–9000（币种、计薪周期未注明）。每日工时及食宿未公布。",
         "eventSourceIds": [
                 "fjut-214071"
         ],
-        "duration": "未单列具体毕业届次和投递截止，2027届签约安排须与HR确认。最新本场11月30日为宣讲、12月1日为面试，不是报名截止。"
+        "duration": "11月30日宣讲，12月1日面试。投递截止及毕业届次未公布，2027届签约安排请向企业确认。"
 },
       {
         "addedDate": "2026-11-10",
@@ -21328,6 +21297,52 @@
     const logModal = document.querySelector("[data-log-modal]");
     const logCloseButton = document.querySelector("[data-log-close]");
     const updateLogList = document.getElementById("updateLogList");
+    const statusLabels = {
+      "正在投递": "可投递",
+      "投递时请确认招聘时效性": "开放待确认",
+      "已截止仅参考": "已截止"
+    };
+
+    function applicantCopy(text = "") {
+      return text
+        .replace(/^招聘活动来源：<br>/, "")
+        .replace(/(?:<br>)?活动补充岗位均须另行确认招聘时效性；宣讲\/招聘会日期不是报名截止日期。活动已结束不代表岗位仍开放，报名期限、届别、专业、学历及投递渠道请逐岗确认。卡片专业标签为各岗位匹配专业的合并，不代表全部岗位接受全部专业。明确不限专业的岗位并非专业技术岗。/g, "")
+        .replace(/最终资格[和及]剩余名额以具体(?:职位|岗位)审核为准。/g, "")
+        .replace(/按具体岗位确认专业、学历及开放情况。/g, "")
+        .replace(/本次直接请求返回412，可能需在浏览器中打开，不代表已截止。/g, "请在浏览器打开招聘页，投递状态待确认。")
+        .replace(/本次自动访问官方页面未加载正文，报名以浏览器实显为准；未把受限当作停止招录。/g, "")
+        .replace(/本站新增日期不等于企业发布日期。/g, "")
+        .replace(/(?:就业|实习)(?:页共|卡片总数)\d+张(?:，同日新增按录入顺序排列)?。/g, "")
+        .replace(/(?:按此顺序|依次)(?=新增)/g, "")
+        .replace(/活动日期不当作招聘截止日，同日新增继续按录入顺序。/g, "")
+        .replace(/招聘活动已审核岗位数据；补充核对日期\d{4}-\d{2}-\d{2}/g, "")
+        .replace(/2026-11-07：银行招聘主站本次网络读取失败，主按钮改为福州分行同批次官方学校公告；网申、岗位开放情况以公告内银行渠道为准，未认定原站永久失效。/g, "请通过公告所列银行渠道确认岗位是否开放并投递。")
+        .replace(/2026-11-14：HTTP直连失败，独立浏览器能打开入口或部分列表\/元数据，但未取得完整当前任职条件；页面空列表不等同岗位明确截止。保留历史条件和原入口，投递前须确认。/g, "请在投递前确认最新任职条件及岗位是否开放。")
+        .replace(/2026-11-1[56]入口说明：直接请求异常；独立浏览器(?:仅能读到门户或部分职位名称|可读到招聘列表或职位片段)，未完整核实本卡具体岗位全部条件，不能据门户可访问认定仍可投。/g, "")
+        .replace(/2026-10-26原学校入口统一跳转403禁止访问，已改用同企业同届替代资料；这是入口维护，不代表招聘恢复或延长。具体投递渠道及报名时效按新页面核实。/g, "请在招聘简章确认投递渠道和时效。")
+        .replace(/【官方入口当前访问异常】11月18日直接请求返回HTTP 412，独立浏览器未载出正文，暂不能确认网申页面可正常使用；不将访问异常等同公告失效。/g, "官方网申入口可用性待确认。")
+        .replace(/^(?:\d{4}-\d{2}-\d{2}|\d{1,2}月\d{1,2}日)(?:整理用户下载的福大就业创业HTML\/Markdown及招聘海报|读取用户下载的福大就业创业正文及海报|使用EgoLite打开用户提供的福大就业创业原文，读取正文及招聘海报)；原文发布于?/g, "福大就业创业，原文发布于")
+        .replace(/[，；]\s*(?:链接|实时详情|实时)?(?:复核|核对|检索)日期\s*\d{4}-\d{2}-\d{2}/g, "")
+        .replace(/^undefined(?=<br>|$)/, "")
+        .replace(/^[、；。\s]+|[；\s]+$/g, "");
+    }
+
+    function renderField(label, value) {
+      const paragraphs = value ? [...new Set(value.split(/<br\s*\/?>/i).map(part => part.trim()).filter(Boolean))] : [];
+      if (!paragraphs.length) return "";
+      const content = paragraphs.map(part => `<p>${part.replace(/^(\d+\.\s[^：；。<]+)([：；])/, "<b>$1</b>$2")}</p>`).join("");
+      return `<div class="field"><strong>${label}</strong><div class="field-copy">${content}</div></div>`;
+    }
+
+    function applyLabel(job, fallback) {
+      if (job.statusClass === "closed") return job.url?.startsWith("mailto:") ? "原投递邮箱（已截止）" : "查看历史岗位";
+      return ({
+        "查看招聘简章与投递方式": "查看招聘简章",
+        "查看招聘原文与投递方式": "查看招聘原文",
+        "查看招聘原文与投递指引": "查看招聘原文",
+        "查看已下线岗位（仅参考）": "查看历史岗位"
+      })[job.actionLabel] || job.actionLabel || fallback;
+    }
 
     function renderMajorChips() {
       const chips = [{ id: "all", label: "全部专业" }, ...majors.map(major => ({ id: major.id, label: major.id }))];
@@ -21407,55 +21422,63 @@
 
     function renderJobs() {
       const filtered = sortJobs(jobs.filter(jobMatches));
-      resultCount.textContent = `显示 ${filtered.length} / ${jobs.length} 个岗位`;
+      resultCount.textContent = `${filtered.length} 个岗位`;
 
       if (!filtered.length) {
         jobList.innerHTML = `<div class="empty">没有匹配的岗位</div>`;
         return;
       }
 
-      jobList.innerHTML = filtered.map(job => `
+      jobList.innerHTML = filtered.map(job => {
+        const note = applicantCopy(job.note);
+        const location = [...new Set([job.city, job.district].filter(Boolean))].join(" · ");
+        const intro = /与本页专业匹配的就业岗位。活动资料未单独提供完整企业业务简介，详情可查看原招聘简章。$/.test(job.intro) ? "" : job.intro;
+        const grouped = /^1\. /.test(job.requirements);
+        const fromEvent = job.note?.startsWith("招聘活动来源：<br>");
+        const boardingFee = "【自费项目】确定上船工作需考取船员海事证书；海事证书培训费、英语强化培训、出国安全强化培训由个人承担，金额未公布。投递及付款前须向企业书面确认费用明细、合同、退款条件和实际登船安排";
+        const chargesForBoarding = job.requirements.includes(boardingFee);
+        const requirements = chargesForBoarding ? job.requirements.replaceAll("、" + boardingFee, "") : job.requirements;
+        return `
         <article class="job-card">
           <div class="job-top">
             <div>
-              <h3 class="company-name">${job.company}</h3>
-              <p class="job-title">${job.title}</p>
+              <h3 class="job-title">${job.title}</h3>
+              <p class="company-name">${job.company}</p>
             </div>
-            <span class="status ${job.statusClass}">${job.status}</span>
+            <span class="status ${job.statusClass}">${statusLabels[job.status] || job.status}</span>
           </div>
 
           <div class="meta-row">
-            <span class="meta">${job.city ? `${job.city} · ` : ""}${job.district}</span>
-            ${job.directions.map(direction => `<span class="meta">${direction}</span>`).join("")}
+            ${location ? `<span class="meta">${location}</span>` : ""}
           </div>
 
-          <div class="tag-row">
-            ${job.majors.map(major => `<span class="fit-tag major">${major}</span>`).join("")}
-          </div>
-
-          <div class="field"><strong>需求专业</strong><p>${job.requirements}</p></div>
-          ${job.duration ? `<div class="field"><strong>招聘批次</strong><p>${job.duration}</p></div>` : ""}
-          ${job.benefits ? `<div class="field"><strong>薪资福利</strong><p>${job.benefits}</p></div>` : ""}
-          ${job.note ? `<div class="field"><strong>投递说明</strong><p>${job.note}</p></div>` : ""}
+          ${renderField("招聘安排", job.duration)}
+          ${chargesForBoarding ? renderField("登船需自费培训", boardingFee.replace("【自费项目】", "")) : ""}
+          ${grouped ? "" : renderField("岗位要求", requirements)}
+          ${grouped ? "" : renderField("薪资福利", job.benefits)}
+          ${fromEvent ? "" : renderField("投递说明", note)}
           <details class="job-details">
-            <summary>岗位详情</summary>
+            <summary>${grouped ? "各岗位要求与待遇" : "岗位详情"}</summary>
             <div class="job-detail-body">
-              <div class="field"><strong>企业简介</strong><p>${job.intro}</p></div>
-              <div class="field"><strong>工作内容</strong><p>${job.content}</p></div>
-              <div class="field"><strong>推荐理由</strong><p>${job.reason}</p></div>
+              ${grouped ? renderField("岗位要求", requirements) : ""}
+              ${grouped ? renderField("薪资福利", job.benefits) : ""}
+              ${renderField("工作内容", job.content.replaceAll("具体职责见对应招聘简章。", ""))}
+              ${renderField("企业简介", intro)}
+              ${fromEvent ? renderField("招聘公告", note) : ""}
+              ${renderField("来源", applicantCopy(job.source))}
             </div>
           </details>
 
           <div class="link-box">
             ${job.displayUrl && job.displayUrl !== job.url ? `<div class="url">${job.displayUrl}</div>` : ""}
             <div class="button-row">
-              <a class="action primary" href="${job.url}" target="_blank" rel="noopener">${job.actionLabel || "打开投递页"}</a>
+              <a class="action primary" href="${job.url}" target="_blank" rel="noopener">${applyLabel(job, "打开投递页")}</a>
               <button class="action" type="button" data-copy="${job.copyValue || job.url}">${job.copyLabel || "复制网址"}</button>
             </div>
-            <p class="source">${job.source}</p>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
 
       jobList.querySelectorAll("[data-copy]").forEach(button => {
         button.addEventListener("click", () => copyUrl(button.dataset.copy));
@@ -21465,9 +21488,9 @@
     async function copyUrl(url) {
       try {
         await navigator.clipboard.writeText(url);
-        showToast("已复制投递链接");
+        showToast("已复制");
       } catch (error) {
-        window.prompt("请复制报名链接", url);
+        window.prompt("请手动复制", url);
       }
     }
 
@@ -21480,22 +21503,20 @@
     }
     function renderUpdateLogs() {
       if (!updateLogList) return;
-      const hiddenKinds = new Set(["检索", "核查", "维护", "状态", "链接"]);
       const visibleLogs = updateLogs.map(entry => ({
-        ...entry, items: entry.items.filter(item => !hiddenKinds.has(item.kind))
+        ...entry, items: entry.items.filter(item => item.kind === "就业")
       })).filter(entry => entry.items.length);
-      updateLogList.innerHTML = visibleLogs.map(entry => `
-        <article class="log-entry">
-          <p class="log-date">${entry.date}</p>
+      updateLogList.innerHTML = visibleLogs.map((entry, index) => `
+        <details class="log-entry"${index === 0 ? " open" : ""}>
+          <summary class="log-date">${entry.date}</summary>
           <ul class="log-items">
             ${entry.items.map(item => `
               <li class="log-item">
-                <span class="log-kind ${item.kind === "就业" ? "work" : ""}">${item.kind}</span>
-                <span><strong>${item.title}</strong>：${item.detail}</span>
+                <strong>${item.title}</strong><p>${applicantCopy(item.detail)}</p>
               </li>
             `).join("")}
           </ul>
-        </article>
+        </details>
       `).join("");
     }
 

@@ -241,46 +241,31 @@
     .log-entry {
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 13px;
       background: #fbfdff;
     }
 
     .log-date {
-      margin: 0 0 10px;
+      min-height: 44px;
+      padding: 11px 13px;
       color: var(--ink);
       font-weight: 850;
+      cursor: pointer;
     }
 
     .log-items {
       display: grid;
       gap: 8px;
       margin: 0;
-      padding: 0;
+      padding: 0 13px 12px;
       list-style: none;
     }
 
     .log-item {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 8px;
-      align-items: start;
       color: #344054;
       font-size: 14px;
     }
 
-    .log-kind {
-      border-radius: 999px;
-      padding: 2px 7px;
-      background: #eef4ff;
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .log-kind.work {
-      background: #ecfdf3;
-      color: var(--green);
-    }
+    .log-item p { margin: 2px 0 0; }
 
     .board-switch {
       display: inline-flex;
@@ -587,7 +572,7 @@
     }
 
     .job-card .job-title {
-      margin: 4px 0 0;
+      margin: 0 0 3px;
       color: var(--ink);
       font-size: 19px;
       font-weight: 750;
@@ -598,6 +583,7 @@
 
     .status {
       flex: 0 0 auto;
+      align-self: flex-start;
       border-radius: 999px;
       padding: 5px 9px;
       color: #fff;
@@ -613,40 +599,21 @@
     .status.watch { color: #14546e; background: #e8f2f8; }
     .status.closed { color: #73352e; background: #faeeeb; }
 
-    .meta-row,
-    .tag-row {
+    .meta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
     }
 
-    .meta,
-    .fit-tag {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px 8px;
-      background: #fbfdff;
-      color: #344054;
-      font-size: 12px;
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    .fit-tag.major {
-      border-color: #c8ddff;
-      background: #eef5ff;
-      color: #174ea6;
-      font-weight: 700;
-    }
-
-    .job-card p {
+    .job-card .field p {
       margin: 0;
       color: #344054;
       font-size: 14px;
-    }
-
-    .job-card .source {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
     }
 
     .field {
@@ -655,7 +622,7 @@
       overflow-wrap: anywhere;
     }
 
-    .field strong {
+    .field > strong {
       color: var(--ink);
       font-size: 13px;
     }
@@ -756,6 +723,8 @@
       gap: 10px;
       padding-bottom: 14px;
     }
+
+    .job-card .field-copy p + p { margin-top: 5px; }
 
     :is(.filter-chip, .action, .log-button, .log-close, summary):focus-visible {
       outline: 2px solid var(--blue);
@@ -909,12 +878,12 @@
       <nav class="board-switch" aria-label="招聘活动与就业实习机会切换">
         <a href="./events/">招聘活动</a>
         <a href="./jobs.html">找工作</a>
-        <a class="active" href="./" aria-current="page">找实习</a>
+        <a class="active" href="./internships.html" aria-current="page">找实习</a>
       </nav>
       <details class="hero-notice">
         <summary><span aria-hidden="true">ⓘ</span> 投递提醒</summary>
         <ul class="notice-list">
-          <li>招聘平台岗位变化很快，投递前请以企业官网或岗位页面显示为准。</li>
+          <li>投递前核对岗位开放状态。</li>
           <li>凡要求缴纳培训费、押金、服装费、体检费或承诺“包录用”的信息，都不要相信。</li>
         </ul>
       </details>
@@ -940,10 +909,10 @@
             </select>
             <select id="statusSelect" aria-label="岗位状态筛选">
               <option value="all">全部状态</option>
-              <option value="正在投递">正在投递</option>
-              <option value="投递时请确认招聘时效性">投递时请确认招聘时效性</option>
+              <option value="正在投递">可投递</option>
+              <option value="投递时请确认招聘时效性">开放待确认</option>
               <option value="关注补录">关注补录</option>
-              <option value="已截止仅参考">已截止仅参考</option>
+              <option value="已截止仅参考">已截止</option>
             </select>
           </div>
           <details class="filter-choices">
@@ -9228,6 +9197,54 @@
     const logModal = document.querySelector("[data-log-modal]");
     const logCloseButton = document.querySelector("[data-log-close]");
     const updateLogList = document.getElementById("updateLogList");
+    const statusLabels = {
+      "正在投递": "可投递",
+      "投递时请确认招聘时效性": "开放待确认",
+      "已截止仅参考": "已截止"
+    };
+
+    function applicantCopy(text = "") {
+      return text
+        .replace(/^招聘活动来源：<br>/, "")
+        .replace(/(?:<br>)?活动补充岗位均须另行确认招聘时效性；宣讲\/招聘会日期不是报名截止日期。活动已结束不代表岗位仍开放，报名期限、届别、专业、学历及投递渠道请逐岗确认。卡片专业标签为各岗位匹配专业的合并，不代表全部岗位接受全部专业。明确不限专业的岗位并非专业技术岗。/g, "")
+        .replace(/最终资格[和及]剩余名额以具体(?:职位|岗位)审核为准。/g, "")
+        .replace(/按具体岗位确认专业、学历及开放情况。/g, "")
+        .replace(/本次直接请求返回412，可能需在浏览器中打开，不代表已截止。/g, "请在浏览器打开招聘页，投递状态待确认。")
+        .replace(/本次自动访问官方页面未加载正文，报名以浏览器实显为准；未把受限当作停止招录。/g, "")
+        .replace(/本站新增日期不等于企业发布日期。/g, "")
+        .replace(/(?:就业|实习)(?:页共|卡片总数)\d+张(?:，同日新增按录入顺序排列)?。/g, "")
+        .replace(/(?:按此顺序|依次)(?=新增)/g, "")
+        .replace(/活动日期不当作招聘截止日，同日新增继续按录入顺序。/g, "")
+        .replace(/招聘活动已审核岗位数据；补充核对日期\d{4}-\d{2}-\d{2}/g, "")
+        .replace(/2026-10-26原学校入口统一跳转403禁止访问，已改用同企业同届替代资料；这是入口维护，不代表招聘恢复或延长。具体投递渠道及报名时效按新页面核实。/g, "请在招聘简章确认投递渠道和时效。")
+        .replace(/(?:\d{4}年)?\d{1,2}月\d{1,2}日复看原职位，页面明确显示“当前职位已下线”。保留原卡；未核实到同岗有效替代入口。/g, "原职位已下线。")
+        .replace(/9月20日链接核查：原暑期实习动态入口无法直连，当前改为可访问的2027届秋招公告，仅供了解企业岗位与后续实习信息；暑期实习是否补录请向HR确认。/g, "入口为2027届秋招公告。暑期实习是否补录请向企业确认。")
+        .replace(/9月20日链接核查：原网申短链无法直连，现改为睿能科技官网入口；请进入官网后/g, "进入睿能科技官网后，")
+        .replace(/9月20日链接核查：原招聘系统无法直连，已改为企业官网人力资源页。进入后/g, "进入企业官网人力资源页后，")
+        .replace(/2026-10-20官方实习入口已恢复HTTP 200并显示实习机会页面标题。动态职位、厦门实习批次及2027届资格尚需在官网或“戴尔中国招聘”公众号核实，不将页面可打开等同于岗位正在招聘。/g, "厦门实习岗位、批次和2027届资格请通过官网或「戴尔中国招聘」公众号确认。")
+        .replace(/^资料日期及本次读取情况：(\d{4}年\d{1,2}月\d{1,2}日发布)；\d{1,2}月\d{1,2}日(?:浏览器读取完整岗位正文|读取具体职位全文)。本站新增日期\d{4}-\d{2}-\d{2}不等于企业发布日期。/g, "$1。")
+        .replace(/([，；])(?:\d{4}年)?\d{1,2}月\d{1,2}日浏览器(?:实读|可读|复核显示投递入口)。/g, "。")
+        .replace(/[，；]\s*(?:链接|实时详情|实时)?(?:复核|核对|检索)日期\s*\d{4}-\d{2}-\d{2}/g, "")
+        .replace(/^undefined(?=<br>|$)/, "")
+        .replace(/^[、；。\s]+|[；\s]+$/g, "");
+    }
+
+    function renderField(label, value) {
+      const paragraphs = value ? [...new Set(value.split(/<br\s*\/?>/i).map(part => part.trim()).filter(Boolean))] : [];
+      if (!paragraphs.length) return "";
+      const content = paragraphs.map(part => `<p>${part.replace(/^(\d+\.\s[^：；。<]+)([：；])/, "<b>$1</b>$2")}</p>`).join("");
+      return `<div class="field"><strong>${label}</strong><div class="field-copy">${content}</div></div>`;
+    }
+
+    function applyLabel(job, fallback) {
+      if (job.statusClass === "closed") return job.url?.startsWith("mailto:") ? "原投递邮箱（已截止）" : "查看历史岗位";
+      return ({
+        "查看招聘简章与投递方式": "查看招聘简章",
+        "查看招聘原文与投递方式": "查看招聘原文",
+        "查看招聘原文与投递指引": "查看招聘原文",
+        "查看已下线岗位（仅参考）": "查看历史岗位"
+      })[job.actionLabel] || job.actionLabel || fallback;
+    }
 
     function renderMajorChips() {
       const chips = [{ id: "all", label: "全部专业" }, ...majors.map(major => ({ id: major.id, label: major.id }))];
@@ -9307,55 +9324,53 @@
 
     function renderJobs() {
       const filtered = sortJobs(jobs.filter(jobMatches));
-      resultCount.textContent = `显示 ${filtered.length} / ${jobs.length} 个岗位`;
+      resultCount.textContent = `${filtered.length} 个岗位`;
 
       if (!filtered.length) {
         jobList.innerHTML = `<div class="empty">没有匹配的岗位</div>`;
         return;
       }
 
-      jobList.innerHTML = filtered.map(job => `
+      jobList.innerHTML = filtered.map(job => {
+        const note = applicantCopy(job.note);
+        const location = [...new Set([job.city, job.district].filter(Boolean))].join(" · ");
+        return `
         <article class="job-card">
           <div class="job-top">
             <div>
-              <h3 class="company-name">${job.company}</h3>
-              <p class="job-title">${job.title}</p>
+              <h3 class="job-title">${job.title}</h3>
+              <p class="company-name">${job.company}</p>
             </div>
-            <span class="status ${job.statusClass}">${job.status}</span>
+            <span class="status ${job.statusClass}">${statusLabels[job.status] || job.status}</span>
           </div>
 
           <div class="meta-row">
-            <span class="meta">${job.city} · ${job.district}</span>
-            ${job.directions.map(direction => `<span class="meta">${direction}</span>`).join("")}
+            ${location ? `<span class="meta">${location}</span>` : ""}
           </div>
 
-          <div class="tag-row">
-            ${job.majors.map(major => `<span class="fit-tag major">${major}</span>`).join("")}
-          </div>
-
-          <div class="field"><strong>需求专业</strong><p>${job.requirements}</p></div>
-          ${job.duration ? `<div class="field"><strong>实习期限</strong><p>${job.duration}</p></div>` : ""}
-          ${job.benefits ? `<div class="field"><strong>实习福利 / 工作强度</strong><p>${job.benefits}</p></div>` : ""}
-          ${job.note ? `<div class="field"><strong>投递说明</strong><p>${job.note}</p></div>` : ""}
+          ${renderField("岗位要求", job.requirements)}
+          ${renderField("实习期限", job.duration)}
+          ${renderField("待遇与出勤", job.benefits)}
+          ${renderField("投递说明", note)}
           <details class="job-details">
             <summary>岗位详情</summary>
             <div class="job-detail-body">
-              <div class="field"><strong>企业简介</strong><p>${job.intro}</p></div>
-              <div class="field"><strong>实习内容</strong><p>${job.content}</p></div>
-              <div class="field"><strong>推荐理由</strong><p>${job.reason}</p></div>
+              ${renderField("实习内容", job.content)}
+              ${renderField("企业简介", job.intro)}
+              ${renderField("来源", applicantCopy(job.source))}
             </div>
           </details>
 
           <div class="link-box">
             ${job.displayUrl && job.displayUrl !== job.url ? `<div class="url">${job.displayUrl}</div>` : ""}
             <div class="button-row">
-              ${job.url ? `<a class="action primary" href="${job.url}" target="_blank" rel="noopener">${job.actionLabel || "打开报名页"}</a>` : `<span class="action primary disabled">${job.actionLabel || "等待投递方式"}</span>`}
+              ${job.url ? `<a class="action primary" href="${job.url}" target="_blank" rel="noopener">${applyLabel(job, "打开报名页")}</a>` : `<span class="action primary disabled">${job.actionLabel || "暂无投递入口"}</span>`}
               ${(job.copyValue || job.url) ? `<button class="action" type="button" data-copy="${job.copyValue || job.url}">${job.copyLabel || "复制网址"}</button>` : ""}
             </div>
-            <p class="source">${job.source}</p>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
 
       jobList.querySelectorAll("[data-copy]").forEach(button => {
         button.addEventListener("click", () => copyUrl(button.dataset.copy));
@@ -9365,9 +9380,9 @@
     async function copyUrl(url) {
       try {
         await navigator.clipboard.writeText(url);
-        showToast("已复制报名链接");
+        showToast("已复制");
       } catch (error) {
-        window.prompt("请复制报名链接", url);
+        window.prompt("请手动复制", url);
       }
     }
 
@@ -9380,22 +9395,20 @@
     }
     function renderUpdateLogs() {
       if (!updateLogList) return;
-      const hiddenKinds = new Set(["检索", "核查", "维护", "状态", "链接"]);
       const visibleLogs = updateLogs.map(entry => ({
-        ...entry, items: entry.items.filter(item => !hiddenKinds.has(item.kind))
+        ...entry, items: entry.items.filter(item => item.kind === "实习")
       })).filter(entry => entry.items.length);
-      updateLogList.innerHTML = visibleLogs.map(entry => `
-        <article class="log-entry">
-          <p class="log-date">${entry.date}</p>
+      updateLogList.innerHTML = visibleLogs.map((entry, index) => `
+        <details class="log-entry"${index === 0 ? " open" : ""}>
+          <summary class="log-date">${entry.date}</summary>
           <ul class="log-items">
             ${entry.items.map(item => `
               <li class="log-item">
-                <span class="log-kind ${item.kind === "就业" ? "work" : ""}">${item.kind}</span>
-                <span><strong>${item.title}</strong>：${item.detail}</span>
+                <strong>${item.title}</strong><p>${applicantCopy(item.detail)}</p>
               </li>
             `).join("")}
           </ul>
-        </article>
+        </details>
       `).join("");
     }
 

@@ -11,15 +11,15 @@
     { id: 'work', icon: '💼', name: '实习/工作经历' },
     { id: 'projects', icon: '🚀', name: '项目经验' },
     { id: 'skills', icon: '🛠️', name: '专业技能' },
-    { id: 'honors', icon: '🏅', name: '荣誉证书 & 附加信息' },
+    { id: 'honors', icon: '🏅', name: '荣誉证书与附加信息' },
     { id: 'profile', icon: '📝', name: '个人简介 / 自我评价' },
-    { id: 'sections', icon: '🗂️', name: '模块排序' },
+    { id: 'sections', icon: '🗂️', name: '模块排序与样式' },
     { id: 'templates', icon: '🎨', name: '模板中心' },
     { id: 'margins', icon: '📐', name: '页面边距' },
     { id: 'export', icon: '🖨️', name: '导出与打印' },
     { id: 'data', icon: '💾', name: '本地数据管理' },
     { id: 'tools', icon: '🧰', name: '实用小工具' },
-    { id: 'settings', icon: '⚙️', name: '全局系统设置' }
+    { id: 'settings', icon: '⚙️', name: '设置' }
   ];
 
   var state = {
@@ -133,7 +133,6 @@
   function renderTitle(){
     var r = current();
     var t = r ? r.title : '未命名简历';
-    $('#resume-title').textContent = t;
     document.title = t + ' - 简历工坊';
   }
   function updateSaveStatus(msg){
@@ -189,7 +188,7 @@
     var photoHtml = b.photo
       ? '<div class="photo-box"><img src="' + b.photo + '" alt="照片"><button type="button" class="btn btn-ghost" data-action="photo-remove">移除照片</button></div>'
       : '<div class="photo-box empty"><button type="button" class="btn" data-action="pick-photo">上传照片（可选）</button><p class="muted">照片只保存在本地，不会上传</p></div>';
-    return '<div class="module-head"><div><h3>基础信息</h3><p class="module-desc">这部分会固定显示在简历头部；「个人简介 / 自我评价」已独立为单独模块。</p></div></div>' +
+    return '<div class="module-head"><h3>基础信息</h3></div>' +
       '<div class="form-grid">' +
       field('姓名 *', inputEl('basic.name', b.name, 'text', '你的姓名')) +
       field('电话', inputEl('basic.phone', b.phone, 'text', '手机号') + '<div class="chk-row">' + labelChk('basic.showLabels.phone', '显示标签', labels.phone) + '</div>') +
@@ -205,7 +204,7 @@
   }
   function renderProfileEditor(){
     var d = data();
-    return '<div class="module-head"><div><h3>个人简介 / 自我评价</h3><p class="module-desc">用 1-3 句话概括你的优势与求职亮点，将作为独立模块展示在简历中。</p></div></div>' +
+    return '<div class="module-head"><h3>个人简介 / 自我评价</h3></div>' +
       '<div class="form-grid">' +
       field('个人简介 / 自我评价', taWrap('profile', d.profile, 6, '用 1-3 句话概括你的优势，例如：X 年经验、擅长 XX、成果 YY'), 'span2') +
       '</div>';
@@ -256,17 +255,17 @@
       '</div>';
   }
   var LIST_CONFIG = {
-    education: { head: '教育经历', addLabel: '＋ 添加教育经历', hint: '填写你的学校、专业、学历与时间。', empty: '还没有教育经历，点右上角「添加教育经历」。', title: function(e){ return e.school || e.major || '教育经历'; }, fields: fieldsEducation },
-    work: { head: '实习/工作经历', addLabel: '＋ 添加实习/工作经历', hint: '求职核心：建议按 STAR 结构描述工作内容。', empty: '还没有经历，点右上角添加一条。', title: function(w){ return w.company || '实习/工作经历'; }, fields: fieldsWork },
-    projects: { head: '项目经验', addLabel: '＋ 添加项目经验', hint: '技术岗重中之重：写清职责、技术难点与成果。', empty: '还没有项目，点右上角添加一个。', title: function(p){ return p.name || '项目经验'; }, fields: fieldsProject },
-    skills: { head: '专业技能', addLabel: '＋ 添加技能分类', hint: '按分类填写，每行一项。', empty: '还没有技能，点右上角添加分类。', title: function(k){ return k.category || '技能分类'; }, fields: fieldsSkill }
+    education: { head: '教育经历', addLabel: '＋ 添加教育经历', empty: '暂无教育经历', title: function(e){ return e.school || e.major || '教育经历'; }, fields: fieldsEducation },
+    work: { head: '实习/工作经历', addLabel: '＋ 添加实习/工作经历', empty: '暂无实习或工作经历', title: function(w){ return w.company || '实习/工作经历'; }, fields: fieldsWork },
+    projects: { head: '项目经验', addLabel: '＋ 添加项目经验', empty: '暂无项目经验', title: function(p){ return p.name || '项目经验'; }, fields: fieldsProject },
+    skills: { head: '专业技能', addLabel: '＋ 添加技能分类', empty: '暂无专业技能', title: function(k){ return k.category || '技能分类'; }, fields: fieldsSkill }
   };
   function renderListEditor(type){
     var cfg = LIST_CONFIG[type];
     var d = data();
     var list = d[type] || [];
     var cards = list.map(function(item, idx){ return entryCard(type, idx, cfg.title(item), cfg.fields(item, idx)); }).join('');
-    return '<div class="module-head"><div><h3>' + cfg.head + '</h3><p class="module-desc">' + cfg.hint + '</p></div>' +
+    return '<div class="module-head"><h3>' + cfg.head + '</h3>' +
       '<button class="btn btn-primary" data-action="add-entry" data-type="' + type + '">' + cfg.addLabel + '</button></div>' +
       (cards || '<div class="empty-hint">' + cfg.empty + '</div>');
   }
@@ -280,9 +279,9 @@
         field('说明', taWrap('honors.items.' + idx + '.description', item.description, 2, '可选：颁发机构 / 说明'), 'span2') +
         '</div>');
     }).join('');
-    return '<div class="module-head"><div><h3>荣誉证书 & 附加信息</h3><p class="module-desc">奖项、证书，以及语言、兴趣爱好等补充信息。</p></div>' +
+    return '<div class="module-head"><h3>荣誉证书与附加信息</h3>' +
       '<button class="btn btn-primary" data-action="add-entry" data-type="honor">＋ 添加荣誉/证书</button></div>' +
-      (cards || '<div class="empty-hint">还没有荣誉或证书，点右上角添加。</div>') +
+      (cards || '<div class="empty-hint">暂无荣誉或证书</div>') +
       '<div class="form-grid"><div class="field span2" style="margin-top:10px">' +
       field('其他信息（语言 / 兴趣爱好 / 自我补充）', taWrap('honors.extra', h.extra, 4, '例如：英语：CET-6，可日常交流；兴趣爱好：摄影、羽毛球'), '') +
       '</div></div>';
@@ -301,7 +300,7 @@
   }
   function renderTemplatesModule(){
     var r = current();
-    return '<div class="module-head"><div><h3>模板中心</h3><p class="module-desc">选择一套模板，简历预览会立即切换样式，可随时更换。</p></div></div>' +
+    return '<div class="module-head"><h3>模板中心</h3></div>' +
       '<div class="tpl-grid">' + TEMPLATES.map(function(t){
         var selected = r.templateId === t.id;
         return '<div class="tpl-card' + (selected ? ' selected' : '') + '" data-action="apply-template" data-id="' + t.id + '">' +
@@ -314,26 +313,27 @@
   }
 
   function renderExportModule(){
-    return '<div class="module-head"><div><h3>导出与打印</h3><p class="module-desc">第一版支持导出 PDF（通过浏览器打印功能）。</p></div></div>' +
-      '<div class="export-tip"><span class="export-tip-icon">💡</span><div><b>一页放不下？</b>如果导出后发现内容超出一页，可到左侧「页面边距」调小上下左右留白，或适当精简内容，让简历保持在一页内、观感更清爽。</div></div>' +
-      '<div class="tool-card"><h4>🖨️ 导出 PDF</h4><p>点击下方按钮打开打印窗口，按以下设置即可生成 PDF：</p>' +
+    return '<div class="module-head"><h3>导出与打印</h3></div>' +
+      '<div class="tool-card"><h4>🖨️ PDF 打印设置</h4>' +
       '<ul class="tips"><li>目标打印机：另存为 PDF</li><li>纸张大小：A4</li><li>边距：无（简历本身已带边距）</li><li>勾选「背景图形 / 背景颜色」以保留模板配色</li></ul>' +
-      '<button class="btn btn-primary" data-action="export-pdf">🖨️ 导出 PDF（打印）</button></div>' +
-      '<div class="tool-card"><h4>📄 导出 Word（.docx）</h4>' +
-      '<p>生成可在 Word 中继续编辑的文档（A4、边距跟随「页面边距」设置、微软雅黑字体）。</p>' +
+      '<button class="btn btn-primary" data-action="export-pdf">🖨️ 导出 PDF（打印）</button>' +
+      '<p class="muted">超出一页时，可调小「页面边距」或精简内容。</p></div>' +
+      '<div class="tool-card"><h4>📄 Word 文档</h4>' +
+      '<p>可继续编辑，使用 A4 和当前页边距。</p>' +
       '<button class="btn btn-primary" data-action="export-word">📄 导出 Word（.docx）</button></div>';
   }
   function renderDataModule(){
     var modeText = Storage.mode() === 'idb' ? '浏览器本地数据库（IndexedDB）' : '浏览器本地存储（localStorage）';
     var lastText = state.lastSavedAt ? fileTimestamp(state.lastSavedAt) : '—';
-    return '<div class="module-head"><div><h3>本地数据管理</h3><p class="module-desc">你的数据只保存在这台电脑上，完全离线。</p></div></div>' +
+    return '<div class="module-head"><h3>本地数据管理</h3></div>' +
       '<div class="tool-card"><h4>💾 数据存储</h4>' +
-      '<p>所有内容实时自动保存到本机浏览器，刷新、关闭、重启都不会丢失；不会上传到任何服务器。</p>' +
+      '<p>简历自动保存在当前浏览器。清理浏览器数据前，请先导出备份。</p>' +
       '<p class="storage-info">存储方式：' + modeText + ' ｜ 简历数量：' + state.resumes.length + ' ｜ 上次保存：' + lastText + '</p>' +
-      '<p class="muted">小贴士：浏览器数据可能因清理缓存而丢失，建议定期导出备份文件。</p></div>' +
+      '</div>' +
       '<div class="tool-card actions">' +
+      '<p class="import-warning" id="import-warning">备份中的同一份简历和设置会覆盖当前内容。</p>' +
       '<button class="btn btn-primary" data-action="export-backup">⬇️ 导出全部数据备份（JSON）</button>' +
-      '<button class="btn" data-action="pick-import">⬆️ 导入备份文件（合并）</button>' +
+      '<button class="btn" data-action="pick-import" aria-describedby="import-warning">⬆️ 导入备份文件</button>' +
       '<button class="btn btn-danger" data-action="reset-all" id="btn-reset">🗑️ 清空所有数据</button>' +
       '</div>';
   }
@@ -349,9 +349,8 @@
       return '<div class="wc-row" data-sec="' + k + '"><span>' + secNames[k] + '</span><span class="wc-num" data-sec="' + k + '">' + stats.sections[k] + '</span></div>';
     }).join('');
     var r = current();
-    return '<div class="module-head"><div><h3>实用小工具</h3><p class="module-desc">帮你把经历写得更专业、控制简历长度。</p></div></div>' +
+    return '<div class="module-head"><h3>实用小工具</h3></div>' +
       '<div class="tool-card"><h4>📝 STAR 写作助手</h4>' +
-      '<p>按「情境 → 任务 → 行动 → 结果」组织经历，先填四个要素，再生成描述，可插入到正在编辑的经历里。</p>' +
       '<div class="form-grid">' +
       field('S 情境（背景 / 问题）', '<textarea id="star-s" rows="2" placeholder="例如：平台日活增长，旧系统接口响应慢、用户投诉多"></textarea>') +
       field('T 任务（你的目标）', '<textarea id="star-t" rows="2" placeholder="例如：负责接口性能优化，目标把响应时间降低 50%"></textarea>') +
@@ -406,20 +405,18 @@
       return field(m.name + ' 小标题',
         '<input type="text" data-stitle="' + m.id + '" value="' + esc(r.sectionTitles[m.id]) + '" placeholder="' + esc(DEFAULT_SECTION_TITLES[m.id]) + '">');
     }).join('');
-    return '<div class="module-head"><div><h3>模块排序</h3><p class="module-desc">调整各模块在简历中的排列顺序，编辑小标题内容，并选择小标题与分割线颜色（低饱和度配色）。</p></div></div>' +
+    return '<div class="module-head"><h3>模块排序与样式</h3></div>' +
       '<div class="tool-card"><h4>🗂️ 模块排列顺序</h4>' + orderRows +
       '<button class="btn btn-mini" data-action="reset-section-style">↺ 恢复默认顺序与颜色</button></div>' +
       '<div class="tool-card"><h4>✏️ 小标题内容</h4><div class="form-grid">' + titleInputs + '</div>' +
-      '<p class="muted">修改后立即同步到简历预览；留空则使用默认标题。</p></div>' +
+      '<p class="muted">留空使用默认标题。</p></div>' +
       '<div class="tool-card"><h4>🎨 小标题颜色</h4><div class="swatches">' + titleSwatches + '</div>' +
       '<p class="muted">当前：' + esc(r.style.titleColor) + '</p></div>' +
       '<div class="tool-card"><h4>➖ 分割线设置</h4>' +
       '<label class="chk"><input type="checkbox" data-sstyle="showLines"' + (showLines ? ' checked' : '') + '> 显示分割线</label>' +
-      '<p class="muted">关闭后所有模板中的横线将隐藏。</p>' +
       '<div class="color-group">分割线颜色</div><div class="swatches">' + lineSwatches + '</div>' +
       (showLines ? '<p class="muted">当前：' + esc(r.style.lineColor) + '</p>' : '<p class="muted">当前已隐藏分割线，开启后再设置颜色与粗细。</p>') +
-      '<div class="color-group">分割线粗细</div><div class="btn-row">' + lineWidthBtns + '</div>' +
-      '<p class="muted">粗细对所有模板中的横线生效（单位 px）。</p></div>';
+      '<div class="color-group">分割线粗细</div><div class="btn-row">' + lineWidthBtns + '</div></div>';
   }
   function renderMarginsModule(){
     var r = current();
@@ -429,10 +426,10 @@
       return field(label, '<input type="number" min="0" max="40" step="1" data-mpath="' + key + '" value="' + esc(isOpen ? 0 : pad[key]) + '"' + (isOpen ? ' disabled' : '') + '> <span class="muted">mm</span>');
     }
     var note = isOpen
-      ? '<p class="muted">「开放两栏」模板边距固定为 0（通边），不可调节，与其他模板的边距设置相互独立。</p>'
-      : '<p class="muted">修改即时生效，打印时按同样边距输出。</p>';
-    return '<div class="module-head"><div><h3>页面边距</h3><p class="module-desc">调整简历上下左右的留白（单位：毫米）。</p></div></div>' +
-      '<div class="tool-card"><h4>📐 上下左右边距</h4><div class="form-grid">' +
+      ? '<p class="muted">「开放两栏」模板边距固定为 0，其他模板的边距设置会保留。</p>'
+      : '';
+    return '<div class="module-head"><h3>页面边距</h3></div>' +
+      '<div class="tool-card"><div class="form-grid">' +
       numInput('top', '上边距') + numInput('right', '右边距') + numInput('bottom', '下边距') + numInput('left', '左边距') +
       '</div><div class="btn-row">' +
       '<button class="btn" data-action="margin-preset" data-preset="none"' + (isOpen ? ' disabled' : '') + '>无空白（全部 0）</button>' +
@@ -451,7 +448,7 @@
   }
   function renderSettingsModule(){
     var s = state.settings;
-    return '<div class="module-head"><div><h3>全局系统设置</h3><p class="module-desc">设置会保存到本机，下次打开仍然生效。</p></div></div>' +
+    return '<div class="module-head"><h3>设置</h3></div>' +
       '<div class="tool-card"><h4>外观与排版</h4><div class="form-grid">' +
       field('界面主题', selectEl('data-spath="theme"', s.theme, [['light', '浅色'], ['dark', '深色']])) +
       field('简历正文字号', '<input type="number" min="10" max="20" step="1" data-spath="fontSize" value="' + esc(s.fontSize) + '"> <span class="muted">（10-20px）</span>') +

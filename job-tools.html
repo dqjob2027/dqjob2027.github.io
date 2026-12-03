@@ -18,18 +18,20 @@
     button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     .tool-details{margin-top:26px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:12px;background:#fff;scroll-margin-top:18px}
     .details-heading{display:flex;justify-content:flex-end;margin-bottom:12px}.back-overview{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.back-overview:hover{border-color:#aebfd5;background:#f3f6fa}
-    [data-tool-panel] h2{margin:0 0 14px;font-size:clamp(21px,3vw,27px);line-height:1.38}.share-text{overflow-wrap:anywhere;margin:0;padding:18px;border-radius:8px;background:#f3f6fa;color:#26364b;font:15px/1.85 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+    [data-tool-panel] h2{margin:0 0 14px;font-size:clamp(21px,3vw,27px);line-height:1.38}
+    [data-tool-panel] h2:focus{outline:none}
+    .share-text{overflow-wrap:anywhere;margin:0;padding:18px;border-radius:8px;background:#f3f6fa;color:#26364b;font:15px/1.85 ui-monospace,Consolas,monospace;white-space:pre-wrap}
     .actions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}.copy{min-height:44px;padding:9px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
     .copy:hover{background:#184783}.status{color:var(--muted);font-size:14px}
     figure{margin:24px 0 0}.file-preview img,.magic-image{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}figure figcaption{margin-top:8px;color:var(--muted);font-size:13px}
     .resource-card h3{margin:0 0 8px;font-size:19px}.resource-card p{margin:8px 0;color:var(--muted);line-height:1.85}
     .resource-link{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:1px solid #c4d3e6;border-radius:8px;color:var(--accent);font-weight:700;text-decoration:none}.resource-link:hover{border-color:var(--accent);background:#f0f6ff}.resource-card>p+.resource-link{margin-top:8px}
     .magic-gallery{display:grid;gap:16px;margin-top:20px}.magic-gallery figure{margin:0}.magic-gallery .intro-image{max-height:720px;object-fit:contain;object-position:top;background:#f7f8fa}
-    .tool-features,.usage-steps{padding-left:24px;color:#46566d;line-height:1.85}.tool-features li+li{margin-top:6px}
+    .usage-steps{padding-left:24px;color:#46566d;line-height:1.75}
     .usage-guide{margin-top:20px;border:1px solid var(--line);border-radius:8px}.usage-guide summary{padding:12px 16px;border-radius:8px;background:#f3f6fa;color:var(--accent);font-weight:700;cursor:pointer;line-height:1.6}.usage-guide summary:hover{background:#edf4ff}
     .usage-content{padding:4px 18px 18px;overflow-wrap:anywhere}.usage-steps li{padding-left:3px}.usage-steps li+li{margin-top:18px}.usage-steps strong{display:block;color:var(--ink)}
-    .usage-note{margin:18px 0;padding:14px 16px;border-left:3px solid #b86b16;border-radius:4px;background:#fff7e8;color:#654417;line-height:1.8}.usage-note p{color:inherit}
-    .boss-helper h3{margin-top:22px}.resource-card .source-note{margin-top:18px;font-size:13px}.resource-card a:not(.resource-link){color:var(--accent)}
+    .usage-note{margin:18px 0;padding:12px 14px;border-left:3px solid #b86b16;border-radius:4px;background:#fff7e8;color:#654417;line-height:1.65}
+    .resource-card .usage-content h3{margin-top:22px}.resource-card .source-note{margin-top:18px;font-size:13px}.resource-card a:not(.resource-link){color:var(--accent)}
     @media(max-width:860px){.tool-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.tool-overview{gap:10px}.tool-entry{justify-content:flex-start;min-height:104px;padding:12px}.entry-title{font-size:15px}.entry-arrow{font-size:16px}.entry-description{font-size:12px}.tool-details{margin-top:20px}.share-text{font-size:13px}.usage-content{padding:4px 12px 16px}}
     @media(prefers-reduced-motion:reduce){.tool-entry,.entry-arrow{transition:none}.tool-entry:active,.tool-entry:hover .entry-arrow{transform:none}}
@@ -45,11 +47,11 @@
       </button>
       <button class="tool-entry" type="button" data-tool-target="panel-baidu" aria-controls="panel-baidu" aria-expanded="false">
         <span class="entry-heading"><span class="entry-title">一键网申插件合集</span><span class="entry-arrow" aria-hidden="true">→</span></span>
-        <span class="entry-description">百度网盘分享，含网申和简历投递插件。</span>
+        <span class="entry-description">通过百度网盘获取</span>
       </button>
       <button class="tool-entry" type="button" data-tool-target="panel-workshop" aria-controls="panel-workshop" aria-expanded="false">
         <span class="entry-heading"><span class="entry-title">简历制作工坊（学生版）</span><span class="entry-arrow" aria-hidden="true">→</span></span>
-        <span class="entry-description">建议用电脑编辑简历，可导出 PDF 或 Word。</span>
+        <span class="entry-description">本地编辑 · 导出 PDF 或 Word</span>
       </button>
       <button class="tool-entry" type="button" data-tool-target="panel-magic" aria-controls="panel-magic" aria-expanded="false">
         <span class="entry-heading"><span class="entry-title">魔方简历（Magic Resume）</span><span class="entry-arrow" aria-hidden="true">→</span></span>
@@ -57,34 +59,28 @@
       </button>
       <button class="tool-entry" type="button" data-tool-target="panel-campus" aria-controls="panel-campus" aria-expanded="false">
         <span class="entry-heading"><span class="entry-title">全国校招信息汇总</span><span class="entry-arrow" aria-hidden="true">→</span></span>
-        <span class="entry-description">飞书在线表格。</span>
+        <span class="entry-description">飞书在线表格</span>
       </button>
       <button class="tool-entry" type="button" data-tool-target="panel-offerbiye" aria-controls="panel-offerbiye" aria-expanded="false">
         <span class="entry-heading"><span class="entry-title">OfferBiye（笔咚AI）</span><span class="entry-arrow" aria-hidden="true">→</span></span>
-        <span class="entry-description">笔面试练习和截图解析，试用额度待核实。</span>
+        <span class="entry-description">笔面试练习 · 截图解析</span>
       </button>
     </section>
     <section class="tool-details" id="tool-details" hidden>
-      <div class="details-heading"><button class="back-overview" type="button" id="back-overview"><span aria-hidden="true">↑</span> 返回工具列表</button></div>
+      <div class="details-heading"><button class="back-overview" type="button" id="back-overview"><span aria-hidden="true">←</span> 返回工具列表</button></div>
       <div id="panel-boss" data-tool-panel hidden>
         <article class="resource-card boss-helper" id="boss-helper" aria-labelledby="boss-helper-title">
           <h2 id="boss-helper-title">小臣版 AI-Boss 海投助手</h2>
-          <p>面向 BOSS 直聘网页版的求职辅助脚本，可批量发起沟通、筛选岗位，并通过 AI 解析简历、生成招呼语和回复 HR。</p>
-          <p><strong>使用准备：</strong>电脑端 Chrome 或 Edge、本人 BOSS 直聘账号、油猴或脚本猫；使用 AI 功能还需自行配置模型 API，费用以所选服务商为准。</p>
-          <ul class="tool-features">
-            <li>按职位关键词、城市等条件批量沟通，支持多城市轮询。</li>
-            <li>筛选 HR 活跃状态、排除猎头，并记录已联系岗位以减少重复操作。</li>
-            <li>上传 PDF、Word、TXT 简历，生成自我介绍；可按需设置自动聊天、附件或图片简历发送。</li>
-          </ul>
+          <p>需在电脑端 Chrome 或 Edge 使用本人 BOSS 直聘账号。AI 功能需自配模型 API，费用以模型服务商为准。</p>
           <div class="actions">
             <a class="resource-link" href="https://github.com/DYxiaochen/AI-BossJob" target="_blank" rel="noopener noreferrer">项目说明与下载 ↗</a>
             <a class="resource-link" href="https://github.com/DYxiaochen/AI-BossJob/blob/main/Boss_helper.js" target="_blank" rel="noopener noreferrer">打开脚本代码 ↗</a>
           </div>
           <aside class="usage-note" aria-label="使用前提醒">
-            <strong>使用前请先修改 AI 角色：</strong>当前 GitHub 版默认提示词包含编造经历、证书等要求。请用下方真实信息提示词替换并保存，再使用 AI。首次使用建议保持自动聊天、自动发送简历关闭，先检查招呼语和实际联系对象。
+            所示版本的默认提示词含编造经历、证书的要求。先替换提示词，关闭自动聊天和简历发送，再核对招呼语与联系对象。
           </aside>
           <details class="usage-guide" id="boss-usage">
-            <summary>查看安装与使用步骤（首次使用请展开）</summary>
+            <summary>安装与使用步骤</summary>
             <div class="usage-content">
               <ol class="usage-steps">
                 <li><strong>安装脚本管理器</strong>用电脑浏览器打开 <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener noreferrer">Tampermonkey（油猴）官网</a>或 <a href="https://scriptcat.org/zh-CN/" target="_blank" rel="noopener noreferrer">ScriptCat（脚本猫）官网</a>，通过对应浏览器扩展商店安装其中一个。</li>
@@ -93,8 +89,8 @@
                 <li><strong>登录 BOSS 直聘并打开职位列表</strong>用本人账号进入 <a href="https://www.zhipin.com/web/geek/jobs" target="_blank" rel="noopener noreferrer">BOSS 直聘职位列表</a>，完成登录和正常搜索，确认右侧出现助手面板。按项目说明，在 BOSS 设置中开启打招呼功能。</li>
                 <li><strong>配置 AI，并替换默认角色</strong>在助手中点击“AI配置”，选择自己使用的模型服务商，填写 API Key、API URL 和模型名称。在“AI角色设定（系统提示词）”中粘贴下方真实信息提示词，保存后重新打开检查，再测试连接。API Key 只填写在自己的助手配置里，不要发给他人或粘贴到聊天消息中。</li>
                 <li><strong>上传简历并核对内容</strong>进入“插件设置”，上传 PDF、Word 或 TXT 简历（文件小于 10MB）。先检查提取后的文字，再点击“AI分析简历”；若扫描版 PDF 无法识别，改为粘贴可编辑的简历文字。逐条核对生成的招呼语，删除不符合本人情况的描述。</li>
-                <li><strong>填写筛选条件，小范围试用</strong>例如“职位名包含”填“嵌入式,电子工程师”，“工作地包含”填“福州,厦门”，多个词用逗号分隔；按需设置 HR 活跃状态和猎头过滤。先人工确认岗位专业、学历、应届身份等要求，点击“启动海投”，检查最初几次沟通是否符合预期；需要暂停时点击“停止海投”。</li>
-                <li><strong>按需使用自动聊天和简历发送</strong>批量沟通与智能聊天是不同模式。确认简历、AI角色和回复结果可靠后，再决定是否在聊天页使用“开始智能聊天”或开启自动发送简历。这些功能会实际联系 HR、发送消息或简历，请持续留意沟通内容，并亲自确认薪资、到岗时间等重要事项。</li>
+                <li><strong>填写筛选条件，小范围试用</strong>用逗号分隔职位和城市，如“嵌入式,电子工程师”和“福州,厦门”。支持多城市轮询、筛选 HR 活跃状态、排除猎头和记录已联系岗位。人工核对专业、学历及应届资格后再启动，先检查最初几次沟通；需要暂停时点“停止海投”。</li>
+                <li><strong>按需使用自动聊天和简历发送</strong>确认 AI 角色和回复结果后，可在聊天页开启“开始智能聊天”，或设置自动发送附件、图片简历。这些操作会实际联系 HR，涉及薪资和到岗时间时请本人确认。</li>
               </ol>
               <h3>可复制的真实信息提示词</h3>
               <pre class="share-text" id="boss-ai-prompt">你是求职沟通助手。只能根据我提供的真实简历和已确认信息回答。不得编造或夸大专业、学历、成绩、实习、项目、证书、技能和工作经验；简历中没有的信息请明确说明“需要本人确认”。不得替我承诺薪资、到岗时间、出差安排或接受录用。回复应简洁、礼貌；遇到重要条件、个人敏感信息或不确定事项，提示由本人继续沟通。</pre>
@@ -102,18 +98,18 @@
                 <button class="copy" type="button" data-copy-target="boss-ai-prompt" data-copy-status="boss-copy-status" data-copy-success="已复制，请粘贴到助手的 AI角色设定中并保存。">复制真实信息提示词</button>
                 <span class="status" id="boss-copy-status" role="status" aria-live="polite"></span>
               </div>
-              <p>当前版本连接硅基流动时，不会将“AI角色设定”作为系统消息传入；使用该配置时建议保持自动聊天关闭。其他配置下，替换提示词也不能保证 AI 永不出错，关键沟通仍需本人核对。调用 AI 时，相关简历文本及对话可能发送到你配置的模型服务商，请先去除不必要的个人敏感信息。</p>
+              <p>在所示版本中，硅基流动配置不会传入 AI 角色设定，请关闭自动聊天。使用模型 API 时，简历文本和对话可能发送给服务商，请先去除不必要的个人敏感信息。</p>
               <h3>常见问题</h3>
               <p><strong>页面没有助手面板：</strong>确认在电脑浏览器的 BOSS 职位列表页，脚本已启用且有网站访问、用户脚本执行权限，再刷新页面。</p>
               <p><strong>AI 分析失败：</strong>检查 API Key、接口地址、模型名及服务额度，并检查简历文字是否提取完整。网页中的普通聊天账号不等同于 API Key。</p>
               <p><strong>运行异常或出现验证：</strong>点击“停止海投”，按平台正常流程处理；投递数量和频率以当前账号及平台规则为准。</p>
             </div>
           </details>
-          <p class="source-note">说明依据：<a href="https://github.com/DYxiaochen/AI-BossJob/blob/main/README.md" target="_blank" rel="noopener noreferrer">项目 README</a>与 GitHub V2.0.0.0 源码，整理于2026年10月26日。第三方开源工具，功能兼容性以项目更新为准；本网站未登录求职账号验证实际投递效果。</p>
+          <p class="source-note"><a href="https://github.com/DYxiaochen/AI-BossJob/blob/main/README.md" target="_blank" rel="noopener noreferrer">项目说明</a> · 使用步骤对应 V2.0.0.0，兼容性以项目更新为准。</p>
         </article>
       </div>
       <div id="panel-baidu" data-tool-panel hidden>
-        <h2 id="baidu-share-title">百度网盘：一键网申插件等2个文件</h2>
+        <h2 id="baidu-share-title">一键网申插件合集</h2>
         <pre class="share-text" id="share-text">通过百度网盘分享的文件：一键网申插件等2个文件
 链接:https://pan.baidu.com/s/1fTSlIlI8SqwI4DWJA-foNw
 提取码:k7qa
@@ -124,20 +120,19 @@
         </div>
         <figure class="file-preview">
           <img src="./images/job-tools-baidu-share.jpg" loading="lazy" alt="百度网盘文件列表，显示一键网申插件和智能投简历插件合集">
-          <figcaption>百度网盘分享文件列表</figcaption>
         </figure>
       </div>
       <div id="panel-workshop" data-tool-panel hidden>
         <article class="resource-card">
           <h2 id="workshop-title">简历制作工坊（学生版）</h2>
-          <p>本地浏览器编辑简历，可预览并导出 PDF、Word。建议使用电脑端 Chrome 或 Edge；简历内容保存在当前浏览器中。</p>
+          <p>建议用电脑端 Chrome 或 Edge。简历保存在当前浏览器，请及时导出备份。</p>
           <a class="resource-link" href="./resume-workshop/" target="_blank" rel="noopener noreferrer">打开简历制作工坊 ↗</a>
         </article>
       </div>
       <div id="panel-magic" data-tool-panel hidden>
         <article class="resource-card">
           <h2 id="magic-resume-title">魔方简历（Magic Resume）</h2>
-          <p>AI 驱动的简历编辑与模板工具；使用前需要自行配置模型 API。</p>
+          <p>使用 AI 功能需自行配置模型 API。</p>
           <a class="resource-link" href="https://magicv.art/" target="_blank" rel="noopener noreferrer">访问魔方简历 ↗</a>
           <div class="magic-gallery">
             <figure>
@@ -158,34 +153,26 @@
       <div id="panel-offerbiye" data-tool-panel hidden>
         <article class="resource-card" aria-labelledby="offerbiye-title">
           <h2 id="offerbiye-title">OfferBiye（笔咚AI）</h2>
-          <p>第三方 AI 笔试与面试辅助产品。官网公开介绍包括截图题目解析、图形推理、数理逻辑、言语理解及数据结构与算法等题型，并提供电脑客户端和手机、平板端入口。本页按日常刷题和模拟面试的准备场景介绍使用流程。</p>
           <div class="actions">
-            <a class="resource-link" href="https://www.offerbiye.com/" target="_blank" rel="noopener noreferrer">打开 OfferBiye 官网 ↗</a>
-            <a class="resource-link" href="https://h5.offerbiye.com/" target="_blank" rel="noopener noreferrer">手机 / 平板入口 ↗</a>
-            <a class="resource-link" href="https://www.offerbiye.com/login?redirect=%2Fdashboard%2Fpackages" target="_blank" rel="noopener noreferrer">登录查看试用与套餐 ↗</a>
+            <a class="resource-link" href="https://www.offerbiye.com/" target="_blank" rel="noopener noreferrer">OfferBiye 官网 ↗</a>
+            <a class="resource-link" href="https://h5.offerbiye.com/" target="_blank" rel="noopener noreferrer">手机和平板 ↗</a>
+            <a class="resource-link" href="https://www.offerbiye.com/login?redirect=%2Fdashboard%2Fpackages" target="_blank" rel="noopener noreferrer">登录看试用与套餐 ↗</a>
           </div>
           <aside class="usage-note" aria-label="试用与收费说明">
-            <strong>有免费试用入口，不代表永久免费。</strong>目前未核实免费次数或时长、有效期、适用功能及套餐金额。请登录官网核对后再决定是否付费；本页不承诺任何免费额度或答题正确率。
+            试用额度、有效期、适用功能及套餐价格请登录官网查看。正式测评、笔试或面试请遵守主办方的工具使用要求。
           </aside>
-          <details class="usage-guide" id="offerbiye-usage" open>
+          <details class="usage-guide" id="offerbiye-usage">
             <summary>登录、试用与练习</summary>
             <div class="usage-content">
               <ol class="usage-steps">
-                <li><strong>打开官方入口，使用本人账号登录</strong>电脑点击上方官网入口，手机或平板可点击 H5 入口。进入登录页后，按当前提供的微信扫码、手机号验证码或账号密码方式操作；注册及验证由本人完成。</li>
-                <li><strong>先看试用范围和扣费规则</strong>点击“登录查看试用与套餐”，检查账户是否有可用试用额度，以及额度用于笔试还是面试、按次还是按时长计算、何时到期。未显示或不清楚的项目，先向官网客服确认，不要把“免费试用”理解为所有功能免费。</li>
-                <li><strong>阅读官网教程，选择设备与功能</strong>回到官网查看“使用教程”，选择需要体验的笔试或面试辅助入口。若所选功能要求安装客户端，只从官网客户端下载入口获取对应系统版本；手机与电脑是否需要配合使用，按官方当前教程操作。</li>
-                <li><strong>用一道练习题试用笔试解析</strong>选一道允许自行练习的旧题或公开题目，按官方教程截图或提交题目，检查文字、图形和选项是否识别完整，再查看生成的答案与步骤。先与可靠题解对照，确认是否真正理解解法，并观察本次消耗的额度。</li>
-                <li><strong>先做短时间模拟面试</strong>进入面试辅助入口，先用自我介绍、项目经历等练习题测试。如当前界面提供简历、题库、语音或设备设置，只按提示提供练习所需材料和权限，核对识别内容和回答建议是否符合本人真实经历。实时语音、简历定制等具体能力尚未由本站实测，不应仅凭宣传认定可用。</li>
-                <li><strong>核对与复盘，再决定是否继续使用</strong>不直接照读或照抄 AI 答案；记录易错题和表达问题，用自己的话重新作答。使用后查看剩余额度，结束录音或屏幕采集，退出账号；确认功能、费用和数据处理方式符合需求后，再决定是否购买套餐。</li>
+                <li><strong>登录后检查试用额度</strong>使用本人账号登录，核对笔试和面试功能各自的额度、扣费单位与到期时间。按官网教程选择设备和功能，需要安装时从官网下载客户端。</li>
+                <li><strong>试用笔试解析</strong>用一道公开练习题检查文字、图形和选项的识别结果，再对照可靠题解，核对答案和额度消耗。</li>
+                <li><strong>练习模拟面试</strong>从自我介绍或项目经历练起，核对建议是否符合本人经历。用自己的话重答，再查看剩余额度。</li>
               </ol>
-              <h3>使用前还需知道</h3>
-              <p><strong>用于练习与准备：</strong>正式招聘测评、笔试或面试是否允许使用辅助工具，应遵守主办方的要求。</p>
-              <p><strong>保护个人材料：</strong>如需上传简历，先去除身份证号、家庭住址等非必要敏感信息；涉及录音或屏幕采集时，先了解内容会上传到哪里、保存多久，并取得必要的同意。</p>
-              <p><strong>页面打不开或入口变化：</strong>先核对域名是否为 offerbiye.com；遇到访问故障、登录后无额度或找不到对应入口，请查看官方说明或联系官网客服，勿从陌生人处购买账号或安装包。</p>
-              <p><strong>核实范围：</strong>以上是依据公开产品介绍和登录入口整理的上手指引，未登录账号测试客户端、账号内按钮或真实效果；功能名称、设备支持、操作界面及费用以官方当前页面为准。</p>
+              <p>上传简历前去除身份证号、家庭住址等敏感信息。录音或屏幕采集前确认上传位置、保存期限，取得必要同意，练习结束后关闭采集。</p>
+              <p class="source-note">可用功能和设备以官方页面为准。<a href="https://www.offerbiye.com/" target="_blank" rel="noopener noreferrer">官网功能说明</a> · <a href="https://www.offerbiye.com/login?redirect=%2Fdashboard%2Fpackages" target="_blank" rel="noopener noreferrer">套餐入口</a></p>
             </div>
           </details>
-          <p class="source-note">来源：<a href="https://www.offerbiye.com/" target="_blank" rel="noopener noreferrer">OfferBiye 官网公开介绍</a>、<a href="https://www.offerbiye.com/login?redirect=%2Fdashboard%2Fpackages" target="_blank" rel="noopener noreferrer">官方登录与套餐入口</a>；整理于2026年10月26日。官网部分页面当前访问不稳定，未将搜索摘要当作完整教程或已验证功能。</p>
         </article>
       </div>
     </section>

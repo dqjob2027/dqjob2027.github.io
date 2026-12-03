@@ -23,7 +23,6 @@ body{ font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif; b
 .topbar-left{ display:flex; align-items:center; gap:10px; min-width:0; }
 .logo{ font-size:16px; font-weight:700; white-space:nowrap; }
 .divider{ width:1px; height:22px; background:var(--border); }
-.resume-title{ font-weight:600; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .resume-select{ max-width:220px; padding:6px 8px; border:1px solid var(--border); border-radius:8px; background:var(--panel); color:var(--text); font-size:13px; }
 .topbar-right{ display:flex; align-items:center; gap:8px; }
 .wc-badge{ color:var(--muted); font-size:12px; white-space:nowrap; }
@@ -64,7 +63,6 @@ body{ font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif; b
 .editor-pane{ flex:1; overflow-y:auto; padding:22px 24px 60px; background:var(--bg); min-width:0; }
 .module-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
 .module-head h3{ font-size:18px; }
-.module-desc{ color:var(--muted); font-size:13px; margin-top:4px; }
 
 /* ===== 表单 ===== */
 .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
@@ -126,12 +124,11 @@ body.dark .mini-classic .m-side{ background:#334155; }
 
 /* ===== 工具/设置卡片 ===== */
 .tool-card{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:16px; box-shadow:var(--shadow); }
-.export-tip{ display:flex; gap:10px; align-items:flex-start; background:var(--accent-soft); border:1px solid var(--accent); color:var(--text); border-radius:10px; padding:12px 14px; margin-bottom:16px; font-size:13px; line-height:1.7; }
-.export-tip-icon{ font-size:18px; flex:0 0 auto; }
 .tool-card h4{ margin-bottom:8px; font-size:15px; }
 .tool-card p{ line-height:1.7; color:var(--text); }
 .tool-card .tips{ margin:10px 0 14px; padding-left:20px; line-height:1.9; color:var(--muted); }
 .tool-card.actions{ display:flex; gap:10px; flex-wrap:wrap; }
+.tool-card .import-warning{ flex-basis:100%; margin:0; }
 .storage-info{ color:var(--accent); font-size:13px; margin-top:8px; }
 .wc-list{ margin:10px 0; }
 .wc-row{ display:flex; justify-content:space-between; padding:7px 10px; border-bottom:1px solid var(--border); font-size:13px; }
