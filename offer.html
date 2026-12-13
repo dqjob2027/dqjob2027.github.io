@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Offer 对比 · 电气学院就业日历</title>
+  <link rel="stylesheet" href="./career.css">
+  <style>
+#offers{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
+#totals{margin-bottom:20px}
+#totals th,#totals td{min-width:110px;padding-inline:9px}
+#totals th:first-child{position:sticky;left:0;background:var(--paper);min-width:105px}
+#totals tr:nth-child(2),#totals tr:nth-child(4){color:var(--blue);font-weight:bold}
+#totals td{max-width:215px}
+#offers .grid{gap:10px}
+</style>
+</head>
+<body>
+  <main class="wrap"></main>
+  <script type="module" src="./offer.mjs"></script>
+</body>
+</html>

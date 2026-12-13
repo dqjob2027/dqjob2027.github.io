@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>我的清单 · 电气学院就业日历</title>
+  <link rel="stylesheet" href="./career.css">
+  <style>
+.progress-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 126px 72px;gap:12px;align-items:center}
+.progress-row a{font-weight:700;text-decoration:none;color:var(--ink)}
+#upcoming:empty{display:none}
+#upcoming button{text-align:left;justify-content:start}
+#upcoming button span{color:var(--blue);flex-shrink:0}
+.danger{color:var(--amber);background:var(--cream)}
+@media(max-width:700px){.progress-row{grid-template-columns:1fr 102px 60px;gap:8px}.progress-row>div{grid-column:1/-1}.progress-row select{font-size:14px}.progress-row button{padding:7px}}
+</style>
+</head>
+<body>
+  <main class="wrap"></main>
+  <script type="module" src="./plan.mjs"></script>
+</body>
+</html>

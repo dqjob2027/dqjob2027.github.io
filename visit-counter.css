@@ -29,3 +29,6 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+
+.site-visit-footer .visit-counter{background:transparent;border:0;box-shadow:none;color:inherit;font-size:12px;padding:0}
+.site-visit-footer .visit-count-value{font:inherit;color:inherit}

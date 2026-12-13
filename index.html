@@ -25,6 +25,14 @@
     @media(max-width:840px){.nav-inner{flex-direction:column;align-items:stretch;width:min(760px,calc(100% - 28px));gap:8px;padding:8px 0}.site-brand{font-size:14px}.site-mark{width:27px;height:27px;font-size:11px}}
     @media(max-width:560px){.switcher{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.nav-inner{width:calc(100% - 24px)}.switcher button{font-size:13px}}
     @media(prefers-color-scheme:dark){:root{--bar:#111923;--ink:#eef3fb;--muted:#c5d1e1;--blue:#2d67b0;--line:#394a5f;--shell-surface:#17212e;--shell-rail:#121c2a}}
+
+    .nav-inner{gap:14px}
+    #my-plan:before{content:'';display:inline-block;width:10px;height:13px;margin-right:6px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%)}
+    #my-plan{font-size:14px;font-weight:650;white-space:nowrap;color:var(--blue);border-radius:9px;text-decoration:none;padding:10px 12px;border:1px solid var(--line);background:var(--shell-surface)}
+    #my-plan[aria-current=page],#my-plan:hover{background:var(--blue);color:white}
+    @media(max-width:970px){.nav-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;width:min(760px,calc(100% - 24px));padding:6px 0}.switcher{grid-row:2;grid-column:1/-1}#my-plan{font-size:13px;padding:7px 10px}}
+    @media(max-width:560px){.switcher{padding:0;border:0;background:none}.switcher button{min-height:40px}.site-brand{font-size:13px;gap:6px}}
+    @media(prefers-color-scheme:dark){#my-plan:not([aria-current=page]):not(:hover){color:#a5cdff}}
   </style>
   <link rel="stylesheet" href="./interactions/site-interactions.css">
 </head>
@@ -40,31 +48,13 @@
         <button type="button" id="tab-interview" role="tab" aria-controls="section-panel" aria-selected="false" tabindex="-1" data-page="./interview-hub.html" data-title="面试">面试<span class="new-count" id="interview-unread" aria-hidden="true" hidden>1</span></button>
         <button type="button" id="tab-tools" role="tab" aria-controls="section-panel" aria-selected="false" tabindex="-1" data-page="./job-tools.html" data-title="求职工具">求职工具</button>
       </nav>
+      <a href="#plan" id="my-plan">我的清单</a>
     </div>
   </header>
   <main id="section-panel" role="tabpanel" aria-labelledby="tab-events">
     <iframe id="content" title="招聘活动" loading="eager"></iframe>
   </main>
-  <script>
-    const frame=document.querySelector('#content');
-    const tabs=[...document.querySelectorAll('[role="tab"]')];
-    const selectTab=(tab)=>{
-      tabs.forEach((item)=>{
-        item.setAttribute('aria-selected',String(item===tab));
-        item.tabIndex=item===tab?0:-1;
-      });
-      frame.parentElement.setAttribute('aria-labelledby',tab.id);
-      frame.title=tab.dataset.title;
-      const refresh=['招聘活动','找工作','找实习'].includes(tab.dataset.title);
-      frame.src=tab.dataset.page+(refresh?'?v='+Date.now():'');
-    };
-    tabs.forEach((tab)=>tab.addEventListener('click',()=>selectTab(tab)));
-    frame.addEventListener('load',()=>{
-      const innerSwitch=frame.contentDocument?.querySelector('.board-switch');
-      if(innerSwitch) innerSwitch.style.display='none';
-    });
-    selectTab(tabs[0]);
-  </script>
+  <script type="module" src="./shell.mjs"></script>
   <script type="module" src="./new-items.js"></script>
   <script type="module" src="./interview-unread.js"></script>
   <script type="module" src="./interactions/site-interactions.js"></script>

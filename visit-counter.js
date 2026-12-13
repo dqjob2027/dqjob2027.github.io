@@ -1,4 +1,5 @@
 (() => {
+  if (['localhost','127.0.0.1'].includes(location.hostname)) {document.querySelector('.site-visit-footer')?.remove();return}
   const visitCount = document.getElementById("visitCount");
   if (!visitCount || visitCount.dataset.started) return;
   visitCount.dataset.started = "true";

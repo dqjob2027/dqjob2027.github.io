@@ -36,6 +36,7 @@
     @media(max-width:560px){.tool-overview{gap:10px}.tool-entry{justify-content:flex-start;min-height:104px;padding:12px}.entry-title{font-size:15px}.entry-arrow{font-size:16px}.entry-description{font-size:12px}.tool-details{margin-top:20px}.share-text{font-size:13px}.usage-content{padding:4px 12px 16px}}
     @media(prefers-reduced-motion:reduce){.tool-entry,.entry-arrow{transition:none}.tool-entry:active,.tool-entry:hover .entry-arrow{transform:none}}
   </style>
+<link rel="stylesheet" href="./tools.css">
 </head>
 <body>
   <main>
@@ -57,15 +58,103 @@
         <span class="entry-heading"><span class="entry-title">魔方简历（Magic Resume）</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         <span class="entry-description">简历模板与在线编辑，AI 需自配模型 API。</span>
       </button>
-      <button class="tool-entry" type="button" data-tool-target="panel-campus" aria-controls="panel-campus" aria-expanded="false">
-        <span class="entry-heading"><span class="entry-title">全国校招信息汇总</span><span class="entry-arrow" aria-hidden="true">→</span></span>
+      <a class="tool-entry" target="_blank" rel="noopener noreferrer" href="https://wcn5yiabqbxh.feishu.cn/base/FBysbrfNWa22l7s6a2scDsfEnTf?table=tblPA2KMUBFbcATH&amp;view=vewYfpcGgF">
+        <span class="entry-heading"><span class="entry-title">全国校招信息汇总</span><span class="entry-arrow" aria-hidden="true">↗</span></span>
         <span class="entry-description">飞书在线表格</span>
-      </button>
+      </a>
       <button class="tool-entry" type="button" data-tool-target="panel-offerbiye" aria-controls="panel-offerbiye" aria-expanded="false">
         <span class="entry-heading"><span class="entry-title">OfferBiye（笔咚AI）</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         <span class="entry-description">笔面试练习 · 截图解析</span>
       </button>
     </section>
+    <section class="extras" aria-label="实用工具">
+ <a class="tool-entry" href="/#offer" target="_top"><span>Offer 对比</span><span aria-hidden="true">→</span></a>
+ <a class="tool-entry" href="/#steps" target="_top"><span>签约与毕业手续</span><span aria-hidden="true">→</span></a>
+ <details class="tool-entry" id="platforms"><summary>招聘平台检索</summary></details>
+</section>
+<div id="platform-panels" hidden>
+ <div class="platform-tabs"><button type="button" aria-pressed="true">找工作</button><button type="button" aria-pressed="false">找实习</button></div>
+ <div class="platform-block" id="platform-0" ><details><summary>BOSS直聘</summary><div class="platform-links">
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BA%94%E5%B1%8A%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E9%80%9A%E4%BF%A1%E5%BA%94%E5%B1%8A%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=IC%E8%AE%BE%E8%AE%A1%E5%BA%94%E5%B1%8A%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96%E5%BA%94%E5%B1%8A%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%BA%94%E5%B1%8A%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=PLC%E8%87%AA%E5%8A%A8%E5%8C%96%E5%BA%94%E5%B1%8A%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details>
+<details><summary>前程无忧 51JOB</summary><div class="platform-links">
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E9%80%9A%E4%BF%A1%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=IC%E8%AE%BE%E8%AE%A1%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=PLC%E8%87%AA%E5%8A%A8%E5%8C%96%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details>
+<details><summary>智联招聘</summary><div class="platform-links">
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E9%80%9A%E4%BF%A1%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=IC%E8%AE%BE%E8%AE%A1%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=PLC%E8%87%AA%E5%8A%A8%E5%8C%96%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details>
+<details><summary>猎聘</summary><div class="platform-links">
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%B7%9E%20%E5%B5%8C%E5%85%A5%E5%BC%8F%20%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%BB%BA%20%E9%80%9A%E4%BF%A1%20%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%BB%BA%20IC%E8%AE%BE%E8%AE%A1%20EDA%20%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%B7%9E%20%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96%20%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%BB%BA%20%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%20%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%BB%BA%20PLC%20%E8%87%AA%E5%8A%A8%E5%8C%96%20%E5%BA%94%E5%B1%8A%E7%94%9F" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details>
+<details><summary>实习僧</summary><div class="platform-links">
+                <a class="platform-link" href="https://www.shixiseng.com/campus?keyword=%E7%A6%8F%E5%B7%9E%E5%B5%8C%E5%85%A5%E5%BC%8F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/campus?keyword=%E7%A6%8F%E5%BB%BA%E9%80%9A%E4%BF%A1" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/campus?keyword=%E7%A6%8F%E5%BB%BAIC%E8%AE%BE%E8%AE%A1EDA" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/campus?keyword=%E7%A6%8F%E5%BB%BA%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/campus?keyword=%E7%A6%8F%E5%BB%BA%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/campus?keyword=%E7%A6%8F%E5%BB%BAPLC%E8%87%AA%E5%8A%A8%E5%8C%96" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details></div>
+<div class="platform-block" id="platform-1" hidden><details><summary>BOSS直聘</summary><div class="platform-links">
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%AE%9E%E4%B9%A0%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E9%80%9A%E4%BF%A1%E5%AE%9E%E4%B9%A0%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=IC%E8%AE%BE%E8%AE%A1%E5%AE%9E%E4%B9%A0%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96%E5%AE%9E%E4%B9%A0%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%AE%9E%E4%B9%A0%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.zhipin.com/web/geek/job?query=PLC%E8%87%AA%E5%8A%A8%E5%8C%96%E5%AE%9E%E4%B9%A0%E7%94%9F&amp;city=101230100" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details>
+<details><summary>前程无忧 51JOB</summary><div class="platform-links">
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E9%80%9A%E4%BF%A1%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=IC%E8%AE%BE%E8%AE%A1%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://we.51job.com/pc/search?jobArea=090200&amp;keyword=PLC%E8%87%AA%E5%8A%A8%E5%8C%96%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details>
+<details><summary>智联招聘</summary><div class="platform-links">
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E9%80%9A%E4%BF%A1%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=IC%E8%AE%BE%E8%AE%A1%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://sou.zhaopin.com/?jl=%E7%A6%8F%E5%B7%9E&amp;kw=PLC%E8%87%AA%E5%8A%A8%E5%8C%96%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details>
+<details><summary>猎聘</summary><div class="platform-links">
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%B7%9E%20%E5%B5%8C%E5%85%A5%E5%BC%8F%20%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%BB%BA%20%E9%80%9A%E4%BF%A1%20%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%BB%BA%20IC%E8%AE%BE%E8%AE%A1%20EDA%20%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%B7%9E%20%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96%20%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%BB%BA%20%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%20%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.liepin.com/zhaopin/?key=%E7%A6%8F%E5%BB%BA%20PLC%20%E8%87%AA%E5%8A%A8%E5%8C%96%20%E5%AE%9E%E4%B9%A0%E7%94%9F" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details>
+<details><summary>实习僧</summary><div class="platform-links">
+                <a class="platform-link" href="https://www.shixiseng.com/interns?keyword=%E7%A6%8F%E5%B7%9E%E5%B5%8C%E5%85%A5%E5%BC%8F" target="_blank" rel="noopener"><span>电子信息工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/interns?keyword=%E7%A6%8F%E5%BB%BA%E9%80%9A%E4%BF%A1" target="_blank" rel="noopener"><span>通信工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/interns?keyword=%E7%A6%8F%E5%BB%BAIC%E8%AE%BE%E8%AE%A1EDA" target="_blank" rel="noopener"><span>微电子科学与工程</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/interns?keyword=%E7%A6%8F%E5%BB%BA%E7%94%B5%E6%B0%94%E8%87%AA%E5%8A%A8%E5%8C%96" target="_blank" rel="noopener"><span>电气工程及其自动化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/interns?keyword=%E7%A6%8F%E5%BB%BA%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94" target="_blank" rel="noopener"><span>建筑电气与智能化</span><span>→</span></a>
+                <a class="platform-link" href="https://www.shixiseng.com/interns?keyword=%E7%A6%8F%E5%BB%BAPLC%E8%87%AA%E5%8A%A8%E5%8C%96" target="_blank" rel="noopener"><span>电气工程与智能控制</span><span>→</span></a>
+              </div></details></div>
+</div>
     <section class="tool-details" id="tool-details" hidden>
       <div class="details-heading"><button class="back-overview" type="button" id="back-overview"><span aria-hidden="true">←</span> 返回工具列表</button></div>
       <div id="panel-boss" data-tool-panel hidden>
@@ -146,10 +235,6 @@
           </div>
         </article>
       </div>
-      <div id="panel-campus" data-tool-panel hidden>
-        <h2 id="campus-recruitment-title">全国校招信息汇总</h2>
-        <a class="resource-link" href="https://wcn5yiabqbxh.feishu.cn/base/FBysbrfNWa22l7s6a2scDsfEnTf?table=tblPA2KMUBFbcATH&amp;view=vewYfpcGgF" target="_blank" rel="noopener noreferrer">查看全国校招信息 ↗</a>
-      </div>
       <div id="panel-offerbiye" data-tool-panel hidden>
         <article class="resource-card" aria-labelledby="offerbiye-title">
           <h2 id="offerbiye-title">OfferBiye（笔咚AI）</h2>
@@ -179,6 +264,13 @@
   </main>
   <footer class="site-visit-footer"><span class="visit-counter" aria-live="polite">访问次数：<strong class="visit-count-value" id="visitCount">统计中</strong></span></footer>
   <script>
+    const box=document.querySelector('#platforms'), panelsBox=document.querySelector('#platform-panels');
+    const platformTabs=[...document.querySelectorAll('.platform-tabs button')];
+    box.ontoggle=()=>{panelsBox.hidden=!box.open};
+    platformTabs.forEach((b,i)=>b.onclick=()=>platformTabs.forEach((v,j)=>{
+      v.setAttribute('aria-pressed',String(i===j));
+      document.querySelector('#platform-'+j).hidden=i!==j;
+    }));
     const entries = [...document.querySelectorAll('[data-tool-target]')];
     const panels = [...document.querySelectorAll('[data-tool-panel]')];
     const details = document.getElementById('tool-details');
@@ -186,6 +278,8 @@
     let selectedEntry = null;
     entries.forEach((entry) => {
       entry.addEventListener('click', () => {
+        if(entry.getAttribute('aria-expanded')==='true'){document.getElementById('back-overview').click();return}
+        box.open=false;
         selectedEntry = entry;
         entries.forEach((item) => item.setAttribute('aria-expanded', String(item === entry)));
         panels.forEach((panel) => { panel.hidden = panel.id !== entry.dataset.toolTarget; });
