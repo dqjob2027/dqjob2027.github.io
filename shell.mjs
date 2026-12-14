@@ -11,11 +11,17 @@ const extra={
   history:['exams','postgraduate/history-timeline.html','考研时间轴']
 };
 const plan=document.querySelector('#my-plan');
+let countedDay='';
 function counts(){
-  const n=data().items.filter(i=>i.stage!=='已结束'&&[i.next,i.written,i.interview,i.start,i.deadline].some(d=>d?.slice(0,10)===chinaDay())).length;
+  countedDay=chinaDay();
+  const n=data().items.filter(i=>i.stage!=='已结束'&&[i.next,i.written,i.interview,i.start,i.deadline].some(d=>d?.slice(0,10)===countedDay)).length;
   plan.textContent='我的清单'+(n?' · 今日 '+n:'');
 }
 counts();addEventListener('storage',counts);
+const refreshDay=()=>{if(!document.hidden&&chinaDay()!==countedDay)counts()};
+addEventListener('focus',refreshDay);
+document.addEventListener('visibilitychange',refreshDay);
+window.setInterval(refreshDay,60000);
 function select(){
   const [name,params='']=location.hash.slice(1).split('?');
   const side=Object.hasOwn(extra,name)?extra[name]:null;

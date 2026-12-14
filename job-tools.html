@@ -10,7 +10,7 @@
     :root{--ink:#17263b;--muted:#526176;--accent:#1d55a5;--line:#dbe4ee;--ease:cubic-bezier(.2,.8,.2,1);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f3f6fa}
     *{box-sizing:border-box}body{margin:0}main{width:min(1120px,100%);margin:auto;padding:clamp(24px,4vw,54px) clamp(16px,4vw,32px) 56px}[hidden]{display:none!important}
     .page-heading{margin-bottom:clamp(18px,3vw,28px)}h1{margin:0;font-size:clamp(29px,4vw,42px);line-height:1.18;letter-spacing:-.035em}
-    .tool-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;scroll-margin-top:20px}
+    .tool-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:14px;scroll-margin-top:20px}
     .tool-entry{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;min-width:0;min-height:108px;padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s,transform .18s var(--ease)}
     .tool-entry:hover{border-color:#aebfd5;background:#f8fbff;box-shadow:0 4px 14px rgba(25,52,89,.06)}.tool-entry:active{transform:translateY(1px)}.tool-entry[aria-expanded="true"]{border-color:var(--accent);background:#edf4ff;box-shadow:inset 3px 0 var(--accent)}
     .entry-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.entry-title{font-size:17px;font-weight:700;line-height:1.45}.entry-arrow{flex:none;color:var(--accent);font-size:19px;line-height:1;transition:transform .18s var(--ease)}.tool-entry:hover .entry-arrow{transform:translateX(3px)}
@@ -66,12 +66,16 @@
         <span class="entry-heading"><span class="entry-title">OfferBiye（笔咚AI）</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         <span class="entry-description">笔面试练习 · 截图解析</span>
       </button>
+      <a class="tool-entry" href="/#offer" target="_top">
+        <span class="entry-heading"><span class="entry-title">Offer 对比</span><span class="entry-arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool-entry" href="/#steps" target="_top">
+        <span class="entry-heading"><span class="entry-title">签约与毕业手续</span><span class="entry-arrow" aria-hidden="true">→</span></span>
+      </a>
+      <button class="tool-entry" id="platforms" type="button" aria-controls="platform-panels" aria-expanded="false">
+        <span class="entry-heading"><span class="entry-title">招聘平台检索</span><span class="entry-arrow" aria-hidden="true">→</span></span>
+      </button>
     </section>
-    <section class="extras" aria-label="实用工具">
- <a class="tool-entry" href="/#offer" target="_top"><span>Offer 对比</span><span aria-hidden="true">→</span></a>
- <a class="tool-entry" href="/#steps" target="_top"><span>签约与毕业手续</span><span aria-hidden="true">→</span></a>
- <details class="tool-entry" id="platforms"><summary>招聘平台检索</summary></details>
-</section>
 <div id="platform-panels" hidden>
  <div class="platform-tabs"><button type="button" aria-pressed="true">找工作</button><button type="button" aria-pressed="false">找实习</button></div>
  <div class="platform-block" id="platform-0" ><details><summary>BOSS直聘</summary><div class="platform-links">
@@ -266,7 +270,6 @@
   <script>
     const box=document.querySelector('#platforms'), panelsBox=document.querySelector('#platform-panels');
     const platformTabs=[...document.querySelectorAll('.platform-tabs button')];
-    box.ontoggle=()=>{panelsBox.hidden=!box.open};
     platformTabs.forEach((b,i)=>b.onclick=()=>platformTabs.forEach((v,j)=>{
       v.setAttribute('aria-pressed',String(i===j));
       document.querySelector('#platform-'+j).hidden=i!==j;
@@ -276,10 +279,24 @@
     const details = document.getElementById('tool-details');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let selectedEntry = null;
+    function showPlatforms(open) {
+      box.setAttribute('aria-expanded', String(open));
+      panelsBox.hidden = !open;
+    }
+    function closeDetails() {
+      details.hidden = true;
+      panels.forEach((panel) => { panel.hidden = true; });
+      entries.forEach((entry) => entry.setAttribute('aria-expanded', 'false'));
+    }
+    box.addEventListener('click', () => {
+      const open = panelsBox.hidden;
+      if (open) closeDetails();
+      showPlatforms(open);
+    });
     entries.forEach((entry) => {
       entry.addEventListener('click', () => {
         if(entry.getAttribute('aria-expanded')==='true'){document.getElementById('back-overview').click();return}
-        box.open=false;
+        showPlatforms(false);
         selectedEntry = entry;
         entries.forEach((item) => item.setAttribute('aria-expanded', String(item === entry)));
         panels.forEach((panel) => { panel.hidden = panel.id !== entry.dataset.toolTarget; });
@@ -292,9 +309,7 @@
       });
     });
     document.getElementById('back-overview').addEventListener('click', () => {
-      details.hidden = true;
-      panels.forEach((panel) => { panel.hidden = true; });
-      entries.forEach((entry) => entry.setAttribute('aria-expanded', 'false'));
+      closeDetails();
       selectedEntry.focus({preventScroll: true});
       selectedEntry.scrollIntoView({behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'nearest'});
     });

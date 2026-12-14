@@ -1,7 +1,5 @@
 .tool-entry{text-decoration:none}
-.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;gap:14px}
-.extras .tool-entry{flex-direction:row;align-items:center;justify-content:space-between;min-height:68px;font-size:16px;font-weight:700;text-align:left}
-.extras .tool-entry>summary{width:100%;cursor:pointer}
+#platforms[aria-expanded=true] .entry-arrow{transform:rotate(90deg)}
 #platform-panels{padding:20px 0}
 .platform-tabs,.platform-links{display:flex;gap:9px;flex-wrap:wrap}
 .platform-tabs button,.platform-link{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);padding:10px;min-height:42px;display:flex;gap:12px;align-items:center;text-decoration:none;cursor:pointer}
@@ -10,13 +8,10 @@
 .platform-block summary{padding:12px 0;cursor:pointer;font-weight:600}
 @media(max-width:660px){
  main{padding:18px 14px 56px}
- .tool-overview,.extras{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .tool-overview{gap:9px}
  .tool-entry{min-height:104px;padding:13px 12px;justify-content:flex-start}
  .entry-heading{gap:3px}
  .entry-description{line-height:1.5;font-size:12px}
- .entry-title,.extras .tool-entry{font-size:15px}
- .extras .tool-entry{min-height:54px}
- .extras{margin-top:9px}
- #platforms{grid-column:1/-1}
+ .entry-title{font-size:15px}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.tool-entry:hover{transform:translateY(-2px)}}

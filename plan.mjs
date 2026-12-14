@@ -1,5 +1,5 @@
 import {$,$$,esc,options,route,heading,data,save,query,majors9,stages,calendar,excel,download,toast,chinaDay} from './career.mjs';
-const host=$('main'),today=chinaDay();
+const host=$('main');
 const directions='嵌入式 C/C++ 电路设计 硬件测试 软件测试 无线通信 通信网络 数据处理 IC设计 芯片验证 版图 EDA 半导体工艺 电气控制 PLC/自动化 电力电子 供配电 建筑智能化 楼宇自控 弱电系统 电气调试 量子技术 交通规划 智能交通 轨道交通'.split(' ');
 const fields={major:['专业',majors9],degree:['学历',['本科','硕士','博士']],city:['意向城市'],direction:['方向',directions],english:['英语',['未过四级','四级','六级']],nature:['企业性质',['国企','央企','民营','外资','事业单位']]};
 function preferences(){
@@ -15,25 +15,28 @@ function preferences(){
   };
 }
 const types=['工作','实习','活动','考公考编','升学','其他'];
-const keyDate=i=>{
+const keyDate=(i,today)=>{
   const dates=[i.next,i.written,i.interview,i.start,i.deadline].filter(Boolean).sort();
   return dates.find(t=>t.slice(0,10)>=today)||dates.at(-1)||'';
 };
 const format=str=>str?.slice(0,16).replace('T',' ')||'';
-let kind='',stage='',q='';
+let kind='',stage='',q='',renderedDay='';
 function list(){
+  const today=chinaDay();
+  renderedDay=today;
   const items=data().items;
-  const upcoming=items.filter(i=>i.stage!=='已结束'&&keyDate(i)&&keyDate(i).slice(0,10)>=today).sort((a,b)=>keyDate(a).localeCompare(keyDate(b)));
+  const dateOf=i=>keyDate(i,today);
+  const upcoming=items.filter(i=>i.stage!=='已结束'&&dateOf(i)&&dateOf(i).slice(0,10)>=today).sort((a,b)=>dateOf(a).localeCompare(dateOf(b)));
   $('#upcoming').innerHTML=upcoming.slice(0,5).map((item,n)=>{
-    const start=keyDate(item);
-    const conflict=upcoming.some((i,k)=>n!==k&&start.length>10&&keyDate(i).length>10&&(start===keyDate(i)||(!item.next&&!i.next&&item.end&&i.end&&i.start<item.end&&item.start<i.end)));
+    const start=dateOf(item);
+    const conflict=upcoming.some((i,k)=>n!==k&&start.length>10&&dateOf(i).length>10&&(start===dateOf(i)||(!item.next&&!i.next&&item.end&&i.end&&i.start<item.end&&item.start<i.end)));
     return `<button data-edit="${esc(item.id)}"><span>${format(start).slice(5)}</span>${esc(item.company||item.title)}${conflict?'<b class="pill warn">时间重叠</b>':''}</button>`;
   }).join('');
   const picked=items.map((item,index)=>({item,index})).filter(({item:i})=>(!kind||i.kind===kind)&&(!stage||i.stage===stage)&&[i.title,i.company,i.notes].join(' ').toLowerCase().includes(q.toLowerCase()));
   $('#list').innerHTML=picked.map(({item:i,index})=>`<article class="progress-row">
     <div>${i.path?route(i.path,i.title,''):`<strong>${esc(i.title)}</strong>`}<p class="muted">${esc([i.kind,i.company,i.venue].filter(Boolean).join(' · '))}</p></div>
     <select data-record="${esc(i.id)}" aria-label="${esc(i.title)}进度">${options(stages,i.stage)}</select>
-    <span class="muted">${esc(format(keyDate(i)))||'—'}</span>
+    <span class="muted">${esc(format(dateOf(i)))||'—'}</span>
     <button data-edit="${esc(i.id)}">编辑</button></article>`).join('')||`<div class="empty">${items.length?'没有符合条件的记录':'还没有收藏'}<div class="row" style="justify-content:center;margin-top:14px">${route('jobs','找工作')}${route('events','看活动')}${route('positions','选岗位')}</div></div>`;
 }
 function edit(id){
@@ -64,7 +67,7 @@ function edit(id){
   const read=()=>({...item,id:item.id||crypto.randomUUID(),...Object.fromEntries(new FormData(form))});
   $('[data-close]',dlg).onclick=()=>dlg.close();
   $('#ics').onclick=()=>{
-    const i=read(),start=keyDate(i);
+    const i=read(),start=keyDate(i,chinaDay());
     if(!start||!i.title.trim()){$('#feedback').textContent='请填写标题和提醒日期';return}
     calendar({...i,start,end:start===i.start?i.end:null,id:i.id+'-'+start});
   };
@@ -77,7 +80,7 @@ function edit(id){
     if(!form.elements.title.value.trim())return;
     const items=current();if(!items)return;
     const updated=read();
-    if(updated.stage==='已投递'&&!updated.applied)updated.applied=today;
+    if(updated.stage==='已投递'&&!updated.applied)updated.applied=chinaDay();
     if(!id)items.unshift(updated);else items[items.findIndex(i=>i.id===id)]=updated;
     if(save({items})){dlg.close();list()}
   };
@@ -89,7 +92,7 @@ async function exportTable(){
   const sheet=x.utils.aoa_to_sheet([['类型','单位','岗位或事项','进度','投递日期','截止日期','活动开始','笔试','面试','下次跟进','地点','备注','来源'],...rows]);
   sheet['!cols']=[12,30,42,14,15,15,22,22,22,22,30,40,48].map(wch=>({wch}));
   x.utils.book_append_sheet(book,sheet,'我的清单');
-  x.writeFile(book,'我的清单-'+today+'.xlsx');
+  x.writeFile(book,'我的清单-'+chinaDay()+'.xlsx');
 }
 async function restore(file){
   if(!file)return;
@@ -117,16 +120,20 @@ function planner(){
   </div><dialog aria-labelledby="edit-title"></dialog>`;
   host.onclick=e=>{const btn=e.target.closest('[data-edit]');if(btn)edit(btn.dataset.edit)};
   window.addEventListener('storage',list);
+  const refreshDay=()=>{if(!document.hidden&&chinaDay()!==renderedDay)list()};
+  window.addEventListener('focus',refreshDay);
+  document.addEventListener('visibilitychange',refreshDay);
+  window.setInterval(refreshDay,60000);
   $('#kind').onchange=e=>{kind=e.target.value;list()};
   $('#stage').onchange=e=>{stage=e.target.value;list()};
   $('#q').oninput=e=>{q=e.target.value;list()};
   $('#list').onchange=e=>{
     const items=data().items,i=items.find(v=>v.id===e.target.dataset.record);
     if(!i){list();return}
-    i.stage=e.target.value;if(i.stage==='已投递'&&!i.applied)i.applied=today;
+    i.stage=e.target.value;if(i.stage==='已投递'&&!i.applied)i.applied=chinaDay();
     save({items});list();
   };
-  $('#backup').onclick=()=>download('我的清单-'+today+'.json',JSON.stringify({format:'ei-plan-1',items:data().items,profile:data().profile,schools:data().schools||[],materials:data().materials||[]}),'application/json');
+  $('#backup').onclick=()=>download('我的清单-'+chinaDay()+'.json',JSON.stringify({format:'ei-plan-1',items:data().items,profile:data().profile,schools:data().schools||[],materials:data().materials||[]}),'application/json');
   $('#xlsx').onclick=()=>exportTable().catch(()=>toast('无法导出，请先备份清单'));
   $('#restore').onclick=()=>$('#file').click();
   $('#file').onchange=e=>{restore(e.target.files[0]);e.target.value=''};

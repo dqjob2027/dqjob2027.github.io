@@ -3,7 +3,8 @@ import {jobItem} from './new-items-core.mjs';
 import {applicantCopy} from './applicant-copy.mjs';
 import {matchMajor,grades,opening,educationText,internshipInfo,profileMatches} from './matching.mjs';
 
-const kind=document.body.dataset.board, intern=kind==='internships', today=chinaDay();
+const kind=document.body.dataset.board, intern=kind==='internships';
+let today=chinaDay();
 const prefs=data().profile||{}, form=$('#filters'), detail=$('#detail'), cards=$('#cards');
 const clean=t=>applicantCopy(String(t||'')).replace(/不再以旧高校页面[^。；]+。?/g,'').replace(/不改写为仅限男性。/g,'').replace(/原表另列本科专业，但不属于本站六个本科专业，本卡仅纳入交通运输工程硕士筛选。/g,'本科所列专业不含本院六个本科专业。').replace(/，本卡不纳入硕士筛选|，不按同属电气自动扩展/g,'').replace(/旧高校网址[^。]*本机访问超时[^。]*。?/g,'').replace(/(?:^|[；。])[^；。<]*(?:本机|本次(?:核查|访问|读取)|EgoLite|独立浏览器|HTTP\s*\d{3}|直接请求|自动访问|本轮检索)[^。<]*。?/g,' ').trim();
 const text=t=>clean(t).replace(/<br\s*\/?>/gi,'；').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&');
@@ -22,6 +23,13 @@ const rows=jobs.map((j,index)=>{
   const id=jobItem(j).id, {due,state}=opening(j,today);
   return {...j,index,key:hash(id),id,state,due,info:intern?internshipInfo(j):{},search:[j.company,j.title,j.city,j.district,j.directions?.join(' '),j.requirements,j.content,j.intro].join(' ').toLowerCase()};
 });
+function syncDay(){
+  const date=chinaDay();
+  if(date===today)return false;
+  today=date;
+  for(const row of rows)Object.assign(row,opening(row,today));
+  return true;
+}
 const select=(name,label,values)=>`<select name="${name}" aria-label="${label}"><option value="">${label}</option>${options(values)}</select>`;
 const unique=vals=>[...new Set(vals.filter(Boolean))];
 form.innerHTML=`<div class="search">
@@ -62,9 +70,9 @@ function setFilters(f){
 function record(j){
   return {id:kind+'-'+j.key,title:j.title,company:j.company,kind:intern?'实习':'工作',path:kind+'?id='+j.key,deadline:j.due,source:j.url,venue:j.city};
 }
-function flags(j){
+function flags(j,date=today){
   const badge=j.state==='可投递'?'ok':j.state==='已截止'?'ended':'warn';
-  return `<span class="pill ${badge}">${j.state}</span>${j.due?`<span class="due">${esc(j.due.slice(0,4)===today.slice(0,4)?j.due.slice(5):j.due)} 截止</span>`:''}`;
+  return `<span class="pill ${badge}">${j.state}</span>${j.due?`<span class="due">${esc(j.due.slice(0,4)===date.slice(0,4)?j.due.slice(5):j.due)} 截止</span>`:''}`;
 }
 const selectedMajor=()=>form.elements.major.value||(profileOn?prefs.major:'');
 function summaryText(j,chosen){
@@ -98,6 +106,7 @@ function renderCards(append=false){
   store();
 }
 function filter(reset=true){
+  syncDay();
   if(reset)limit=18;
   const f=values(),major=selectedMajor(),marked=new Set(data().items.map(i=>i.id));
   mine.setAttribute('aria-pressed',String(profileOn));
@@ -149,11 +158,13 @@ form.oninput=()=>filter();
 order.onchange=()=>filter();
 $('#resetButton').onclick=clear;
 $('#more').onclick=()=>{
+  if(syncDay())filter(false);
   const before=limit;limit+=24;renderCards(true);
   cards.children[before]?.querySelector('button.job-title')?.focus({preventScroll:true});
 };
 function openJob(j,reason=false){
   if(!j)return;
+  if(syncDay())filter(false);
   active=j;
   const item=record(j),major=selectedMajor();
   const target=/^(https?:\/\/|mailto:|tel:)/i.test(j.url)?j.url:'';
@@ -161,11 +172,11 @@ function openJob(j,reason=false){
   if(major)parts.sort((a,b)=>matchMajor(a,major)-matchMajor(b,major));
   const facts=[['工作地点',[j.city,j.district].filter(Boolean).join(' · ')],['时间',j.duration||'截止时间未公布'],['薪酬福利',j.benefits||'未公布']];
   const links=(j.eventSourceIds||[]).map((id,i)=>route('events?id='+encodeURIComponent(id),'关联活动'+(j.eventSourceIds.length>1?i+1:''),'btn soft')).join('');
-  detail.innerHTML=`<div class="bar between"><div class="row">${flags(j)}</div><div class="row">${star(item.id,j.title)}<button aria-label="关闭详情" data-close>关闭</button></div></div>
+  detail.innerHTML=`<div class="bar between"><div class="row" data-status-day="${today}" role="status">${flags(j)}</div><div class="row">${star(item.id,j.title)}<button aria-label="关闭详情" data-close>关闭</button></div></div>
   <section class="body stack">
    <h2 id="detail-title">${esc(text(j.title))}</h2><strong>${esc(j.company)}</strong>
    <div class="row">
-    ${target?`<a class="btn primary" href="${esc(target)}" target="_blank" rel="noopener noreferrer">${esc(j.state==='已截止'?'查看原公告':j.actionLabel||'查看招聘原文')} ↗</a>`:''}
+    ${target?`<a class="btn primary" data-job-source href="${esc(target)}" target="_blank" rel="noopener noreferrer">${esc(j.state==='已截止'?'查看原公告':j.actionLabel||'查看招聘原文')} ↗</a>`:''}
     ${j.state==='已截止'?'':'<button data-applied>记录已投递</button>'}
     ${j.copyValue?`<button data-copy>${esc(j.copyLabel||'复制')}</button>`:''}
     ${j.due&&j.state!=='已截止'?'<button data-calendar>加入日历</button>':''}${links}
@@ -181,7 +192,8 @@ function openJob(j,reason=false){
   if(reason){$('#why').focus({preventScroll:true});$('#why').scrollIntoView({block:'center'})}
 }
 detail.onclick=async e=>{
-  const b=e.target.closest('button');if(!b)return;
+  refreshDay();
+  const b=e.target.closest('button');if(!b||b.hidden)return;
   const item=record(active);
   if(b.hasAttribute('data-close'))detail.close();
   if(b.hasAttribute('data-star'))favorite(item);
@@ -192,11 +204,11 @@ detail.onclick=async e=>{
   if(b.hasAttribute('data-applied')){
     const existing=data().items.find(i=>i.id===item.id);
     if(existing&&!['已收藏','准备投递','已投递'].includes(existing.stage)&&!confirm('将当前进度改为已投递？'))return;
-    const applied={...item,...existing,stage:'已投递',applied:existing?.applied||today};
+    const applied={...item,...existing,stage:'已投递',applied:existing?.applied||chinaDay()};
     if(existing?save({items:data().items.map(i=>i.id===item.id?applied:i)}):add(applied))b.textContent='已记入清单';
   }
 };
-detail.onclose=()=>{if(form.elements.saved.checked)filter(false)};
+detail.onclose=()=>{if(form.elements.saved.checked||chinaDay()!==today)filter(false)};
 cards.onclick=e=>{
   if(e.target.closest('#clearAll'))return clear();
   const el=e.target.closest('article');if(!el)return;
@@ -228,3 +240,24 @@ if(query.has('id')){
 window.addEventListener('message',e=>{
   if(e.source===parent&&e.origin===location.origin&&e.data?.type==='ei-open-job')openJob(rows.find(j=>j.id===e.data.id));
 });
+function refreshDay(){
+  const date=chinaDay();
+  if(document.hidden||date===today)return;
+  if(!detail.open){filter(false);return}
+  const badge=$('[data-status-day]',detail);
+  if(badge.dataset.statusDay===date)return;
+  badge.dataset.statusDay=date;
+  const status=opening(active,date);
+  badge.innerHTML=flags(status,date);
+  if(status.state==='已截止'){
+    const source=$('[data-job-source]',detail);
+    if(source)source.textContent='查看原公告 ↗';
+    for(const button of $$('[data-applied],[data-calendar]',detail)){
+      if(document.activeElement===button)(source||$('[data-close]',detail)).focus({preventScroll:true});
+      button.hidden=true;
+    }
+  }
+}
+window.addEventListener('focus',refreshDay);
+document.addEventListener('visibilitychange',refreshDay);
+window.setInterval(refreshDay,60000);
