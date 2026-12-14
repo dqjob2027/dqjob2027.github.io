@@ -11,9 +11,9 @@
 </head>
 <body data-board="jobs">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月13日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月14日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
-    <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>可投递优先</option><option>最新收录</option><option>即将截止</option><option>匹配优先</option></select></div></div>
+    <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
     <button type="button" id="more" hidden>显示更多</button>
     <details id="updates"><summary>更新记录</summary><div class="rows"></div></details>
@@ -89,6 +89,130 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2026-12-14",
+        "cityRank": 5,
+        "status": "正在投递",
+        "statusClass": "open",
+        "company": "中国铁路兰州局集团有限公司",
+        "title": "2027校招（一）：车务、机务、电务、供电及房建",
+        "city": "多地",
+        "district": "甘肃、宁夏，按岗位表选兰州、嘉峪关、银川、中卫等站段",
+        "directions": [
+                "轨道交通",
+                "通信网络",
+                "供配电",
+                "电气调试"
+        ],
+        "intro": "国铁集团所属区域铁路运营单位，承担甘肃、宁夏等地的铁路运输与设施维护。",
+        "requirements": "2027届应届研究生或全日制本科，2026届已毕业离校未就业者可按原公告参加。要求主修专业为铁路方向、修读过铁路相关课程，须满足岗位健康条件。<br>本科：电子信息工程、通信工程可查27104–27106、27108；电气工程及其自动化可查27104–27107、27109；电气工程与智能控制可查27105、27106、27109；建筑电气与智能化可查27107、27110。<br>硕士：交通运输工程可查27101–27103，载运工具方向另查27104–27106；电气工程可查27104、27109。",
+        "content": "对应车务运转、货运与客运，机务乘务、机车及车辆检修，信号通信、供电维护及房建维修等一线岗位。",
+        "duration": "报名为2026年11月13日至2027年1月31日；每人限报1岗。",
+        "benefits": "需适应偏远地区、长期夜班及轮班；原公告未列具体薪资。",
+        "url": "https://rczp.china-railway.com.cn/page/platform/company_info_del.html?parentId=386&jmetazpxxid=11366",
+        "actionLabel": "查看公告并报名",
+        "note": "通过中国铁路人才招聘网注册登录，选择“公告（一）”中的岗位编号申请。具体人数、站段、专业与健康要求见<a href=\"https://rczp.china-railway.com.cn/upload/tinymce/202611/20261113/202611131031033_66934.pdf\" target=\"_blank\" rel=\"noopener\">官方岗位表</a>，勿与大专批次混淆。",
+        "source": "中国铁路人才招聘网兰州局官方公告（一）及附表。",
+        "majors": [
+                "电子信息工程",
+                "通信工程",
+                "电气工程及其自动化",
+                "建筑电气与智能化",
+                "电气工程与智能控制",
+                "交通运输工程",
+                "电气工程"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
+      {
+        "addedDate": "2026-12-14",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "苏州盛科通信股份有限公司",
+        "intro": "研发以太网交换芯片及相关解决方案，面向企业网、数据中心与工业网络等场景。",
+        "duration": "公司公众号12月1日发布热招信息，单岗未列具体截止日。",
+        "actionLabel": "查看职位并网申",
+        "note": "在官网单岗点击“立即投递”。<a href=\"https://mp.weixin.qq.com/s/XW9oJXfaWxr3wcS5vT747w\" target=\"_blank\" rel=\"noopener\">企业公众号12月热招原文</a>；<a href=\"https://jdjyw.jlu.edu.cn/portal/recruit/details?id=84f750b25c4a4d0bb379fef7012264b9\" target=\"_blank\" rel=\"noopener\">吉林大学就业网校招简章</a>。",
+        "source": "盛科通信官方校招职位、12月公众号原文及吉林大学就业网企业校招简章。",
+        "title": "2027校招：嵌入式软件工程师（J10149）",
+        "city": "苏州",
+        "district": "江苏苏州，办公地址按录用安排",
+        "directions": [
+                "嵌入式",
+                "C/C++",
+                "通信网络"
+        ],
+        "requirements": "吉林大学简章面向2027届本科及以上，列电子信息工程、通信等相关专业。官网要求熟练掌握C语言及数据结构；新一代电子信息技术硕士按嵌入式及通信背景匹配，专业归类以企业审核为准。",
+        "content": "开发网络芯片SDK和底层驱动，参与FPGA验证及芯片回片调试，改进自动化测试及交付流程。",
+        "url": "https://centec.zhiye.com/campus/detail?jobAdId=1f919188-e017-45dd-9fe7-519c568a77da",
+        "majors": [
+                "电子信息工程",
+                "通信工程",
+                "新一代电子信息技术（含量子技术等）"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
+      {
+        "addedDate": "2026-12-14",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "苏州盛科通信股份有限公司",
+        "intro": "研发以太网交换芯片及相关解决方案，面向企业网、数据中心与工业网络等场景。",
+        "duration": "公司公众号12月1日发布热招信息，单岗未列具体截止日。",
+        "actionLabel": "查看职位并网申",
+        "note": "在官网单岗点击“立即投递”。<a href=\"https://mp.weixin.qq.com/s/XW9oJXfaWxr3wcS5vT747w\" target=\"_blank\" rel=\"noopener\">企业公众号12月热招原文</a>；<a href=\"https://jdjyw.jlu.edu.cn/portal/recruit/details?id=84f750b25c4a4d0bb379fef7012264b9\" target=\"_blank\" rel=\"noopener\">吉林大学就业网校招简章</a>。",
+        "source": "盛科通信官方校招职位、12月公众号原文及吉林大学就业网企业校招简章。",
+        "title": "2027校招：芯片设计与验证工程师",
+        "city": "多地",
+        "district": "江苏苏州、南京；苏州设计和南京验证各有独立职位页",
+        "directions": [
+                "IC设计",
+                "芯片验证",
+                "EDA"
+        ],
+        "requirements": "吉林大学简章面向2027届本科及以上，列微电子、集成电路、通信和电子信息工程等专业；新一代电子信息技术按数字电路项目背景匹配。设计需掌握Verilog等，验证需熟悉SystemVerilog与UVM。",
+        "content": "<a href=\"https://centec.zhiye.com/campus/detail?jobAdId=6f4bb92b-9a00-4392-af4f-5be79a696c33\" target=\"_blank\" rel=\"noopener\">苏州芯片设计（J10141）</a>：完成数字模块RTL、IP集成和时序优化；<a href=\"https://centec.zhiye.com/campus/detail?jobAdId=f990912b-0c9e-45a8-b8bb-12d46564732d\" target=\"_blank\" rel=\"noopener\">南京芯片验证（J10144）</a>：搭建验证环境、编写用例并分析覆盖率。",
+        "url": "https://centec.zhiye.com/campus/detail?jobAdId=6f4bb92b-9a00-4392-af4f-5be79a696c33",
+        "majors": [
+                "电子信息工程",
+                "通信工程",
+                "微电子科学与工程",
+                "新一代电子信息技术（含量子技术等）"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
+      {
+        "addedDate": "2026-12-14",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "芯动科技（招聘官网用名）",
+        "title": "2027校招：数字IC设计工程师（J12712）",
+        "city": "多地",
+        "district": "职位地点栏列武汉、西安、成都；正文亦列珠海、大连为意向，实际定岗城市须确认",
+        "directions": [
+                "IC设计",
+                "芯片验证",
+                "EDA"
+        ],
+        "intro": "从事半导体IP及GPU等芯片研发。",
+        "requirements": "2027届校招，本科及以上，微电子、电子工程、通信等相关专业；需具备数字电路基础及RTL、FPGA或ASIC实践。新一代电子信息技术硕士按对应芯片方向匹配。",
+        "content": "参与GPU、高速接口及IP数字逻辑设计、仿真验证和芯片开发流程，协助片上系统及FPGA验证。",
+        "duration": "官网单岗未公布截止日。",
+        "url": "https://innosilicon.zhiye.com/campus/detail?jobAdId=a82f41a9-cd2e-417d-b34b-6aa1c95ccad4",
+        "actionLabel": "查看职位并网申",
+        "note": "使用芯动科技官网职位页的“立即投递”，按系统提示登录后选择工作意向。",
+        "source": "芯动科技官网J12712校招职位正文。",
+        "majors": [
+                "电子信息工程",
+                "通信工程",
+                "微电子科学与工程",
+                "新一代电子信息技术（含量子技术等）"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-13",
         "cityRank": 5,
@@ -19348,6 +19472,41 @@
 }
     ];
     const updateLogs = [
+      {
+        "date": "2026年12月14日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "中国铁路兰州局集团有限公司",
+                        "detail": "新增：2027校招（一）：车务、机务、电务、供电及房建。"
+                },
+                {
+                        "kind": "就业",
+                        "title": "苏州盛科通信股份有限公司",
+                        "detail": "新增：2027校招：嵌入式软件工程师（J10149）。"
+                },
+                {
+                        "kind": "就业",
+                        "title": "苏州盛科通信股份有限公司",
+                        "detail": "新增：2027校招：芯片设计与验证工程师。"
+                },
+                {
+                        "kind": "就业",
+                        "title": "芯动科技（招聘官网用名）",
+                        "detail": "新增：2027校招：数字IC设计工程师（J12712）。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "BrainCo（平台用名）",
+                        "detail": "新增：电机驱动研发实习生。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "博世电动工具（中国）有限公司（博世中国发布）",
+                        "detail": "新增：嵌入式AI软件开发实习生（智能感知）。"
+                }
+        ]
+},
       {
         "date": "2026年12月13日",
         "items": [
