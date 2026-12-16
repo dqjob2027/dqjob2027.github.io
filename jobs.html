@@ -11,7 +11,7 @@
 </head>
 <body data-board="jobs">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月14日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月16日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,91 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2026-12-16",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "环宇高科有限公司",
+        "title": "2027校招：产品经理、质量工程师、生产运营",
+        "city": "温州",
+        "district": "浙江温州，具体办公地点按录用安排",
+        "directions": [
+                "电气控制",
+                "供配电"
+        ],
+        "intro": "环宇集团与伊顿集团共同设立的低压电器企业，主要研发、生产和销售低压电器元件。",
+        "requirements": "面向2027届，三岗均列电气等工科类。原文未分岗注明学历门槛，电气工程及其自动化、电气工程与智能控制及电气工程硕士可先联系企业确认。另列的技术工程师明确面向机械设计制造及其自动化，不归入此卡。",
+        "content": "收录温州产品经理、质量工程师及生产运营三个储备岗位。公众号列岗位名称，未分岗公布具体职责或人数。",
+        "duration": "企业公众号于2026年12月14日发布，未列投递截止日。",
+        "benefits": "简章列管理与专业双通道、领导带教及职业技能培训；未公布岗位薪资。",
+        "url": "mailto:job@huyu.com.cn",
+        "actionLabel": "邮件投递简历",
+        "note": "简历按“姓名-意向岗位-意向城市”命名。也可按<a href=\"https://mp.weixin.qq.com/s/7iDw5gq_MqlGbvg8eOmqfw\" target=\"_blank\" rel=\"noopener\">环宇电气招聘原文</a>采用微信投递。",
+        "source": "环宇电气公众号2026年12月14日招聘原文。",
+        "majors": [
+                "电气工程及其自动化",
+                "电气工程与智能控制",
+                "电气工程"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
+      {
+        "addedDate": "2026-12-16",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "三门核电有限公司",
+        "title": "2027校招：运行与维修工程师",
+        "city": "台州",
+        "district": "浙江台州三门县",
+        "directions": [
+                "供配电",
+                "电气调试"
+        ],
+        "intro": "位于浙江台州的核电运营企业。",
+        "requirements": "面向2027届本科及以上，报到时需取得学历学位证；本科通过英语四级，研究生通过六级。两岗官网均列电气类，企业校招简章列电气工程及其自动化、电气工程与智能控制、电气工程等。运行岗还须能倒班。",
+        "content": "<a href=\"https://cnnc.zhiye.com/campus/detail?jobAdId=2778ef9e-b8aa-4c13-8d40-500935706c24\" target=\"_blank\" rel=\"noopener\">运行工程师（J31451）</a>负责厂站运行工作；<a href=\"https://cnnc.zhiye.com/campus/detail?jobAdId=437a498d-092b-486e-9e92-7fc44a37cd60\" target=\"_blank\" rel=\"noopener\">维修工程师（J31452）</a>负责厂站维修工作。",
+        "duration": "两个官网单岗均未列具体截止日；高校公告页面的展示期限不是网申截止。",
+        "url": "https://cnnc.zhiye.com/campus/detail?jobAdId=2778ef9e-b8aa-4c13-8d40-500935706c24",
+        "actionLabel": "查看运行岗并网申",
+        "note": "中核人才招聘网登录后按岗位编号投递。维修岗请使用工作内容内的单岗链接。<a href=\"https://job.hust.edu.cn/zpinfo1/2396417.htm\" target=\"_blank\" rel=\"noopener\">华中科技大学就业网转载简章</a>。",
+        "source": "中核人才招聘网两个单岗及华中科技大学就业网企业简章。",
+        "majors": [
+                "电气工程及其自动化",
+                "电气工程与智能控制",
+                "电气工程"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
+      {
+        "addedDate": "2026-12-16",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "中国科学院计算技术研究所",
+        "title": "2027招聘：EDA及芯片设计工程师（硕士或博士）",
+        "city": "北京",
+        "district": "北京海淀，工作地点以报考实验室岗位为准",
+        "directions": [
+                "EDA",
+                "IC设计",
+                "芯片验证"
+        ],
+        "intro": "面向计算机科学与技术的研究机构，设有处理器芯片等研究团队。",
+        "requirements": "2027年度工程师岗位要求硕士或博士；简章整体方向列电子信息、电子科学与技术、信息与通信工程等。新一代电子信息技术硕士需具备相应数字芯片或EDA研发经历，且须以单岗详细要求为准。该公告未将工程岗限定为2027届。",
+        "content": "处理器芯片重点实验室第6项为EDA/芯片设计工程师，涉及软件开发和芯片设计，包含专项项目聘用。只收录工程师机会，不混入博士专属研究岗。",
+        "duration": "公告称招聘官网常年开放，未列该岗截止日或名额。",
+        "benefits": "简章工程师类别列五险一金、补充医疗保险、班车、午餐补贴、带薪休假及体检等，具体以岗位录用约定为准。",
+        "url": "https://ict.cas.cn/rczp/202611/t20261127_8317218.html",
+        "actionLabel": "查看公告与网申二维码",
+        "note": "打开官网原文，扫描岗位表下方的网申二维码投递，联系邮箱用于咨询，不作为直接投递按钮。",
+        "source": "中国科学院计算技术研究所2027年度招聘公告，岗位编号6及工程师类说明。",
+        "majors": [
+                "新一代电子信息技术（含量子技术等）"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-14",
         "cityRank": 5,
@@ -839,8 +924,8 @@
       {
         "addedDate": "2026-12-08",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "清华大学",
         "title": "2027公开招聘：工程技术管理 / 机电运维（硕士及以上）",
         "city": "北京",
@@ -854,9 +939,9 @@
         "requirements": "2027届国内全日制应届生或2027年毕业的留学归国人员，须具备中国国籍并符合北京市落户政策，具体见公告。两岗均要求硕士及以上：学生社区工程技术管理接受电子信息、电气工程、自动化等类别；饮食服务中心机电运维接受电气、机械、自动化类，中共党员优先。",
         "content": "学生社区工程技术管理岗1人，负责项目实施管理、维修统筹与设施运维；饮食服务中心设备设施机电运维岗1人，参与机电设备建设、日常运维及智慧食堂建设。两岗均要求能按需调整工作时间。",
         "duration": "公告报名截止2026年12月13日，每人限报1个岗位。",
-        "url": "https://wenjuan.tsinghua.edu.cn/s/MNzQ7r/#",
-        "actionLabel": "打开官方报名",
-        "note": "从<a href=\"https://www.tsinghua.edu.cn/rsc/info/1044/2032.htm\" target=\"_blank\" rel=\"noopener\">清华大学人事处公告</a>下载报名表，按要求命名后在官方表单上传，岗位须与表内一致。",
+        "url": "https://www.tsinghua.edu.cn/rsc/info/1044/2032.htm",
+        "actionLabel": "查看原公告",
+        "note": "从<a href=\"https://www.tsinghua.edu.cn/rsc/info/1044/2032.htm\" target=\"_blank\" rel=\"noopener\">清华大学人事处公告</a>下载报名表，按要求命名后在官方表单上传，岗位须与表内一致。<br><a href=\"https://wenjuan.tsinghua.edu.cn/s/MNzQ7r/#\" target=\"_blank\" rel=\"noopener\">原报名问卷</a>已过报名期。<br>清华大学人事处公告列2026年12月13日截止，未见该批延期。主按钮保留原公告供参考。",
         "source": "清华大学人事处12月2日官方通知及岗位表，核对同页给出的报名表单。",
         "majors": [
                 "新一代电子信息技术（含量子技术等）",
@@ -1967,8 +2052,8 @@
       {
         "addedDate": "2026-11-29",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "志源电子（平台企业名）",
         "title": "电子工程师（应届／毕业一年内）",
         "city": "中山",
@@ -1983,8 +2068,8 @@
         "duration": "平台列2026年12月14日截止。",
         "benefits": "平台列6000–10000元/月，包食宿、年终奖。",
         "url": "https://www.shixiseng.com/intern/inn_idnwv61pv4qz",
-        "actionLabel": "查看校招职位",
-        "note": "通过实习僧投递中文简历。页面归类为校招全职，非实习。",
+        "actionLabel": "查看原公告",
+        "note": "通过实习僧投递中文简历。页面归类为校招全职，非实习。<br>该职位已下线，平台原列截止日为2026年12月14日，未找到同岗新入口。",
         "source": "实习僧单岗原文，浏览器读取到11月27日刷新及投递按钮。",
         "majors": [
                 "电子信息工程",
@@ -19472,6 +19557,41 @@
 }
     ];
     const updateLogs = [
+      {
+        "date": "2026年12月16日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "环宇高科有限公司",
+                        "detail": "新增：2027校招：产品经理、质量工程师、生产运营。"
+                },
+                {
+                        "kind": "就业",
+                        "title": "三门核电有限公司",
+                        "detail": "新增：2027校招：运行与维修工程师。"
+                },
+                {
+                        "kind": "就业",
+                        "title": "中国科学院计算技术研究所",
+                        "detail": "新增：2027招聘：EDA及芯片设计工程师（硕士或博士）。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "西门子中国（实习僧发布名称）",
+                        "detail": "新增：智能配电产品部实习生（中国及东亚总部）。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "东莞令特电子有限公司（美国力特发布）",
+                        "detail": "新增：计划员实习生。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "伊顿（实习僧发布名称）",
+                        "detail": "新增：物联网产品网络安全测试实习生。"
+                }
+        ]
+},
       {
         "date": "2026年12月14日",
         "items": [
