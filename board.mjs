@@ -1,4 +1,6 @@
-import {$,$$,esc,options,route,data,query,remember,star,favorite,chinaDay,toast,calendar,resumeScroll,add,save,external} from './career.mjs';
+import {reminderButton,setReminder,syncBells} from './reminders.mjs';
+import {pruneReminders} from './schedule.mjs';
+import {$,$$,esc,options,route,data,query,remember,star,favorite,chinaDay,toast,resumeScroll,add,save,external} from './career.mjs';
 import {jobItem} from './new-items-core.mjs';
 import {applicantCopy} from './applicant-copy.mjs';
 import {matchMajor,grades,opening,educationText,internshipInfo,profileMatches} from './matching.mjs';
@@ -90,7 +92,7 @@ function card(j,marked){
   const chosen=selectedMajor(), info=j.info, slug=record(j).id;
   const summary=[j.city,...(intern?[info.days?'每周 '+info.days+' 天':'',info.months?info.months+' 个月':'',info.money?info.money+' 元/天起':'',info.hire?'可争取转正':'']:[]),...j.directions.slice(0,2)].filter(Boolean).slice(0,4);
   return `<article class="job-card card lift" id="job-${j.key}">
-    <div class="between"><div class="row">${flags(j)}${chosen?`<button class="match-link" type="button" data-reason>${grades[j.grade]} ›</button>`:''}</div>${star(slug,j.title,marked.has(slug))}</div>
+    <div class="between"><div class="row">${flags(j)}${chosen?`<button class="match-link" type="button" data-reason>${grades[j.grade]} ›</button>`:''}</div><div class="rem-actions">${j.due&&j.state!=='已截止'?reminderButton(slug,'deadline','indicator'):''}${star(slug,j.title,marked.has(slug))}</div></div>
     <h3><button type="button" class="job-title" data-open="${j.index}">${esc(text(j.title))}</button></h3>
     <div class="company-name">${esc(j.company)}</div>
     ${summaryText(j,chosen)}
@@ -103,6 +105,7 @@ function renderCards(append=false){
   cards.insertAdjacentHTML('beforeend',results.slice(cards.children.length,limit).map(j=>card(j,marked)).join(''));
   if(!results.length)cards.innerHTML='<p class="empty card">没有符合条件的信息　<button id="clearAll">清空筛选</button></p>';
   $('#more').hidden=results.length<=limit;
+  syncBells();
   store();
 }
 function filter(reset=true){
@@ -179,7 +182,7 @@ function openJob(j,reason=false){
     ${target?`<a class="btn primary" data-job-source href="${esc(target)}" target="_blank" rel="noopener noreferrer">${esc(j.state==='已截止'?'查看原公告':j.actionLabel||'查看招聘原文')} ↗</a>`:''}
     ${j.state==='已截止'?'':'<button data-applied>记录已投递</button>'}
     ${j.copyValue?`<button data-copy>${esc(j.copyLabel||'复制')}</button>`:''}
-    ${j.due&&j.state!=='已截止'?'<button data-calendar>加入日历</button>':''}${links}
+    ${j.due&&j.state!=='已截止'?reminderButton(item.id,'deadline'):''}${links}
    </div>
    <dl class="facts">${facts.filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${rich(v)}</dd>`).join('')}</dl>
    <h3 id="why" tabindex="-1">岗位要求</h3><div class="rows">${parts.filter(Boolean).map(p=>`<p>${major?`<span class="pill">${esc(major)} · ${grades[matchMajor(p,major)]}</span> `:''}${rich(p)}</p>`).join('')||'未公布'}</div>
@@ -187,6 +190,7 @@ function openJob(j,reason=false){
    ${clean(j.note)?`<div class="notice soft">${rich(j.note)}</div>`:''}
    <details><summary>企业与信息来源</summary><p>${rich(j.intro)}</p><p class="muted">${rich(j.source)}　${esc(j.addedDate)} 收录</p></details>
   </section>`;
+  syncBells();
   if(!detail.open)detail.showModal();
   detail.scrollTop=0;
   if(reason){$('#why').focus({preventScroll:true});$('#why').scrollIntoView({block:'center'})}
@@ -197,14 +201,17 @@ detail.onclick=async e=>{
   const item=record(active);
   if(b.hasAttribute('data-close'))detail.close();
   if(b.hasAttribute('data-star'))favorite(item);
-  if(b.hasAttribute('data-calendar'))calendar({...item,start:item.deadline,title:'投递截止 · '+item.company});
+  if(b.hasAttribute('data-remind'))setReminder(item,'deadline');
   if(b.hasAttribute('data-copy')){
     try{await navigator.clipboard.writeText(active.copyValue);b.textContent='已复制'}catch{b.textContent=active.copyValue}
   }
   if(b.hasAttribute('data-applied')){
     const existing=data().items.find(i=>i.id===item.id);
-    if(existing&&!['已收藏','准备投递','已投递'].includes(existing.stage)&&!confirm('将当前进度改为已投递？'))return;
+    if(existing?.reminders?.deadline){
+      if(!confirm('标为已投递后将移除投递截止的站内提醒，确定继续？'))return;
+    }else if(existing&&!['已收藏','准备投递','已投递'].includes(existing.stage)&&!confirm('将当前进度改为已投递？'))return;
     const applied={...item,...existing,stage:'已投递',applied:existing?.applied||chinaDay()};
+    pruneReminders(applied);
     if(existing?save({items:data().items.map(i=>i.id===item.id?applied:i)}):add(applied))b.textContent='已记入清单';
   }
 };
@@ -213,6 +220,7 @@ cards.onclick=e=>{
   if(e.target.closest('#clearAll'))return clear();
   const el=e.target.closest('article');if(!el)return;
   const j=rows[el.querySelector('[data-open]').dataset.open];
+  if(e.target.closest('[data-remind]'))return setReminder(record(j),'deadline');
   if(e.target.closest('[data-star]')){favorite(record(j));if(form.elements.saved.checked)filter(false)}
   else if(!window.getSelection().toString())openJob(j,!!e.target.closest('[data-reason]'));
 };
@@ -252,9 +260,10 @@ function refreshDay(){
   if(status.state==='已截止'){
     const source=$('[data-job-source]',detail);
     if(source)source.textContent='查看原公告 ↗';
-    for(const button of $$('[data-applied],[data-calendar]',detail)){
+    for(const button of $$('[data-applied],[data-remind]',detail)){
       if(document.activeElement===button)(source||$('[data-close]',detail)).focus({preventScroll:true});
       button.hidden=true;
+      button.dataset.expired="true";
     }
   }
 }

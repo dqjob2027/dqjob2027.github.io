@@ -12,7 +12,7 @@ export const route = (path,label,cls='btn') => `<a href="/#${esc(path)}" target=
 export function toast(text){
   let box=$('#ei-toast');
   if(!box){box=document.createElement('div');box.id='ei-toast';box.setAttribute('role','status');}
-  ($('dialog[open]')||document.body).append(box);
+  ($('dialog.remind-dialog[open]')||$('dialog[open]')||document.body).append(box);
   box.textContent=text;box.hidden=false;clearTimeout(box.timer);box.timer=setTimeout(()=>box.hidden=true,3000);
 }
 const key='ei.planner.v1';
@@ -34,7 +34,7 @@ export function add(item){
 export function favorite(item){
   if(saved(item.id)){
     const record=data().items.find(i=>i.id===item.id);
-    if((record.stage!==stages[0]||record.notes||record.next||record.written||record.interview||record.applied)&&!confirm('取消收藏会同时移除此条进度和备注，确定移除？'))return;
+    if((record.reminders||record.stage!==stages[0]||record.notes||record.next||record.written||record.interview||record.applied)&&!confirm('取消收藏会同时移除此条进度、备注和站内提醒，确定移除？'))return;
     if(save({items:data().items.filter(i=>i.id!==item.id)}))toast('已移出我的清单');
   }else if(add(item))toast('已加入我的清单');
 }
@@ -53,14 +53,31 @@ export function download(filename,content,type){
   a.download=filename;a.href=URL.createObjectURL(new Blob([content],{type}));a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
-export function calendar({title,start,end,venue,source,id}){
+// Timed entries without an offset are Beijing appointments. A date-only deadline lasts through that day.
+export function calendarTime(value){
+  if(!value)return NaN;
+  if(value.length===10)return Date.parse(value+'T23:59:59.999+08:00');
+  return Date.parse(/(?:Z|[+-]\d\d:\d\d)$/.test(value)?value:value+'+08:00');
+}
+function validDate(value){
+  if(!value)return true;
+  if(!/^\d{4}-\d\d-\d\d(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)?)?$/.test(value)||Number.isNaN(calendarTime(value)))return false;
+  const day=value.slice(0,10);
+  return new Date(day).toISOString().startsWith(day);
+}
+export function validRange(start,end){
+  if(!validDate(start)||!validDate(end))return false;
+  return !end||Boolean(start&&(start.length===10)===(end.length===10)&&calendarTime(end)>calendarTime(start));
+}
+export function calendarText({title,start,end,venue,source,id,at}){
+  if(!start||!validRange(start,end)||!at||!validRange(at)||calendarTime(at)>=calendarTime(start))return '';
   const clean=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1');
   const stamp=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
   const dayOnly=start.length===10;
-  const dt=t=>dayOnly?';VALUE=DATE:'+t.replaceAll('-',''):':'+stamp(t.length===16?t+':00+08:00':t);
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EI//Career//CN','BEGIN:VEVENT','UID:'+encodeURIComponent(id||title+start)+'@dqjob2027','DTSTAMP:'+stamp(Date.now()),'DTSTART'+dt(start),...(end?['DTEND'+dt(end)]:[]),'SUMMARY:'+clean(title),'LOCATION:'+clean(venue),'DESCRIPTION:'+clean(source),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(title),'TRIGGER:'+(dayOnly?'-P1D':'-PT1H'),'END:VALARM','END:VEVENT','END:VCALENDAR',''];
+  const dt=t=>dayOnly?';VALUE=DATE:'+t.replaceAll('-',''):':'+stamp(calendarTime(t));
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EI//Career//CN','BEGIN:VEVENT','UID:'+encodeURIComponent(id||title+start)+'@dqjob2027','DTSTAMP:'+stamp(Date.now()),'DTSTART'+dt(start),...(end?['DTEND'+dt(end)]:[]),'SUMMARY:'+clean(title),'LOCATION:'+clean(venue),'DESCRIPTION:'+clean(source),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(title),'TRIGGER;VALUE=DATE-TIME:'+stamp(calendarTime(at)),'END:VALARM','END:VEVENT','END:VCALENDAR',''];
   const fold=line=>{let out='',len=0;for(const c of line){const n=new TextEncoder().encode(c).length;if(len+n>74){out+='\r\n ';len=1}out+=c;len+=n}return out};
-  download(title.slice(0,45).replace(/[\\/:*?"<>|]/g,'')+'.ics',lines.map(fold).join('\r\n'),'text/calendar;charset=utf-8');
+  return lines.map(fold).join('\r\n');
 }
 export async function excel(){
   if(!window.XLSX)await new Promise((resolve,reject)=>{

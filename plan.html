@@ -8,9 +8,24 @@
   <style>
 .progress-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 126px 72px;gap:12px;align-items:center}
 .progress-row a{font-weight:700;text-decoration:none;color:var(--ink)}
-#upcoming:empty{display:none}
-#upcoming button{text-align:left;justify-content:start}
-#upcoming button span{color:var(--blue);flex-shrink:0}
+.agenda{padding-block:16px}
+.agenda>.between{min-height:38px}
+.agenda h2{font-size:19px}
+#upcoming{margin-top:10px}
+.appointment{display:flex;gap:10px;align-items:center;padding:9px 0;min-width:0;border-top:1px solid var(--line)}
+.appointment>.row{gap:6px;flex-shrink:0}
+.appt-info{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;justify-items:start;text-align:left;flex:1;gap:16px;border:0;background:transparent;padding:6px 0}
+.appt-info time{display:grid;white-space:nowrap;gap:2px;justify-items:start;font-size:16px;color:var(--blue);font-variant-numeric:tabular-nums}
+.appt-info time.today,.is-due .appt-text small span{color:#b22920}
+.appt-info time.tomorrow{color:var(--amber)}
+.appt-info time small{color:inherit;font-weight:500}
+.appt-text{display:grid;gap:5px;min-width:0}
+.appt-text strong{font-size:16px;text-wrap:pretty;overflow-wrap:anywhere}
+.appt-text small{display:flex;gap:5px 12px;font-weight:500;flex-wrap:wrap;align-items:center}
+.appt-text small span{color:var(--blue)}
+.ack{color:var(--blue);font-size:13px}
+@media(max-width:650px){.plan-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.plan-filters #q{grid-column:1/-1;width:100%}.appointment{gap:6px}.appt-info{grid-template-columns:65px minmax(0,1fr);gap:8px}.appt-info time,.appt-text strong{font-size:14px}.is-due>.row{flex-direction:column-reverse;gap:2px}.appointment .ack{font-size:12px;padding:5px 6px;min-height:38px}.appt-text small{font-size:12px}.agenda h2{font-size:17px}}
+@media(prefers-color-scheme:dark){.appt-info time.today,.is-due .appt-text small span{color:#ffafa3}}
 .danger{color:var(--amber);background:var(--cream)}
 @media(max-width:700px){.progress-row{grid-template-columns:1fr 102px 60px;gap:8px}.progress-row>div{grid-column:1/-1}.progress-row select{font-size:14px}.progress-row button{padding:7px}}
 </style>

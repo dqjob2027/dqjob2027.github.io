@@ -1,4 +1,5 @@
-import {data,chinaDay} from './career.mjs';
+import {agenda,refreshTime} from './schedule.mjs';
+import {data} from './career.mjs';
 const frame=document.querySelector('#content');
 const tabs=[...document.querySelectorAll('[role="tab"]')];
 const extra={
@@ -11,17 +12,23 @@ const extra={
   history:['exams','postgraduate/history-timeline.html','考研时间轴']
 };
 const plan=document.querySelector('#my-plan');
-let countedDay='';
+const badge=document.querySelector('#plan-count');
+let reminderTimer;
 function counts(){
-  countedDay=chinaDay();
-  const n=data().items.filter(i=>i.stage!=='已结束'&&[i.next,i.written,i.interview,i.start,i.deadline].some(d=>d?.slice(0,10)===countedDay)).length;
-  plan.textContent='我的清单'+(n?' · 今日 '+n:'');
+  const entries=agenda(data().items);
+  const n=entries.filter(e=>e.due).length;
+  badge.hidden=!n;
+  badge.textContent=n>99?'99+':String(n);
+  plan.setAttribute('aria-label',n?'我的清单，'+n+' 条到期提醒':'我的清单');
+  clearTimeout(reminderTimer);
+  const at=refreshTime(entries);
+  if(Number.isFinite(at))reminderTimer=setTimeout(counts,Math.min(86400000,Math.max(25,at-Date.now()+10)));
 }
-counts();addEventListener('storage',counts);
-const refreshDay=()=>{if(!document.hidden&&chinaDay()!==countedDay)counts()};
-addEventListener('focus',refreshDay);
-document.addEventListener('visibilitychange',refreshDay);
-window.setInterval(refreshDay,60000);
+counts();
+addEventListener('storage',e=>{if(!e.key||e.key==='ei.planner.v1')counts()});
+addEventListener('focus',counts);
+addEventListener('pageshow',counts);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)counts()});
 function select(){
   const [name,params='']=location.hash.slice(1).split('?');
   const side=Object.hasOwn(extra,name)?extra[name]:null;

@@ -9,6 +9,7 @@ const sets=[...courses,...starters.map(s=>({...sections.find(t=>t.key===s.key),.
 const questions=sets.flatMap(s=>s.questions.map(([number,prompt,answer,b,c,d,explanation],n)=>({
   id:s.key+'-'+n,course:s,lesson:s.lessons.find(t=>t[0]===number),prompt,choices:[answer,b,c,d],explanation
 })));
+const powerCount=courses.reduce((n,c)=>n+c.questions.length,0);
 const byId=new Map(questions.map(q=>[q.id,q]));
 const button=(path,label,primary=false)=>route('grid?'+path,label,primary?'btn primary':'btn');
 const marks=()=>data().gridMarks||{};
@@ -20,7 +21,7 @@ const flag=(id,patch)=>{
   const items=marks();
   return save({gridMarks:{...items,[id]:{...items[id],...patch}}});
 };
-const starCount=k=>Object.values(marks()).filter(i=>i[k]).length;
+const starCount=k=>{const status=marks();return questions.filter(q=>status[q.id]?.[k]).length};
 const stats=s=>learned(s)+' / '+s.questions.length+' 题已练';
 const source=(key,page=1)=>{
   const s=sections.find(o=>o.key===key);
@@ -35,9 +36,9 @@ function dashboard(){
  ${button('quiz=wrong','错题 '+starCount('wrong'))}${button('quiz=stars','收藏 '+starCount('star'))}</div>
  <div class="grid-menu">${sections.slice(0,8).map(({key,name},i)=>`<a class="card lift ${i===0?'major':''}" href="/#grid?type=${key}" target="_top">
     <div class="between"><small>0${i+1}</small><b aria-hidden="true">→</b></div>
-    <div>${name}<div class="muted">${i===0?'本科七科 · 84 题':'入门练习 · '+starters.find(t=>t.key===key).questions.length+' 题'}</div></div>
+    <div>${name}<div class="muted">${i===0?'本科七科 · '+powerCount+' 题':'复习与练习 · '+starters.find(t=>t.key===key).questions.length+' 题'}</div></div>
   </a>`).join('')}</div>
- <a class="lift" id="scope" href="/#grid?type=common" target="_top"><strong>公共与行业知识</strong><span>题库与练习 →</span></a>
+ <a class="lift" id="scope" href="/#grid?type=common" target="_top"><strong>公共与行业知识</strong><span>分章题库 · 159 页 →</span></a>
  <div class="between"><small>类别以报考通知为准 · 本站练习为原创模拟题</small>${route('practice?mode=sgcc','国家电网面试 →','btn ghost')}</div>`;
 }
 function undergraduate(){
@@ -48,16 +49,27 @@ function undergraduate(){
  ${button('course='+c.key,'复习')}${button('quiz='+c.key,'练题',true)}</div>`).join('')}</div>
  <div class="between source"><small>电工技术基础拆为前三科</small><div class="row">${external(pdfs[0]+'#page=2','研究生大纲','btn ghost')}${external(pdfs[0]+'#page=6','专科大纲','btn ghost')}</div></div>`;
 }
+function publicBank(){
+ const rows=[['形势政策',1,73,126],['企业文化',10,82,131],['公司战略',18,88,135],['新型电力系统',38,102,142],['品牌建设',66,121,154]];
+ const types=['单选','多选','判断'];
+ const pdf=sections.find(s=>s.key==='common').pdf;
+ return `<section class="card book" aria-label="公共与行业知识题库">
+ <table><caption>公共与行业知识题库 · 159 页</caption>
+ <thead><tr><th scope="col">专题</th>${types.map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead>
+ <tbody>${rows.map(([topic,...pages])=>`<tr><th scope="row">${topic}</th>${pages.map((page,i)=>`<td><a href="${pdf}#page=${page}" target="_blank" rel="noopener noreferrer" aria-label="${topic} · ${types[i]} · PDF 第 ${page} 页">第${page}页</a></td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
+}
 function notes(s){
  const isPower=courses.includes(s);
  main.classList.add('center');
  main.innerHTML=heading(s.name,isPower?power:home,button('quiz='+s.key,'开始练习 · '+s.questions.length+' 题',true))+`
  <div class="between" id="topic-list"><span class="muted">${isPower?stats(s):scope(s.key)}</span>${source(isPower?'power':s.key,isPower?(s.lessons[0][0]>27?5:4):1)}</div>
- ${s.summary?`<p class="notice soft" style="margin-bottom:16px">大纲范围　${s.summary}</p>`:''}
+ ${s.key==='common'?publicBank():''}
+ ${s.example?`<details class="card example"><summary>例题 · ${esc(s.example[0])}</summary><p>${esc(s.example[1])}</p></details>`:''}
+ ${s.summary&&s.key!=='common'?`<p class="notice soft" style="margin-bottom:16px">大纲范围　${s.summary}</p>`:''}
  <div class="stack">${s.lessons.map(([n,name,concept,tip])=>`<section class="card stack chapter" id="point-${n}">
  <div class="between"><h2>${String(n).padStart(2,'0')}　${name}</h2>${route('grid?quiz='+s.key+'&point='+n,'练这节','btn ghost')}</div>
  <p>${esc(concept)}</p><p class="formula">${esc(tip)}</p></section>`).join('')}</div>
- <div class="between source"><span class="muted">${isPower?'考点编号对应 2027 版电工类本科大纲':'本站选编入门提要'}</span>${s.url?external(s.url,'中国大学 MOOC','btn ghost'):route('grid','全部类别','btn ghost')}</div>`;
+ <div class="between source"><span class="muted">${isPower?'考点编号对应 2027 版电工类本科大纲':'原创模拟题'}</span>${s.url?external(s.url,(s.courseName||s.name)+' · 中国大学 MOOC','btn ghost'):route('grid','全部类别','btn ghost')}</div>`;
 }
 const shuffle=arr=>{
  const copy=arr.slice();
@@ -84,7 +96,7 @@ function practice(mode){
    if(current.length!==round.order.length||current.some((q,i)=>q.id!==round.order[i]))round=null;
  }
  const start=()=>({order:pool().map(q=>q.id),index:0,correct:0,pick:null,options:shuffle([0,1,2,3])});
- if(!round?.order?.length||!round.order.every(id=>byId.has(id)))round=start();
+ if(!round?.order?.length||!round.order.every(id=>byId.has(id))||!round.order[round.index])round=start();
  main.classList.add('center');
  main.innerHTML=heading(label,back)+'<article class="card stack answer-area"></article>';
  const box=$('.answer-area');

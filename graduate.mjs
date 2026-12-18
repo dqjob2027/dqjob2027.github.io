@@ -1,4 +1,6 @@
-import {$,$$,heading,route,external,esc,options,data,save,star,favorite,query,toast,url,calendar} from './career.mjs';
+import {reminderButton,setReminder,syncBells} from './reminders.mjs';
+import {pruneReminders} from './schedule.mjs';
+import {$,$$,heading,route,external,esc,options,data,save,star,favorite,query,toast,url,calendarTime} from './career.mjs';
 const base='https://ceep.fjut.edu.cn/',rules=base+'2026/0328/c10389a265559/page.htm';
 const common={school:'福建理工大学',region:'福建',year:'2026',score:'一志愿统考普通考生按国家 A 类线',subjects:'专业知识口试、综合素质、外语等',books:'按学院当年考试大纲',source:rules};
 const archive=[
@@ -9,6 +11,7 @@ const archive=[
 const fieldNames={school:'学校',name:'专业及方向',code:'专业代码',region:'地区',year:'年份',score:'复试线',count:'招生计划',exam:'复试方式',time:'复试时间',subjects:'复试科目',books:'参考书目',adjust:'调剂批次及名额',window:'调剂窗口',note:'报考条件',source:'公告网址'};
 const materials=['身份证明','准考证','学籍或学历证明','本科成绩单','思想政治考核材料','个人简历与项目证明','院校要求的其他材料'];
 const fid=i=>'grad-'+i.key;
+const schoolRecord=i=>({id:fid(i),kind:'升学',path:'graduate?school='+encodeURIComponent(i.key),title:i.name+(i.personal?'':'（2026 往年）'),company:i.school,start:i.time||'',source:i.source});
 const all=()=>[...(data().schools||[]),...archive];
 const selected=new Set();
 $('main').innerHTML=heading('考研复试与调剂',['exams','考研考公考编'],route('practice?mode=grad','模拟复试')+'<button id="new" class="primary">＋ 添加院校</button>')+`
@@ -44,20 +47,26 @@ function render(){
  <strong>${esc(i.code+' '+i.name)}</strong>
  <dl class="facts">${['count','exam','time','adjust','window'].filter(k=>i[k]).map(k=>`<dt>${fieldNames[k]}</dt><dd>${esc(i[k])}</dd>`).join('')}</dl>
  <details><summary>复试与报考条件</summary><div class="stack">${['score','subjects','books','note'].filter(k=>i[k]).map(k=>`<p><b>${fieldNames[k]}</b>　${esc(i[k])}</p>`).join('')||'尚未填写'}<div class="row">${external(i.source,'查看公告')}${external(i.more,'调剂原文')}</div></div></details>
- <div class="between"><label class="check"><input type="checkbox" class="pick" ${selected.has(i.key)?'checked':''}>加入对比</label>${i.personal?'<button data-edit>编辑</button>':''}${i.time?'<button data-cal>加入日历</button>':''}</div></article>`).join('')||'<p class="card empty">暂无匹配院校</p>';
- compare();
+ <div class="between"><label class="check"><input type="checkbox" class="pick" ${selected.has(i.key)?'checked':''}>加入对比</label>${i.personal?'<button data-edit>编辑</button>':''}${i.personal&&calendarTime(i.time)>Date.now()?reminderButton(fid(i),'start'):''}</div></article>`).join('')||'<p class="card empty">暂无匹配院校</p>';
+ syncBells();compare();
 }
 function edit(item={}){
  const dlg=$('dialog');
- dlg.innerHTML=`<form class="body stack"><div class="between"><h2 id="editor">目标院校</h2><button type="button" id="cancel">关闭</button></div><div class="grid">${Object.entries(fieldNames).map(([k,v])=>`<label>${v}<input type="${k==='time'?'datetime-local':k==='source'?'url':'text'}" name="${k}" maxlength="300" ${['school','name','year'].includes(k)?'required':''} value="${esc(item[k]??(k==='year'?'2027':''))}"></label>`).join('')}</div><div class="row"><button class="primary">保存</button>${item.key?'<button id="delete" type="button">删除记录</button>':''}</div></form>`;
+ dlg.innerHTML=`<form class="body stack"><div class="between"><h2 id="editor">目标院校</h2><button type="button" id="cancel">关闭</button></div><div class="grid">${Object.entries(fieldNames).map(([k,v])=>`<label>${v}<input type="${k==='time'?'datetime-local':k==='source'?'url':'text'}" name="${k}" maxlength="300" ${['school','name','year'].includes(k)?'required pattern=".*\\S.*"':''} value="${esc(item[k]??(k==='year'?'2027':''))}"></label>`).join('')}</div><div class="row"><button class="primary">保存</button>${item.key?'<button id="delete" type="button">删除记录</button>':''}</div></form>`;
  const update=row=>{
-   const schools=(data().schools||[]).filter(i=>i.key!==item.key);
+   const latest=data();
+   const current=latest.schools?.find(s=>s.key===item.key);
+   if(item.key&&JSON.stringify(current)!==JSON.stringify(item)){
+     toast('院校记录已在其他页面更改，请关闭后重新打开');return;
+   }
+   const schools=(latest.schools||[]).filter(i=>i.key!==item.key);
    if(row)schools.unshift(row);
-   const items=data().items.flatMap(i=>i.id!==fid(item)?[i]:row?[{...i,title:row.name,company:row.school,start:row.time,source:row.source}]:[]);
+   const items=latest.items.flatMap(i=>i.id!==fid(item)?[i]:row?[pruneReminders({...i,title:row.name,company:row.school,start:row.time,source:row.source})]:[]);
+   if(row&&latest.items.some(i=>i.id===fid(item)&&i.reminders?.start&&i.start!==row.time)&&!confirm('更改复试时间会移除原站内提醒，请重新设置。确定更改？'))return;
    if(save({schools,items})){dlg.close();$('#region').value='';$('#view').selectedIndex=0;$('#q').value='';render()}
  };
  $('#cancel').onclick=()=>dlg.close();
- if(item.key)$('#delete').onclick=()=>{if(confirm('将删除院校记录和对应清单备注，无法撤销。确定删除？'))update(null)};
+ if(item.key)$('#delete').onclick=()=>{if(confirm('将删除院校记录、对应清单备注和站内提醒，无法撤销。确定删除？'))update(null)};
  $('form',dlg).onsubmit=e=>{
    e.preventDefault();
    const o=Object.fromEntries(new FormData(e.target));
@@ -71,18 +80,25 @@ $('#q').oninput=$('#view').onchange=$('#region').onchange=render;
 $('#schools').onclick=e=>{
  const el=e.target.closest('[data-school]');if(!el)return;
  const i=all().find(j=>j.key===el.dataset.school);
+ if(!i){render();return}
  if(e.target.closest('[data-star]')){
-   favorite({id:fid(i),kind:'升学',path:'graduate?school='+i.key,title:i.name+(i.personal?'':'（2026 往年）'),company:i.school,start:i.time||'',source:i.source});
+   favorite(schoolRecord(i));
    if($('#view').value==='收藏院校')render();
  }
  if(e.target.closest('[data-edit]'))edit(i);
- if(e.target.closest('[data-cal]'))calendar({start:i.time,title:i.school+' '+i.name+'复试',source:i.source});
+ if(e.target.closest('[data-remind]'))setReminder(schoolRecord(i),'start');
  if(e.target.matches('.pick')){
    if(e.target.checked)selected.add(i.key);else selected.delete(i.key);
    compare();if(selected.size===1)toast('再选一个院校或专业即可对比');
    if(selected.size>=2)$('#compare').scrollIntoView({block:'nearest'});
  }
 };
+window.addEventListener('storage',e=>{
+ if(e.key&&e.key!=='ei.planner.v1')return;
+ const keys=new Set(all().map(i=>i.key));
+ for(const k of selected)if(!keys.has(k))selected.delete(k);
+ materialView();render();
+});
 materialView();render();
 if(query.get('school')){
  const target=$$('[data-school]').find(el=>el.dataset.school===query.get('school'));

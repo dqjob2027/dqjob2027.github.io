@@ -1,0 +1,48 @@
+/* Shared by the board, planner, graduate tracker and the separate events build. */
+.remind-dialog,.rem-bell,.rem-actions{--rem-blue:var(--blue,var(--accent));--rem-bg:var(--paper,var(--surface));--rem-soft:var(--wash,var(--soft));--rem-sub:var(--sub,var(--muted))}
+.rem-actions{display:flex;gap:3px;align-items:center;margin-left:auto}
+.rem-actions .rem-bell{margin:0;align-self:center}
+button.rem-bell{display:inline-flex;gap:6px;align-items:center;justify-content:center;flex-shrink:0;min-height:42px;padding:8px 12px;cursor:pointer;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--rem-bg)}
+button.rem-bell:not([data-mode=full]){min-width:42px;padding:0;color:var(--rem-sub);border-color:transparent;background:transparent}
+button.rem-bell.is-set,#app .event-tools button.rem-bell.is-set{color:var(--rem-blue);background:var(--rem-soft);border-color:transparent}
+button.rem-bell.is-set svg,#app .event-tools .rem-bell.is-set svg{fill:currentColor}
+.rem-bell[hidden],.remind-dialog [hidden]{display:none!important}
+dialog.remind-dialog{color:var(--ink);background:var(--rem-bg);width:min(440px,calc(100% - 24px));max-width:100%;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--line);border-radius:20px;overflow:auto;overscroll-behavior:contain;box-shadow:0 22px 85px #06193338;font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}
+dialog.remind-dialog[open]{display:block;animation:rem-appear .2s cubic-bezier(.2,.7,.2,1)}
+dialog.remind-dialog::backdrop{background:#0619335c;backdrop-filter:blur(3px)}
+.remind-dialog *{box-sizing:border-box}
+.rem-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:17px;min-width:0;margin:0}
+.rem-body h2,.rem-body p{padding:0;margin:0}
+.rem-body h2{line-height:1.45;font-size:21px;font-weight:700;display:flex;align-items:center;gap:9px;color:var(--ink)}
+.rem-body h2 svg{width:23px;height:23px;color:var(--rem-blue)}
+.rem-head,.rem-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rem-body button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--rem-bg);color:var(--ink);font:600 14px/1.4 "Microsoft YaHei",sans-serif;transition:color .15s,background-color .15s,border-color .15s}
+.rem-head button{width:42px;height:42px;min-height:42px;font:25px/1 sans-serif;background:var(--canvas,var(--page));color:var(--rem-sub);border:0}
+.rem-subject{padding:14px 16px;background:var(--canvas,var(--page));border-radius:12px;display:grid;gap:4px;overflow-wrap:anywhere;font-size:14px}
+.rem-subject strong,.rem-subject span{text-wrap:balance}.rem-subject strong{font-size:16px}
+.rem-subject span{color:var(--rem-sub)}
+.rem-subject button[data-switch-date]{margin-top:5px;color:var(--rem-blue);font-size:13px}
+.rem-subject div{color:var(--rem-blue);font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px}
+.rem-body fieldset{padding:0;margin:0;min-width:0;border:0}
+.rem-body legend{width:100%;font-size:15px;font-weight:650;margin:0 0 9px;padding:0}
+.rem-body legend span{float:right;font-size:13px;font-weight:400;color:var(--rem-sub)}
+.rem-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rem-options button:last-child:nth-child(odd){grid-column:1/-1}
+.rem-options button[aria-pressed=true]{border-color:var(--rem-blue);background:var(--rem-soft);color:var(--rem-blue)}
+.rem-options button:disabled{opacity:.42;cursor:default}
+.rem-body :focus-visible,.rem-bell:focus-visible{outline:3px solid var(--rem-blue);outline-offset:2px}
+.rem-body input[type=datetime-local]{width:100%;min-width:0;max-width:100%;padding:9px;margin:10px 0 0;background:var(--rem-bg);color:var(--ink);border-radius:9px;border:1px solid var(--line);min-height:44px;font-size:16px}
+.rem-body output{display:block;margin:10px 0 0;text-align:center;font-size:14px;color:var(--rem-blue);font-variant-numeric:tabular-nums}
+.rem-body .rem-copy{display:flex;align-items:center;font-weight:600;cursor:pointer;gap:9px;border-top:1px solid var(--line);min-height:42px;padding-top:12px;margin:0;color:var(--ink);font-size:14px}
+.rem-body .rem-copy input{accent-color:#1757ac;width:18px;height:18px;min-height:18px;margin:0}
+.rem-body .rem-hint{color:var(--rem-sub);font-size:13px;margin-top:-14px;padding-left:27px}
+.rem-body .rem-error{color:#b52823;font-size:14px}
+.rem-body :is(output,p):empty{display:none}
+.rem-foot .rem-primary,.rem-foot .rem-primary:enabled:hover{background:#1757ac;color:white;border-color:#1757ac;flex:1;font-size:15px}
+.rem-foot .rem-primary:enabled:hover{background:#10468f}
+.rem-foot button.rem-remove{color:#ae2623}
+@media (hover:hover){.rem-body button:enabled:hover,button.rem-bell:hover{border-color:var(--rem-blue);color:var(--rem-blue)}}
+@media(prefers-color-scheme:dark){.rem-body .rem-error,.rem-foot button.rem-remove{color:#ffafa3}}
+@media(max-width:560px),(max-height:620px){.rem-body{padding:16px;gap:14px}.rem-body h2{font-size:19px}.rem-subject{padding:12px}.rem-options button{padding:7px 5px}.rem-body .rem-hint{margin-top:-9px}.rem-foot{gap:8px}}
+@keyframes rem-appear{from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){dialog.remind-dialog[open],.rem-body button{animation:none;transition:none}}

@@ -44,3 +44,15 @@ progress::-webkit-progress-value{background:var(--primary);border-radius:6px;tra
 @media(max-width:810px){.grid-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.track{gap:7px}}
 @media(max-width:590px){.grid-menu{gap:9px}.grid-menu a{gap:10px;padding:12px 14px;font-size:16px}.grid-menu small{font-size:12px}.grid-menu .muted{font-size:12px}.course{padding:11px 12px;gap:7px;grid-template-columns:minmax(0,1fr) auto auto}.course b{display:none}.course h2{font-size:15px}.course .muted{font-size:12px}.course .btn{padding:7px 10px}.track .btn{padding-inline:9px}#scope{padding:11px 14px}#scope strong{font-size:15px}#scope span{font-size:14px}.chapter h2{font-size:17px}#answers button{gap:9px;font-size:15px;padding:9px 10px;min-height:44px}.answer-area{gap:11px}.source .btn{padding:5px 0}}
 @media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
+
+.example,.book{margin-bottom:16px}
+.example summary{cursor:pointer;color:var(--blue);font-weight:650}
+.example p{margin:12px 0 0;line-height:1.8}
+.book table{width:100%;border-collapse:collapse;table-layout:fixed}
+.book caption{text-align:left;font-weight:700;padding-bottom:12px}
+.book th,.book td{vertical-align:middle;text-align:center;padding:0;border:0;border-top:1px solid var(--line);white-space:nowrap}
+.book th:first-child{width:37%;text-align:left}
+.book thead th{border:0;font-weight:500;color:var(--sub);padding-bottom:7px}
+.book a{display:block;line-height:44px;color:var(--blue);font-weight:650;border-radius:8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.book a:hover,.book a:focus-visible{background:var(--wash);text-decoration:underline}
+@media(max-width:450px){.book{padding:12px}.book th,.book td{font-size:13px}.book caption{font-size:15px}.book th:first-child{width:35%}}
