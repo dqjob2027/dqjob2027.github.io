@@ -5,6 +5,7 @@ const tabs=[...document.querySelectorAll('[role="tab"]')];
 const extra={
   plan:['','plan.html','我的清单'],profile:['','plan.html?profile=1','我的偏好'],
   grid:['exams','grid.html','国家电网笔试'],
+  knowledge:['exams','knowledge.html','常识积累'],
   positions:['exams','positions.html','考公考编选岗'],graduate:['exams','graduate.html','升学准备'],
   offer:['tools','offer.html','Offer 对比'],steps:['tools','steps.html','毕业办事'],
   fair:['events','fair.html','招聘会地图'],reader:['interview','interview.html','面试 100 问'],

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>常识积累 · 电气学院就业日历</title>
+ <link rel="stylesheet" href="./career.css">
+ <link rel="stylesheet" href="./grid.css">
+ <link rel="stylesheet" href="./knowledge.css">
+</head>
+<body>
+ <main class="wrap">
+  <header class="lead">
+   <div><a class="back" target="_top" href="/#exams">考公考编</a><h1>常识积累</h1></div>
+   <button id="practice" class="primary" type="button">开始练习</button>
+  </header>
+  <div class="views" role="group" aria-label="学习内容">
+   <button data-view="news">时政热点</button>
+   <button data-view="basics">常识判断</button>
+   <button data-view="saved">收藏<span></span></button>
+   <button data-view="wrong">错题<span></span></button>
+  </div>
+  <div class="reader">
+   <aside class="card filters" aria-label="筛选与进度">
+    <div id="groups"></div>
+    <div id="stats">
+     <div class="between" role="status"><strong>已练</strong><span id="amount"></span></div>
+     <progress aria-label="已练题数"></progress>
+    </div>
+   </aside>
+   <section aria-label="知识卡片" class="feed">
+    <div class="tools">
+     <select id="group" aria-label="筛选月份或分类"></select>
+     <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input id="find" type="search" placeholder="搜索考点" aria-label="搜索当前范围内的考点">
+     </div>
+     <span id="as-of" class="muted"></span>
+    </div>
+    <div id="list" class="stack"></div>
+   </section>
+  </div>
+ </main>
+ <dialog id="quiz" aria-labelledby="question">
+  <div class="bar between"><span id="step"></span><button id="close" class="ghost">关闭</button></div>
+  <div id="round" class="body stack"></div>
+ </dialog>
+ <script type="module" src="./knowledge.mjs"></script>
+</body>
+</html>
