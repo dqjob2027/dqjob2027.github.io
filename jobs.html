@@ -11,7 +11,7 @@
 </head>
 <body data-board="jobs">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月18日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月19日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,34 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2026-12-19",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "深圳精智达技术股份有限公司",
+        "title": "2027校招：电气工程师（南京）",
+        "city": "南京",
+        "district": "江苏南京，具体办公点未公布",
+        "directions": [
+                "供配电",
+                "电气控制",
+                "PLC/自动化"
+        ],
+        "intro": "从事检测设备研发与制造的企业。",
+        "requirements": "2027届。职位栏标本科，正文写大学本科以上，明确列电子信息工程、机电一体化、自动化控制等；相近电气专业及硕士资格请向招聘方确认。",
+        "content": "参与设备电气方案、供配电与接线设计，完成器件选型、PLC控制编程及样机测试。",
+        "duration": "平台列2026年12月31日截止。",
+        "benefits": "职位页列15–20K×14薪，实际以录用约定为准。",
+        "url": "https://www.nowcoder.com/jobs/detail/470402",
+        "actionLabel": "查看职位并申请",
+        "note": "在牛客单岗登录后点击“立即申请”。",
+        "source": "牛客校招企业招聘经理发布的单岗。",
+        "majors": [
+                "电子信息工程"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-18",
         "cityRank": 5,
@@ -1164,8 +1192,8 @@
       {
         "addedDate": "2026-12-11",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "杭州地铁科技有限公司",
         "title": "2027校招：机电设备开发 / 机电技术研发",
         "city": "杭州",
@@ -1179,8 +1207,8 @@
         "content": "机电设备开发岗1人、机电技术研发岗1人，参与轨道交通机电产品的开发或研发；公告未细列日常职责。",
         "duration": "网申截至2026年12月18日。",
         "url": "https://htkj2027.zhaopin.com/",
-        "actionLabel": "查看校招并投递",
-        "note": "按<a href=\"https://job.hust.edu.cn/zpinfo1/2473339.htm\" target=\"_blank\" rel=\"noopener\">招聘公告</a>注册智联企业专场并填报。<a href=\"https://xiaoyuan.zhaopin.com/company/KA1464742087P90000002000\" target=\"_blank\" rel=\"noopener\">智联岗位列表</a>可核对岗位工作地和学历标签。",
+        "actionLabel": "查看原公告",
+        "note": "按<a href=\"https://job.hust.edu.cn/zpinfo1/2473339.htm\" target=\"_blank\" rel=\"noopener\">招聘公告</a>注册智联企业专场并填报。<a href=\"https://xiaoyuan.zhaopin.com/company/KA1464742087P90000002000\" target=\"_blank\" rel=\"noopener\">智联岗位列表</a>可核对岗位工作地和学历标签。<br>原简章的12月18日报名期已结束，未见延期。",
         "source": "华中科技大学就业网12月7日简章及企业指定的智联校园专场。",
         "majors": [
                 "电子信息工程",
@@ -4394,8 +4422,8 @@
       {
         "addedDate": "2026-11-19",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "中国铁路武汉局集团有限公司",
         "title": "2027校招：运输组织、通信信号、供电与房建维修",
         "city": "武汉",
@@ -4411,9 +4439,9 @@
         "requirements": "2027届、2026届未签订就业协议的普通高校毕业生。以下岗位均为本科及以上。需符合色觉等身体条件，并能适应夜班、流动作业及部分偏远工作地；铁路相关课程、本地生源优先，非统一硬门槛。相近专业须由招聘方确认。",
         "content": "运输组织（WHJ2027YS0101，37人）：交通运输工程等，分武汉、襄阳、麻城、十堰等车站和站段。<br>通信信号设备检修（WHJ2027TX0101，56人）：电子信息工程、通信工程、轨道交通信号与控制等，分武汉、襄阳、信阳、宜昌等站段。<br>供电设备检修（WHJ2027GD0101，58人）：电气工程、电气工程及其自动化等，分武汉、襄阳、宜昌等站段。<br>房建维修（WHJ2027FJ0101，12人）：建筑电气与智能化等，武汉、襄阳房建生活段。",
         "duration": "网申2026年11月18日至2026年12月18日，公告要求选择1个岗位。",
-        "note": "在中国铁路人才招聘网注册后按岗位编码投递，每人限报1个岗位。卡片标签仅用于查找，各岗位的专业和地点请对照原文岗位表。",
+        "note": "在中国铁路人才招聘网注册后按岗位编码投递，每人限报1个岗位。卡片标签仅用于查找，各岗位的专业和地点请对照原文岗位表。<br>本批原简章报名期已于2026年12月18日结束。",
         "url": "https://rczp.china-railway.com.cn/page/platform/company_info_del.html?parentId=324&jmetazpxxid=11384",
-        "actionLabel": "进入铁路网申",
+        "actionLabel": "查看原公告",
         "majors": [
                 "交通运输工程",
                 "电子信息工程",
@@ -20081,6 +20109,21 @@
 }
     ];
     const updateLogs = [
+      {
+        "date": "2026年12月19日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "深圳精智达技术股份有限公司",
+                        "detail": "新增：2027校招：电气工程师（南京）。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "昆迈医疗（实习僧发布名称）",
+                        "detail": "新增：嵌入式系统硬件研发实习生。"
+                }
+        ]
+},
       {
         "date": "2026年12月18日",
         "items": [
