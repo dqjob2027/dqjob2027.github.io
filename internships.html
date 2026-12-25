@@ -11,7 +11,7 @@
 </head>
 <body data-board="internships">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找实习</h1><span class="update-date">更新日期：2026年12月24日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=internships" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找实习</h1><span class="update-date">更新日期：2026年12月25日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=internships" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,69 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "PCB设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2026-12-25",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "英孚机器人（平台发布名称）",
+        "title": "实习：嵌入式硬件工程师（电驱板测试）",
+        "city": "杭州",
+        "district": "杭州市钱塘区上正智谷科创园",
+        "directions": [
+                "硬件测试",
+                "电气调试",
+                "嵌入式"
+        ],
+        "intro": "平台将招聘方列为机械制造领域企业；岗位对接机器人电机驱动板。",
+        "requirements": "本科大二至大四在读，接受电子信息、自动化、电气、机电与测控等专业，通信工程以电子信息类背景确认。需能阅读简单原理图和BOM，具备基本焊接工具使用经验。",
+        "content": "完成电机驱动板焊接和返修，核对物料，协助排查板卡问题并进行上电检查和测试。",
+        "benefits": "平台列100–120元/天、周末双休和免费零食饮料；正文注明满3个月开具实习证明。",
+        "duration": "正文要求每周至少4天、连续至少2个月（可协商）；平台摘要列每周5天、3个月。2027年1月22日截止。",
+        "url": "https://www.shixiseng.com/intern/inn_zhdohowxbnwc",
+        "actionLabel": "查看实习岗位并投递",
+        "note": "登录实习僧提交中文简历，实际排班以招聘方确认为准。",
+        "source": "实习僧企业职位正文，12月22日刷新、12月25日实读。",
+        "majors": [
+                "电子信息工程",
+                "通信工程",
+                "电气工程及其自动化",
+                "电气工程与智能控制"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
+      {
+        "addedDate": "2026-12-25",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "博世电动工具（中国）有限公司（博世中国发布）",
+        "title": "实习：电子应用开发（硬件方向，PT）",
+        "city": "杭州",
+        "district": "杭州市滨康路567号博世电动工具",
+        "directions": [
+                "电路设计",
+                "硬件测试",
+                "EDA"
+        ],
+        "intro": "从事电动工具业务；本岗为电动工具硬件开发支持。",
+        "requirements": "电子工程、通信工程、自动化、微电子等相关专业本科及以上在读。电子信息及控制方向按相关背景确认。需熟悉数模电路、焊接调试、仪器与LTspice。",
+        "content": "协助电路仿真、样机焊接与调试，采集测试数据，参与可靠性验证、故障定位和报告编写。",
+        "benefits": "平台列120–180元/天；正文列食堂、技术带教及优先接触转正机会。",
+        "duration": "摘要列每周5天、6个月；正文优先考虑每周至少4天、持续3个月以上者。2027年3月26日截止。",
+        "url": "https://www.shixiseng.com/intern/inn_dyv2xrmahwy3",
+        "actionLabel": "查看实习岗位并投递",
+        "note": "登录实习僧提交中文简历；本岗不同于站内博世嵌入式AI软件实习。",
+        "source": "实习僧博世中国职位正文，12月23日刷新、12月25日实读。",
+        "majors": [
+                "电子信息工程",
+                "通信工程",
+                "微电子科学与工程",
+                "电气工程与智能控制",
+                "新一代电子信息技术（含量子技术等）"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-24",
         "cityRank": 5,
@@ -7759,6 +7822,31 @@
       }
     ];
     const updateLogs = [
+      {
+        "date": "2026年12月25日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "上海电器科学研究所（集团）有限公司",
+                        "detail": "新增：2027校招：智慧城市初级解决方案工程师（硕士）。"
+                },
+                {
+                        "kind": "就业",
+                        "title": "广州虹科电子科技有限公司（虹科）",
+                        "detail": "补充全国嵌入式开发工程师的职责、学历专业和投递方式。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "英孚机器人（平台发布名称）",
+                        "detail": "新增：实习：嵌入式硬件工程师（电驱板测试）。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "博世电动工具（中国）有限公司（博世中国发布）",
+                        "detail": "新增：实习：电子应用开发（硬件方向，PT）。"
+                }
+        ]
+},
       {
         "date": "2026年12月24日",
         "items": [
