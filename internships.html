@@ -11,7 +11,7 @@
 </head>
 <body data-board="internships">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找实习</h1><span class="update-date">更新日期：2026年12月25日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=internships" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找实习</h1><span class="update-date">更新日期：2026年12月26日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=internships" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,36 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "PCB设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2026-12-26",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "NXP恩智浦（实习僧发布名称）",
+        "title": "实习：UWB嵌入式软件开发（硕士或博士在读）",
+        "city": "上海",
+        "district": "静安区宝矿洲际商务中心",
+        "directions": [
+                "嵌入式",
+                "无线通信",
+                "数据处理",
+                "C/C++"
+        ],
+        "intro": "开展半导体研发；该岗参与超宽带雷达与嵌入式软件研发。",
+        "requirements": "正文仅接受电子、电气工程或相关专业硕士或博士在读，要求电子信息基础和MCU/DSP开发经验；未指定毕业届次。平台摘要“学历不限”不适用。",
+        "content": "面向乘员检测、脚踢传感和泊车辅助等场景开展UWB测量、算法开发，并使用C/C++和FreeRTOS进行嵌入式集成与调试。",
+        "benefits": "页面列薪资面议、一对一导师。",
+        "duration": "平台列每周5天、实习6个月，投递截至2027年6月8日。",
+        "url": "https://www.shixiseng.com/intern/inn_8mmqu7aycw79",
+        "actionLabel": "查看实习岗位并投递",
+        "note": "登录实习僧提交简历，页面列中文及英文简历。算法开发要求涉及Python、MATLAB和嵌入式信号处理。",
+        "source": "实习僧NXP企业单岗，12月4日刷新、12月26日实读。",
+        "majors": [
+                "新一代电子信息技术（含量子技术等）",
+                "电气工程"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-25",
         "cityRank": 5,
@@ -2691,8 +2721,8 @@
       {
         "addedDate": "2026-11-25",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "锣辑科技（平台企业名）",
         "title": "智能硬件开发实习生",
         "city": "北京",
@@ -2707,11 +2737,11 @@
         "requirements": "电子信息工程或相关专业的在校本科生、研究生；未限定毕业届次。需具备C语言、Python、PCB工具和基础CAD制图能力；通信工程及新一代电子信息技术按嵌入式方向匹配，专业名称接受范围请向企业确认。",
         "content": "协助嵌入式软硬件开发、原理图和PCB布局、样机联调，用C写固件、用Python做数据处理或测试脚本。",
         "url": "https://www.shixiseng.com/intern/inn_v3nlgxd7ufo2?pcm=pc_SearchList",
-        "actionLabel": "查看实习职位",
+        "actionLabel": "查看原公告",
         "duration": "平台列2个月；正文要求每周2–5天，能实习6个月及以上优先。截止2026年12月25日。",
         "source": "实习僧公开单岗，11月24日刷新，11月25日复看显示可投简历。",
         "benefits": "180–300元/天，周末双休，有转正机会。",
-        "note": "通过实习僧提交中文简历，投递时和招聘方确认实际出勤天数。",
+        "note": "通过实习僧提交中文简历，投递时和招聘方确认实际出勤天数。<br>实习僧明确显示原职位已下线，原投递截至2026年12月25日；未找到可确认的同岗新入口。",
         "majors": [
                 "电子信息工程",
                 "通信工程",
@@ -7822,6 +7852,31 @@
       }
     ];
     const updateLogs = [
+      {
+        "date": "2026年12月26日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "豪迈集团",
+                        "detail": "新增：2027校招：电气研发工程师（硕士及以上）。"
+                },
+                {
+                        "kind": "就业",
+                        "title": "福州市鼓楼区星火教育培训中心",
+                        "detail": "同步福州大学1月7日宣讲会的教学、运营管培生岗位及本场招聘人数和待遇。"
+                },
+                {
+                        "kind": "就业",
+                        "title": "思源电气股份有限公司",
+                        "detail": "补充工程岗单岗详情、邮件投递、培养地点和长期出差安排。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "NXP恩智浦（实习僧发布名称）",
+                        "detail": "新增：实习：UWB嵌入式软件开发（硕士或博士在读）。"
+                }
+        ]
+},
       {
         "date": "2026年12月25日",
         "items": [
