@@ -11,7 +11,7 @@
 </head>
 <body data-board="jobs">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月27日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月28日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,35 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2026-12-28",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "深圳证券通信有限公司（东莞子公司签约）",
+        "title": "2027招聘：数据中心动力保障",
+        "city": "东莞 / 深圳",
+        "district": "广东东莞或深圳，劳动合同与东莞深证通信息技术有限公司签署",
+        "directions": [
+                "供配电",
+                "电气控制"
+        ],
+        "intro": "负责证券市场交易结算通信并提供数据中心等金融科技服务。",
+        "requirements": "2027届境内外应届生及尚未就业、仍在择业期的2026届毕业生；公告要求本科及以上、接受电力、电气、自动化、暖通等相关专业。建筑电气与智能化及智能控制须按动力保障方向确认。通常境内毕业时间2026年8月–2027年7月、境外2026年1月–2027年7月，须在2027年7月31日前取得相应证书。年龄及其他条件见原公告。",
+        "content": "承担数据中心基础设施动力系统的运行及机房管理，有数据中心实习、工作经验或可适应7×24小时班组值班者优先。",
+        "duration": "2027年1月3日24:00截止。",
+        "url": "https://www.szse.cn/aboutus/online/index.html",
+        "actionLabel": "打开深交所招聘系统",
+        "note": "按公告进入专业人才库注册，校招选“应届毕业生”，填写岗位类别和是否服从分配。咨询邮箱不收简历。<a href=\"https://www.szse.cn/aboutus/online/infonotice/t20261221_624494.html\" target=\"_blank\" rel=\"noopener\">查看深交所招聘公告</a>。",
+        "source": "深交所官网招聘公告，另与国家大学生就业服务平台转载核对，12月28日实读。",
+        "majors": [
+                "电气工程及其自动化",
+                "建筑电气与智能化",
+                "电气工程与智能控制",
+                "电气工程"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-27",
         "cityRank": 5,
@@ -4482,8 +4511,8 @@
       {
         "addedDate": "2026-11-27",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "杭州地铁运营有限公司",
         "title": "2027校招：站场设备维修、信号维修",
         "city": "杭州",
@@ -4497,11 +4526,11 @@
         "intro": "从事杭州地铁运营及车站、列车相关设备维护。",
         "requirements": "2027届。两岗均要求大专及以上、2000年7月31日及以后出生。站场设备维修列电气、自动化、电子信息、交通运输/轨道交通等相关专业；信号维修列通信、电气、自动化、电子信息、轨道装备等。建筑电气与智能化是否属可报类别须确认；硕士按公告实际专业类别和年龄要求核对。",
         "content": "站场岗负责低压配电、环控、屏蔽门、电扶梯及楼宇自控等设备巡检维修；信号岗负责正线、车辆段及车载信号设备维护与故障处理。两岗招聘人数均为若干。 公告注明生产岗位需白班、夜班轮换及排班轮休。",
-        "url": "https://www.hzmetrojob.com/posts/35707",
-        "actionLabel": "查看官网职位",
+        "url": "https://job.hust.edu.cn/zpinfo1/2472061.htm",
+        "actionLabel": "查看原公告",
         "duration": "2026年11月25日至12月27日报名，每人限报1岗。",
         "source": "杭州地铁招聘管理系统单岗详情、兰州铁路职业技术学院就业网转载的招聘入口。",
-        "note": "主按钮直达杭州站场设备维修。另见<a href=\"https://www.hzmetrojob.com/posts/35708\" target=\"_blank\" rel=\"noopener\">杭州信号维修职位</a>和<a href=\"https://www.djdzp.cn/a/2115\" target=\"_blank\" rel=\"noopener\">分岗公告</a>，请在企业系统登录投递。<br>同批“菁彩生”：20人，本科及以上，公告接受工学等门类，毕业届次同本批；出生日期要求为本科1999年7月31日、硕士1997年7月31日、博士1995年7月31日及以后。培养内容涉及地铁运营、客运与设备维护。具体岗位按培养结果定岗。详情见<a href=\"https://job.hust.edu.cn/zpinfo1/2472061.htm\" target=\"_blank\" rel=\"noopener\">华中科技大学就业网同批完整公告</a>；报名仍截止12月27日，每人限投1岗。原企业单岗本轮连接中断，请先查看公告并按公告指定系统投递。",
+        "note": "主按钮直达杭州站场设备维修。另见原信号维修职位入口（本轮返回404）和<a href=\"https://www.djdzp.cn/a/2115\" target=\"_blank\" rel=\"noopener\">分岗公告</a>，请在企业系统登录投递。<br>同批“菁彩生”：20人，本科及以上，公告接受工学等门类，毕业届次同本批；出生日期要求为本科1999年7月31日、硕士1997年7月31日、博士1995年7月31日及以后。培养内容涉及地铁运营、客运与设备维护。具体岗位按培养结果定岗。详情见<a href=\"https://job.hust.edu.cn/zpinfo1/2472061.htm\" target=\"_blank\" rel=\"noopener\">华中科技大学就业网同批完整公告</a>；报名仍截止12月27日，每人限投1岗。原企业单岗本轮连接中断，请先查看公告并按公告指定系统投递。<br>12月27日报名已截止，未见延长。原企业单岗地址本轮无法读取，主按钮改为华中科技大学可读的同批原公告，仅供参考。",
         "majors": [
                 "电子信息工程",
                 "通信工程",
@@ -5572,7 +5601,7 @@
         "url": "https://rczp.china-railway.com.cn/page/platform/company_info_del.html?parentId=320&jmetazpxxid=11386",
         "duration": "网申2026年11月17日至2027年4月15日，公告（一）限投1岗。",
         "actionLabel": "进入铁路网申",
-        "note": "按代码2027111GDB在中国铁路人才招聘网报名，勿同时投本公告其他职位。<br><a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843188.html\" target=\"_blank\" rel=\"noopener\">高校转载公告</a>。<br><a href=\"https://5rc.com/public/media/attachments/files/2026/11/17/6648f86ed2ef4957a623c5d72f493100.pdf\" target=\"_blank\" rel=\"noopener\">招聘原文或职位依据</a>。最终资格和剩余名额以具体职位审核为准。",
+        "note": "按代码2027111GDB在中国铁路人才招聘网报名，勿同时投本公告其他职位。<br><a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843188.html\" target=\"_blank\" rel=\"noopener\">高校转载公告</a>。<br>原岗位表转载附件已无法打开，<a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843188.html\" target=\"_blank\" rel=\"noopener\">高校转载公告</a>仍可查批次条件；完整岗位表请在铁路人才招聘网查看。最终资格和剩余名额以具体职位审核为准。",
         "source": "11月17日公告与岗位附表，11月21日核对供电运维的独立岗位编号。",
         "majors": [
                 "电子信息工程",
@@ -5863,8 +5892,8 @@
       {
         "addedDate": "2026-11-19",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "精锐（郑州）视觉科技有限公司",
         "title": "嵌入式开发工程师（应届生/在校生）",
         "city": "郑州",
@@ -5880,7 +5909,7 @@
         "content": "协助嵌入式软硬件开发与调试，包括代码编写、驱动移植、设备测试和技术文档；岗位页列招聘8人，剩余名额另行确认。",
         "benefits": "职位页列8,000至10,000元/月，提供导师带教、免费培训，简章另列补贴、五险一金及转正机会；在校生的计薪与福利须另行确认。",
         "duration": "原文未列具体投递截止或实习期。",
-        "note": "高校职位系统查看详情及投递，按学校平台要求登录。该来源标为校招，未单列实习待遇。<br><a href=\"https://jyzx.zzife.edu.cn/module/position_details/id-464429/nid-9126\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。最终资格及剩余名额以岗位审核为准。",
+        "note": "原高校职位页已撤下，不可通过该入口投递。该来源标为校招，未单列实习待遇。<br><a href=\"https://jyzx.zzife.edu.cn/module/position_details/id-464429/nid-9126\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。最终资格及剩余名额以岗位审核为准。<br>郑州财经学院与平顶山学院原同编号职位页均显示岗位不存在或已删除。焦作大学发布的是机器视觉岗位，并非同一嵌入式岗位，未用作替换。暂未确认同岗新入口。",
         "url": "https://jyzx.zzife.edu.cn/module/position_details/id-464429/nid-9126",
         "majors": [
                 "电子信息工程",
@@ -5890,7 +5919,7 @@
         ],
         "source": "郑州财经学院就业网职位页显示2026年11月18日，11月19日读取职位正文。本站新增日期不等于企业发布日期。",
         "reason": "按岗位发布的专业、技术方向及学历匹配。",
-        "actionLabel": "查看岗位详情"
+        "actionLabel": "查看原公告"
 },
       {
         "addedDate": "2026-11-19",
@@ -5910,7 +5939,7 @@
         "requirements": "全日制本科及以上。附表对应专业含电子信息工程、通信工程、电气工程及其自动化、电气工程与智能控制。国内院校毕业生按B类备注限2027届且CET-4不低于425分，专业须严格符合附表；硕士不能仅按方向相近替代专业名称。",
         "content": "附表岗位类别为铁路信号（通信）设备运维。北京电务段10人、北京西电务段15人、北京通信段16人，合计41人，非集团总名额。",
         "duration": "网申2026年11月17日至2027年4月15日。公告（一）限投1个岗位，勿与同批其他岗位重复投递。",
-        "note": "在中国铁路人才招聘网实名注册，按岗位代码投递。详情为动态页面；附表岗位行可独立核对：<a href=\"https://5rc.com/public/media/attachments/files/2026/11/17/6648f86ed2ef4957a623c5d72f493100.pdf#page=3\" target=\"_blank\" rel=\"noopener\">岗位附表第3页</a>。<br><a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843188.html\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。最终资格及剩余名额以岗位审核为准。",
+        "note": "在中国铁路人才招聘网实名注册，按岗位代码投递。详情为动态页面；附表岗位行可独立核对：原岗位表转载附件已无法打开，<a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843188.html\" target=\"_blank\" rel=\"noopener\">高校转载公告</a>仍可查批次条件；完整岗位表请在铁路人才招聘网查看。<br><a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843188.html\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。最终资格及剩余名额以岗位审核为准。",
         "url": "https://rczp.china-railway.com.cn/page/platform/company_info_del.html?parentId=320&jmetazpxxid=11386",
         "actionLabel": "进入铁路网申",
         "majors": [
@@ -5939,7 +5968,7 @@
         "requirements": "全日制本科及以上。附表对应专业含电气工程及其自动化、建筑电气与智能化、电气工程与智能控制。国内院校毕业生按B类备注限2027届且CET-4不低于425分；相近专业与境外学历按公告及附表审核。",
         "content": "附表岗位类别为铁路建筑施工。北京房建公寓段3人，北京站、北京西站、北京南站各1人，合计6人。",
         "duration": "网申2026年11月17日至2027年4月15日。公告（一）限投1个岗位，勿与同批其他岗位重复投递。",
-        "note": "在中国铁路人才招聘网实名注册，按岗位代码投递。详情为动态页面；附表岗位行可独立核对：<a href=\"https://5rc.com/public/media/attachments/files/2026/11/17/6648f86ed2ef4957a623c5d72f493100.pdf#page=5\" target=\"_blank\" rel=\"noopener\">岗位附表第5页</a>。<br><a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843188.html\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。最终资格及剩余名额以岗位审核为准。",
+        "note": "在中国铁路人才招聘网实名注册，按岗位代码投递。详情为动态页面；附表岗位行可独立核对：原岗位表转载附件已无法打开，<a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843188.html\" target=\"_blank\" rel=\"noopener\">高校转载公告</a>仍可查批次条件；完整岗位表请在铁路人才招聘网查看。<br><a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843188.html\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。最终资格及剩余名额以岗位审核为准。",
         "url": "https://rczp.china-railway.com.cn/page/platform/company_info_del.html?parentId=320&jmetazpxxid=11386",
         "actionLabel": "进入铁路网申",
         "majors": [
@@ -6580,7 +6609,7 @@
         "url": "https://rczp.china-railway.com.cn/",
         "actionLabel": "进入铁路网申",
         "duration": "2026年11月11日至12月30日，公告一限投1个岗位，投后不可更换。",
-        "note": "实名登录后选择乌鲁木齐局《公告一（本科及以上学历）》及岗位编号 202701022，不与乘务或高职批次混淆。<br><a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654569901&idx=8&sn=02922733a9cbb59b80d537fcc6f5ae88\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-13）</a>；<a href=\"https://5rc.com/public/media/attachments/files/2026/11/12/14444720147c4abfbd8c0929dd47512c.pdf\" target=\"_blank\" rel=\"noopener\">补充岗位依据</a>。以对应职位的开招和资格为准。<br>同批每人限报1岗，不要同时提交这三岗。",
+        "note": "实名登录后选择乌鲁木齐局《公告一（本科及以上学历）》及岗位编号 202701022，不与乘务或高职批次混淆。<br><a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654569901&idx=8&sn=02922733a9cbb59b80d537fcc6f5ae88\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-13）</a>；原岗位表转载附件已无法打开，<a href=\"https://jy.buu.edu.cn/art/2026/11/18/art_29313_843189.html\" target=\"_blank\" rel=\"noopener\">高校转载公告</a>仍可查批次条件；完整岗位表请在铁路人才招聘网查看。以对应职位的开招和资格为准。<br>同批每人限报1岗，不要同时提交这三岗。",
         "majors": [
                 "电子信息工程",
                 "通信工程",
@@ -21675,6 +21704,21 @@
 }
     ];
     const updateLogs = [
+      {
+        "date": "2026年12月28日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "深圳证券通信有限公司（东莞子公司签约）",
+                        "detail": "新增：2027招聘：数据中心动力保障。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "博世中国（实习僧发布名称）",
+                        "detail": "新增：实习：嵌入式中间件软件开发-XC（硕士及以上）。"
+                }
+        ]
+},
       {
         "date": "2026年12月27日",
         "items": [
