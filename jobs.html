@@ -11,7 +11,7 @@
 </head>
 <body data-board="jobs">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月29日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月30日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,39 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2026-12-30",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "福建先德能源科技有限公司",
+        "title": "校园招聘：研发工程师 / 调试技术工程师",
+        "city": "福州",
+        "district": "福州晋安区后屿路7号；正文另列南京为外派学习地点，具体安排需确认",
+        "directions": [
+                "供配电",
+                "电气调试",
+                "电气控制"
+        ],
+        "intro": "从事智能电网产品研发，产品包括配电自动化终端、智能开关和配网监控设备。",
+        "requirements": "单岗正文面向2026、2027届、无经验可投。研发岗要求公办全日制本科及以上，调试岗要求全日制本科及以上。学校列电气工程及其自动化、电气工程与智能控制本科和电气工程硕士。",
+        "content": "研发工程师由学校归入嵌入式工程师类别；调试技术工程师归入技术支持类别，具体项目分工未展开。单岗各列5人。",
+        "benefits": "职位列表研发5000–10000、调试4000–9000，未明示单位及计薪周期，研发正文称面聊。正文列双休、五天八小时、导师带教及绩效；调试岗另列免费午餐及出差补贴，社保等细则以签约为准。",
+        "duration": "12月29日宣讲会已结束；两条高校职位仍可读取，会后是否继续接收简历及截止日请确认。",
+        "url": "https://fjut.jysd.com/job/view/id/2986573/from_type/3/from_id/215449",
+        "actionLabel": "查看研发岗详情",
+        "eventSourceIds": [
+                "fjut-215449"
+        ],
+        "note": "<a href=\"https://fjut.jysd.com/job/view/id/2986574/from_type/3/from_id/215449\" target=\"_blank\" rel=\"noopener\">调试技术工程师单岗</a>｜<a href=\"https://fjut.jysd.com/teachin/view/id/215449\" target=\"_blank\" rel=\"noopener\">福建理工大学宣讲记录</a>。可按学校页面要求登录查看投递及联系方式。宣讲会时间不是投递截止。",
+        "source": "福建理工大学就业网宣讲会及两条关联单岗，12月30日交叉核对。",
+        "majors": [
+                "电气工程及其自动化",
+                "电气工程与智能控制",
+                "电气工程"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-28",
         "cityRank": 5,
@@ -21705,6 +21738,21 @@
 }
     ];
     const updateLogs = [
+      {
+        "date": "2026年12月30日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "福建先德能源科技有限公司",
+                        "detail": "新增：校园招聘：研发工程师 / 调试技术工程师。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "清智嘉创（实习僧发布名称）",
+                        "detail": "新增：实习：具身智能模型训练。"
+                }
+        ]
+},
       {
         "date": "2026年12月29日",
         "items": [
