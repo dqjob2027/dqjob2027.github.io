@@ -11,7 +11,7 @@
 </head>
 <body data-board="jobs">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月30日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月31日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,35 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2026-12-31",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "深圳精智达技术股份有限公司（牛客发布名：精智达）",
+        "title": "2027校招：电气工程师（苏州）",
+        "city": "苏州",
+        "district": "页面列江苏苏州；具体办公点未公布",
+        "directions": [
+                "PLC/自动化",
+                "电气控制",
+                "电气调试"
+        ],
+        "intro": "从事检测与测试设备相关业务；该岗面向设备电气开发与调试。",
+        "requirements": "2027届全日制本科应届生，岗位未限定具体专业名称。电气工程及其自动化、电气工程与智能控制仅为方向匹配，是否接受请向招聘方确认。要求电路及自控基础，熟悉至少一种PLC，能读电气图；无强制工作经验。",
+        "content": "协助绘制电气图、编写及调试PLC/HMI，参与元器件选型、设备装配上电和故障排查。需接受车间调试及项目现场出差。",
+        "benefits": "牛客单岗列13–23K×13薪，实际以录用约定为准。",
+        "duration": "平台列2027年7月31日截止。",
+        "url": "https://www.nowcoder.com/jobs/detail/468592",
+        "actionLabel": "查看职位并投递",
+        "note": "登录牛客后申请。苏州岗位与本站南京岗位的地点、条件和截止日期不同。",
+        "source": "牛客精智达企业单岗正文，12月31日实读。",
+        "majors": [
+                "电气工程及其自动化",
+                "电气工程与智能控制"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-30",
         "cityRank": 5,
@@ -3999,8 +4028,8 @@
       {
         "addedDate": "2026-12-01",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "深圳地铁运营集团有限公司",
         "title": "校园招聘：通信技术、供电与信号技术、青年人才",
         "city": "深圳",
@@ -4016,9 +4045,9 @@
         "content": "通信、供电和信号岗位从事相应设备故障分析、技术改进及维护计划；设备调度参与供电和环控的运行检修及应急；青年人才从事轨交运营相关技术或综合工作。",
         "duration": "官方公告于2026年11月2日发布，2026年12月30日报名截止。",
         "benefits": "公告列五险二金、补充医疗、法定假期、员工食堂及宿舍或公租房保障，未公布薪资。",
-        "url": "https://www.szmc.net/home/xinwenzhongxin/gongsigonggao/202611/106293.html",
-        "actionLabel": "打开官网公告",
-        "note": "打开官网公告后，扫描“报名方式”下方二维码。按岗位原文核对专业及具体条件，不能把合并标签视为所有岗位通用。",
+        "url": "https://jx.gcut.edu.cn/2026/1125/c428a216253/page.htm",
+        "actionLabel": "查看原公告",
+        "note": "高校转载保留本批岗位条件。原官网单岗公告链接本轮返回404；主按钮改为可读公告，不是仍开放的报名入口。<br>本批报名于2026年12月30日截止，未见延期。",
         "source": "深圳市地铁集团官网，深圳地铁运营集团校园招聘公告。",
         "majors": [
                 "电子信息工程",
@@ -12866,11 +12895,12 @@
         "requirements": "新版职位摘要写本科及以上，职位信息栏标本科；接受电子信息类、电气工程类、自动化类等。2027届及硕士请向招聘方确认是否接受。",
         "content": "参与嵌入式产品软硬件设计；按项目开展驱动开发、系统移植或应用开发，完成软硬件调试测试与研发文档。新版职位列30人。",
         "benefits": "新版职位列月薪8K–10K；原简章福利和作息不沿用于新版。",
-        "note": "11月26日见于河南农业大学就业网首页，职位详情标10月30日发布，未公布毕业届次和报名截止。投递可能需要登录。原河南工业大学页面已明确不存在，改用同企业的新版嵌入式校招详情。",
+        "note": "原入口明确显示职位不存在；主按钮改为河南大学同名岗位旧简章参考，页面列本科、月薪6K–8K，与原新版条件不同。历史卡的职位条件与待遇不是当前承诺，不据旧页的投递按钮认定仍招。<a href=\"https://job.zykj.edu.cn/module/companydetail/id-3365034/nid-4153\" target=\"_blank\" rel=\"noopener\">中原科技学院企业岗位列表</a>另列同名岗，亦未确认最新受理情况。",
         "reason": "新增嵌入式开发校招，保留学历口径差异及届别待确认提醒。",
         "source": "河南农业大学就业网单岗正文，2026年11月28日复看。",
-        "url": "https://job.henau.edu.cn/module/position_details/id-480472/nid-8086",
-        "actionLabel": "查看岗位并投递"
+        "url": "https://job.henu.edu.cn/module/position_details/id-447348/nid-0",
+        "actionLabel": "查看同岗历史简章",
+        "duration": "原河南农业大学单岗已撤下。河南大学同企业同岗简章仍可阅读，发布时间较早，未明确2027届及当前截止时间，须先确认招聘时效性。"
 },
       {
         "addedDate": "2026-10-20",
@@ -21738,6 +21768,21 @@
 }
     ];
     const updateLogs = [
+      {
+        "date": "2026年12月31日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "深圳精智达技术股份有限公司（牛客发布名：精智达）",
+                        "detail": "新增：2027校招：电气工程师（苏州）。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "未名先机（实习僧发布名称）",
+                        "detail": "新增：实习：具身智能模型算法。"
+                }
+        ]
+},
       {
         "date": "2026年12月30日",
         "items": [
