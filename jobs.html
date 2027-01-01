@@ -11,7 +11,7 @@
 </head>
 <body data-board="jobs">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2026年12月31日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2027年1月1日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,32 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2027-01-01",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "广州智光电气股份有限公司",
+        "title": "2027校招：电力电子研发工程师（研究生）",
+        "city": "广州 / 西安",
+        "district": "广东广州、陕西西安，按具体岗位选择",
+        "directions": [
+                "电力电子"
+        ],
+        "intro": "从事电力电子设备、储能及能源技术研发和应用。",
+        "requirements": "2027届研究生，简章面向2026年9月至2027年7月毕业的应届生。岗位列电力电子及传动、电气工程、储能、自动化、控制工程、电子信息等相关专业；新一代电子信息技术硕士可按电力电子或相关研发背景报考，具体以岗位审核为准。",
+        "content": "电力电子研发，具体技术分工以广州或西安职位说明为准。",
+        "benefits": "项目页面列16–27K×13薪。高校简章列五险一金、食堂、班车及宿舍，实际以录用约定为准。",
+        "url": "https://www.duomian.com/project/13806364/",
+        "actionLabel": "查看校招岗位并投递",
+        "note": "企业校招项目列广州、西安两个同名岗位。也可按高校简章投至 <a href=\"mailto:zhaopin@gzzg.com.cn\">zhaopin@gzzg.com.cn</a>，主题为“姓名-院校-意向岗位”。未见明确截止日期，投递前请确认。",
+        "source": "<a href=\"https://job.ustc.edu.cn/Recruitment/info.aspx?itemid=16121\">中国科学技术大学就业网校招简章</a>、智光电气官方招聘项目。",
+        "majors": [
+                "新一代电子信息技术（含量子技术等）",
+                "电气工程"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-31",
         "cityRank": 5,
@@ -1772,8 +1798,8 @@
       {
         "addedDate": "2026-12-18",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "乂义实业（实习僧发布名称）",
         "title": "校招：FPGA开发工程师（硕士）",
         "city": "上海",
@@ -1789,8 +1815,8 @@
         "duration": "平台列2027年6月30日截止。",
         "benefits": "15–25K元/月；岗位列年终奖、项目奖金及定期团建。",
         "url": "https://www.shixiseng.com/intern/inn_hzlf3gu7ukey?pcm=pc_SearchList",
-        "actionLabel": "查看校招职位并投递",
-        "note": "在实习僧校招单岗登录，点击“投个简历”提交中文简历。这是全职应届岗位，不是实习。",
+        "actionLabel": "查看原公告",
+        "note": "在实习僧校招单岗登录，点击“投个简历”提交中文简历。这是全职应届岗位，不是实习。<br>原单岗明确显示已下线，即使页面原列的截止日期尚未到也不应按在招处理。 未核实到同岗的新投递入口，保留原页供参考。",
         "source": "实习僧企业校招单岗，2026年12月17日刷新。",
         "majors": [
                 "新一代电子信息技术（含量子技术等）"
@@ -8925,9 +8951,9 @@
         "requirements": "简章面向2026、2027届本科及以上，明确电子信息类、电气类、自动化类、交通运输类等。需专业对口、按学制取得学历学位、通过大学英语四级且无处分。九专业标签是相关大类合并，建筑电气、微电子及三个硕士专业必须逐岗核对，不表示所有岗位通用。",
         "content": "智能网联涉及EE架构、软件、算法、硬件、集成测试、智能驾驶及控制；新能源涉及功率电子、电机电驱等。交通运输相关岗位须在所属企业职位中选择，不将类别名称冒称具体空缺。<br>研发总院海报列车载通信、高压电气等岗位方向；专业组明确包括电子信息类、通信工程类、电气类，逐岗学历和地点以一汽官网“研发总院”项目为准。未将各单位岗位合并为同一录用主体。<br>12月20日车身开发部海报另列智能外饰、门盖、座椅与安全、智能车身验证、座舱空间等岗位方向，所列专业包含电气工程及其自动化。该海报没有逐岗列学历门槛及城市，不沿用总招简章代替单岗条件。",
         "duration": "2027全球校招；简章未列统一报名截止，按各企业职位开放情况确认。",
-        "url": "https://career.nankai.edu.cn/correcruit/content/id/117409.html",
-        "actionLabel": "查看完整简章",
-        "note": "原文提供一汽招聘官网zhaopin.faw.com.cn；本次该网申站连接不稳定，先保留可打开的完整简章入口。可投多个所属企业，每家企业只能选择一个岗位。高校页面栏目标为实习信息，但正文为校招录用，本卡只纳入就业页。<br><a href=\"https://career.nankai.edu.cn/correcruit/content/id/117409.html\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。按具体岗位确认专业、学历及开放情况。<br>按海报在一汽校招入口选择研发总院；每个企业限选一个职位。<br><a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654570140&idx=2&sn=038dca7264fb2e334dcff5b302aabc05\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-18）</a>。<br>查阅<a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&amp;mid=2654571833&amp;idx=2&amp;sn=cc74c3769b821dd22f6c75f90f4a9e12\" target=\"_blank\" rel=\"noopener\">福大就业创业12月20日推文</a>，从一汽官方招聘入口选择“一汽红旗（研发总院）”并核对车身开发部的具体职位。",
+        "url": "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=4de551dd17554dbcbedd92c9374bdc78",
+        "actionLabel": "查看2027校招信息",
+        "note": "原文提供一汽招聘官网zhaopin.faw.com.cn；本次该网申站连接不稳定，先保留可打开的完整简章入口。可投多个所属企业，每家企业只能选择一个岗位。高校页面栏目标为实习信息，但正文为校招录用，本卡只纳入就业页。<br><a href=\"https://career.nankai.edu.cn/correcruit/content/id/117409.html\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。按具体岗位确认专业、学历及开放情况。<br>按海报在一汽校招入口选择研发总院；每个企业限选一个职位。<br><a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654570140&idx=2&sn=038dca7264fb2e334dcff5b302aabc05\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-18）</a>。<br>查阅<a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&amp;mid=2654571833&amp;idx=2&amp;sn=cc74c3769b821dd22f6c75f90f4a9e12\" target=\"_blank\" rel=\"noopener\">福大就业创业12月20日推文</a>，从一汽官方招聘入口选择“一汽红旗（研发总院）”并核对车身开发部的具体职位。<br>原南开大学简章已过期，改为吉林大学可读的同批简章。该简章列有一汽网申入口，当前具体职位是否仍收简历请确认。",
         "majors": [
                 "电子信息工程",
                 "通信工程",
@@ -20058,11 +20084,11 @@
         "intro": "智能设备解决方案企业，业务涉及声学、光学、传感器及半导体、精密制造。",
         "requirements": "2026年9月至2027年8月毕业。硬件/软件测试、设备等有本科岗位；嵌入式、芯片设计及多数研发岗要求硕士，逐岗核对。<br>本批毕业时间2026年9月1日至2027年8月31日。常州招聘主体的补充职位表：传感器研发工程师为硕士，专业包括自动化、电气、微电子、光电子等；本科分别查看原设备、测试等岗位，不将硕士传感器岗位标为本科可投。岗位地点随具体职位。",
         "content": "招聘电子测试、设备、自动化及芯片、嵌入式研发岗位，职责与专业要求按网申职位确认。",
-        "note": "公告10月6日更新。关注“AAC瑞声招聘”公众号→校园招聘→新生代计划；电子信息研究生按相关方向匹配，不代表所有岗位均可报。<br>2026-10-26原学校入口统一跳转403禁止访问，已改用同企业同届替代资料；这是入口维护，不代表招聘恢复或延长。具体投递渠道及报名时效按新页面核实。<br><a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654570176&idx=2&sn=30de7cf6cb1995ffeabdabf9032232bc\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-19）</a>；<a href=\"https://career.hebut.edu.cn/home/correcruit/content/id/80310.html\" target=\"_blank\" rel=\"noopener\">补充岗位依据</a>。",
+        "note": "公告10月6日更新。关注“AAC瑞声招聘”公众号→校园招聘→新生代计划；电子信息研究生按相关方向匹配，不代表所有岗位均可报。<br>2026-10-26原学校入口统一跳转403禁止访问，已改用同企业同届替代资料；这是入口维护，不代表招聘恢复或延长。具体投递渠道及报名时效按新页面核实。<br><a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654570176&idx=2&sn=30de7cf6cb1995ffeabdabf9032232bc\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-19）</a>；<a href=\"https://career.hebut.edu.cn/home/correcruit/content/id/80310.html\" target=\"_blank\" rel=\"noopener\">补充岗位依据</a>。<br>原南开大学简章已过期，改为瑞声科技官方校招职位列表；按单岗核对学历与专业，具体受理状态以官网为准。",
         "reason": "同时提供本科技术岗位与硕士研发岗位。",
         "source": "河北工业大学就业网2026-10-06企业招聘简章；核对日期2026-10-07；替代资料：南开大学2027届企业简章，入口复核2026-10-26；2026-11-19补充福大就业创业招聘资料",
-        "url": "https://career.nankai.edu.cn/correcruit/content/id/118357.html",
-        "actionLabel": "查看同届简章与投递方式"
+        "url": "https://talent.aactechnologies.com/campus/position/list",
+        "actionLabel": "查看2027校招信息"
 },
       {
         addedDate: "2026-10-07",
@@ -20978,11 +21004,11 @@
         "content": "可关注嵌入式软件、C/C++、硬件研发、软件测试、网络协议、技术支持和解决方案等正式岗位。<br>本批包括研发、产品等类别；涉及福州、南京、北京、成都、武汉、苏州等，工作城市依职位选择。",
         "duration": "2027 届校园招聘岗位开放后投递。",
         "benefits": "薪酬、补贴和培养计划以具体岗位及录用通知为准。<br>高校同批简章列六险一金、补充商业保险、住房补贴、带薪假期等，未公布统一薪酬。",
-        "note": "原网申入口本次连接失败，现改为2027届招聘简章，请按简章内官网或公众号指引投递。已改为可正常打开的锐捷校园招聘站入口，请筛选校园招聘、福州和 2027 届岗位。<br>按本批海报最多选择两个志愿，优先处理第一志愿。在“锐捷网络招聘”公众号选择校园招聘 → 27校招。<br><a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654570669&idx=3&sn=e094ccdeb4025ec55ad963625beb6ee3\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-12-02）</a>。",
+        "note": "原网申入口本次连接失败，现改为2027届招聘简章，请按简章内官网或公众号指引投递。已改为可正常打开的锐捷校园招聘站入口，请筛选校园招聘、福州和 2027 届岗位。<br>按本批海报最多选择两个志愿，优先处理第一志愿。在“锐捷网络招聘”公众号选择校园招聘 → 27校招。<br><a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654570669&idx=3&sn=e094ccdeb4025ec55ad963625beb6ee3\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-12-02）</a>。<br>原南开大学简章已过期，改为锐捷网络官方2027届校招项目；各岗位是否仍受理以平台为准。",
         "reason": "福州本地 ICT 龙头企业，通信网络、嵌入式和硬件方向与三个专业匹配度较高。",
         "source": "锐捷网络校园招聘官网，链接复核日期 2026-09-24；2026-12-05补充福大就业创业同批岗位表。",
-        "actionLabel": "查看2027届招聘简章",
-        "url": "https://career.nankai.edu.cn/correcruit/content/id/117593.html"
+        "actionLabel": "查看2027校招信息",
+        "url": "https://app.mokahr.com/campus-recruitment/ruijie/136206"
 },
       {
         company: "瑞芯微电子股份有限公司",
@@ -21768,6 +21794,21 @@
 }
     ];
     const updateLogs = [
+      {
+        "date": "2027年1月1日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "广州智光电气股份有限公司",
+                        "detail": "新增：2027校招：电力电子研发工程师（研究生）。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "尖点精密（实习僧发布名称）",
+                        "detail": "新增：实习：硬件工程师助理（西安）。"
+                }
+        ]
+},
       {
         "date": "2026年12月31日",
         "items": [

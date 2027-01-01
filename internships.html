@@ -11,7 +11,7 @@
 </head>
 <body data-board="internships">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找实习</h1><span class="update-date">更新日期：2026年12月31日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=internships" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找实习</h1><span class="update-date">更新日期：2027年1月1日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=internships" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,35 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "PCB设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2027-01-01",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "尖点精密（实习僧发布名称）",
+        "title": "实习：硬件工程师助理（西安）",
+        "city": "西安",
+        "district": "西安市新城区新城科技产业园",
+        "directions": [
+                "电路设计",
+                "硬件测试"
+        ],
+        "intro": "实习岗位面向硬件研发辅助，企业主体和实际驻点以招聘方确认为准。",
+        "requirements": "正文通用条件列电子信息、电气、自动化、机电等方向，大多要求大专及以上。该驻点的实际学历、专业及毕业届次限制未单列，投递前请确认。",
+        "content": "协助整理BOM、进行简单PCB布线、样板焊接和硬件测试。",
+        "benefits": "平台列250–300元/天。",
+        "duration": "平台列每周5天、实习3个月，截止2027年1月17日。",
+        "url": "https://www.shixiseng.com/intern/inn_cpewiniflgzj",
+        "actionLabel": "查看实习岗位并投递",
+        "note": "登录实习僧提交简历。本条为西安驻点，不是其他城市的同名实习。",
+        "source": "实习僧企业单岗正文。",
+        "majors": [
+                "电子信息工程",
+                "电气工程及其自动化",
+                "电气工程与智能控制"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2026-12-31",
         "cityRank": 5,
@@ -2245,8 +2274,8 @@
       {
         "addedDate": "2026-12-03",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "TABS创新实验室（平台企业名）",
         "title": "寒假工程类科研项目助教",
         "city": "上海",
@@ -2258,8 +2287,8 @@
         "duration": "正文列2027年1月25日至31日连续7天线下，期间不能缺席；与摘要“1个月”不一致，以招聘方确认的正文安排为准。报名截止2026年12月31日。",
         "benefits": "平台列100–150元/天；招聘方说明可开具实习证明。",
         "url": "https://www.shixiseng.com/intern/inn_bpbngqctny7q?pcm=pc_SearchList",
-        "actionLabel": "打开职位并投递",
-        "note": "通过实习僧提交中文简历，需登录；具体参与地点以项目安排为准。",
+        "actionLabel": "查看原公告",
+        "note": "通过实习僧提交中文简历，需登录；具体参与地点以项目安排为准。<br>平台显示该实习已下线。 未核实到同岗的新投递入口，保留原页供参考。",
         "source": "实习僧企业岗位正文，12月2日刷新，12月3日可见投递入口。",
         "majors": [
                 "新一代电子信息技术（含量子技术等）"
@@ -2630,8 +2659,8 @@
       {
         "addedDate": "2026-11-28",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "哈啰（平台企业名）",
         "title": "软件集成实习生（自动驾驶）",
         "city": "上海",
@@ -2648,9 +2677,9 @@
         "duration": "职位摘要列4个月，正文要求连续3个月以上，每周至少5天；平台截止2026年12月31日。",
         "benefits": "300–500元/天，页面列双休及可转正。",
         "url": "https://www.shixiseng.com/intern/inn_qea7np4sygrk?pcm=pc_SearchList",
-        "actionLabel": "查看实习职位",
+        "actionLabel": "查看原公告",
         "source": "实习僧公开单岗正文，仍显示投递按钮。",
-        "note": "通过实习僧投递中文简历。",
+        "note": "通过实习僧投递中文简历。<br>平台显示该实习已下线。 未核实到同岗的新投递入口，保留原页供参考。",
         "majors": [
                 "电子信息工程",
                 "通信工程",
@@ -3950,8 +3979,8 @@
       {
         "addedDate": "2026-11-13",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "翱捷科技股份有限公司（平台名：翱捷科技ASR）",
         "title": "模拟射频CAD工程师实习生（2027届硕士）",
         "city": "上海",
@@ -3967,8 +3996,8 @@
         "duration": "实习6个月，每周4天；平台截止2026年12月31日。",
         "benefits": "200-300元/天；提供转正机会。未公布食宿、每日工时或其他补贴。",
         "url": "https://www.shixiseng.com/intern/inn_rpmfos6xdn11?pcm=pc_SearchList",
-        "actionLabel": "查看实习岗位并投递",
-        "note": "中文简历经平台投递；企业介绍参考<a href=\"https://www.asrmicro.com/\" target=\"_blank\" rel=\"noopener\">ASR官网</a>，具体实习协议主体须确认。<br><a href=\"https://www.shixiseng.com/intern/inn_rpmfos6xdn11?pcm=pc_SearchList\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。按具体岗位确认专业、学历及开放情况。",
+        "actionLabel": "查看原公告",
+        "note": "中文简历经平台投递；企业介绍参考<a href=\"https://www.asrmicro.com/\" target=\"_blank\" rel=\"noopener\">ASR官网</a>，具体实习协议主体须确认。<br><a href=\"https://www.shixiseng.com/intern/inn_rpmfos6xdn11?pcm=pc_SearchList\" target=\"_blank\" rel=\"noopener\">招聘原文</a>。按具体岗位确认专业、学历及开放情况。<br>原公告列2026年12月31日截止，平台现显示已下线。 未核实到同岗的新投递入口，保留原页供参考。",
         "majors": [
                 "新一代电子信息技术（含量子技术等）"
         ],
@@ -6964,26 +6993,35 @@
         url: "https://www.zhaopin.com/jobdetail/CC138229170J40870344505.htm"
       },
       {
-        company: "锐捷网络股份有限公司",
-        title: "2027 届暑期实习",
-        city: "福州",
-        district: "福州总部及多地研发中心",
-        status: "已截止仅参考",
-        statusClass: "closed",
-        cityRank: 1,
-        majors: ["电子信息工程", "通信工程", "微电子科学与工程"],
-        directions: ["通信网络", "嵌入式", "硬件测试", "软件测试"],
-        intro: "总部位于福州的 ICT 基础设施及行业解决方案企业。",
-        requirements: "电子信息工程、通信工程、微电子科学与工程；嵌入式、通信网络、硬件测试、集成电路方向可关注。",
-        content: "岗位覆盖后端开发、测试、数据、运维、硬件工程师、电子/半导体、AI 等方向。",
-        duration: "暑期实习",
-        benefits: "公开招聘信息显示：导师带教，培训 + 实战结合；异地实习可提供租房补贴；优秀实习生可直接转正，提前锁定 offer。",
-        note: "9月20日链接核查：原暑期实习动态入口无法直连，当前改为可访问的2027届秋招公告，仅供了解企业岗位与后续实习信息；暑期实习是否补录请向HR确认。",
-        reason: "通信网络、硬件和嵌入式方向都较对口，福州岗位优先级高。",
-        source: "锐捷网络2027届秋招高校就业网公告，链接复核日期 2026-09-24",
-        actionLabel: "查看最新校招公告",
-        url: "https://career.nankai.edu.cn/correcruit/content/id/117593.html"
-      },
+        "company": "锐捷网络股份有限公司",
+        "title": "2027 届暑期实习",
+        "city": "福州",
+        "district": "福州总部及多地研发中心",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
+        "cityRank": 1,
+        "majors": [
+                "电子信息工程",
+                "通信工程",
+                "微电子科学与工程"
+        ],
+        "directions": [
+                "通信网络",
+                "嵌入式",
+                "硬件测试",
+                "软件测试"
+        ],
+        "intro": "总部位于福州的 ICT 基础设施及行业解决方案企业。",
+        "requirements": "电子信息工程、通信工程、微电子科学与工程；嵌入式、通信网络、硬件测试、集成电路方向可关注。",
+        "content": "岗位覆盖后端开发、测试、数据、运维、硬件工程师、电子/半导体、AI 等方向。",
+        "duration": "暑期实习",
+        "benefits": "公开招聘信息显示：导师带教，培训 + 实战结合；异地实习可提供租房补贴；优秀实习生可直接转正，提前锁定 offer。",
+        "note": "9月20日链接核查：原暑期实习动态入口无法直连，当前改为可访问的2027届秋招公告，仅供了解企业岗位与后续实习信息；暑期实习是否补录请向HR确认。<br>原南开大学简章现已过期，未核实到该已截止实习的新入口。",
+        "reason": "通信网络、硬件和嵌入式方向都较对口，福州岗位优先级高。",
+        "source": "锐捷网络2027届秋招高校就业网公告，链接复核日期 2026-09-24",
+        "actionLabel": "查看最新校招公告",
+        "url": "https://career.nankai.edu.cn/correcruit/content/id/117593.html"
+},
       {
         company: "福建星网锐捷通讯股份有限公司（光网络内销）",
         title: "内销销售经理实习生",
@@ -7996,6 +8034,21 @@
       }
     ];
     const updateLogs = [
+      {
+        "date": "2027年1月1日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "广州智光电气股份有限公司",
+                        "detail": "新增：2027校招：电力电子研发工程师（研究生）。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "尖点精密（实习僧发布名称）",
+                        "detail": "新增：实习：硬件工程师助理（西安）。"
+                }
+        ]
+},
       {
         "date": "2026年12月31日",
         "items": [
