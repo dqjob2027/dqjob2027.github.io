@@ -11,7 +11,7 @@
 </head>
 <body data-board="jobs">
   <main class="wrap">
-    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2027年1月1日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
+    <header class="lead"><div class="board-title"><h1>找工作</h1><span class="update-date">更新日期：2027年1月2日</span></div><div class="row"><button id="mine" aria-pressed="false">只看适合我的</button><a href="/#profile?from=jobs" target="_top" class="btn ghost">偏好</a></div></header>
     <form id="filters" role="search"></form>
     <div class="between results"><h2 id="count" aria-live="polite">加载中</h2><div class="row"><button class="ghost" id="resetButton">重置</button><select aria-label="排序" id="order"><option>最新收录</option><option>可投递优先</option><option>即将截止</option><option>匹配优先</option></select></div></div>
     <section id="cards" class="grid" aria-label="招聘信息"><article class="card skeleton"></article><article class="card skeleton"></article></section>
@@ -89,6 +89,35 @@
     const directions = ["嵌入式", "C/C++", "电路设计", "硬件测试", "软件测试", "无线通信", "通信网络", "数据处理", "IC设计", "芯片验证", "版图", "EDA", "半导体工艺", "电气控制", "PLC/自动化", "电力电子", "供配电", "建筑智能化", "楼宇自控", "弱电系统", "电气调试", "量子技术", "交通规划", "智能交通", "轨道交通"];
 
     const jobs = [
+      {
+        "addedDate": "2027-01-02",
+        "cityRank": 5,
+        "status": "投递时请确认招聘时效性",
+        "statusClass": "verify",
+        "company": "深圳市永联科技股份有限公司",
+        "title": "2027校招：测试工程师（J10189）",
+        "city": "深圳 / 苏州",
+        "district": "广东深圳、江苏苏州；具体办公点以录用安排为准",
+        "directions": [
+                "硬件测试",
+                "电力电子"
+        ],
+        "intro": "从事新能源汽车充换电、电源模块和储能等设备研发及系统集成。",
+        "requirements": "面向2027届。简章总表列本科及以上、电气工程、电力电子、控制工程、测控等；高校岗位表列本科，含电气工程及其自动化、电子信息工程。电气工程硕士请按网申岗位核对学历要求。",
+        "content": "参与电源类产品研发评审和测试方案制定，准备工装、搭建测试环境并执行产品验证。",
+        "benefits": "校园简章列五险一金、补充商保、应届生一年免费住宿、餐补或食堂等；未公布该岗具体薪资。",
+        "duration": "企业校招列表仍列该职位，未见统一截止日。",
+        "url": "https://winline.zhiye.com/campus/jobs?queryId=96addea0-9773-4be7-8fd2-40746cae1dc5",
+        "actionLabel": "进入官网选择测试工程师",
+        "note": "进入企业校招列表后选“测试工程师(J10189)”并按系统提示投递，不要误选同名社招。",
+        "source": "企业官方职位列表与 <a href=\"https://job.hust.edu.cn/zpinfo1/2409229.htm\">华中科技大学就业网2027校招简章</a>。",
+        "majors": [
+                "电子信息工程",
+                "电气工程及其自动化",
+                "电气工程"
+        ],
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+},
       {
         "addedDate": "2027-01-01",
         "cityRank": 5,
@@ -973,8 +1002,8 @@
       {
         "addedDate": "2026-12-21",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "贝壳找房（北京）科技有限公司",
         "title": "2027秋招：嵌入式开发工程师（J72589）",
         "city": "北京",
@@ -989,14 +1018,15 @@
         "content": "为门店及工地等场景的设备部署和优化端侧模型，参与硬件方案选型、原理图评审、系统调试、基准测试和量产验证。",
         "duration": "平台列2026年12月31日截止。",
         "url": "https://www.nowcoder.com/jobs/detail/467561",
-        "actionLabel": "查看职位并申请",
+        "actionLabel": "查看原公告",
         "source": "牛客企业账号公开单岗正文，2026年12月21日复核；平台截止日期不等于保证招满前可投。",
         "majors": [
                 "电子信息工程",
                 "通信工程",
                 "新一代电子信息技术（含量子技术等）"
         ],
-        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。"
+        "reason": "根据公告专业及学历匹配；相近专业以招聘方确认为准。",
+        "note": "<br>卡片所载本批报名期限已过，未见延期。原公告保留供参考。"
 },
       {
         "addedDate": "2026-12-21",
@@ -1355,8 +1385,8 @@
       {
         "addedDate": "2026-12-21",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "招商基金管理有限公司",
         "title": "仅2028届：研究部行业研究岗（硕士提前批）",
         "city": "上海、深圳",
@@ -1369,14 +1399,15 @@
         "content": "跟踪产业趋势和上市公司，参与行业研究、估值分析、投资价值与风险评估。",
         "duration": "2026年12月31日截止。",
         "url": "https://cmfchina.zhiye.com/campus/detail?jobAdId=a90df163-1ec1-41ff-8202-1cdf3318daf3",
-        "actionLabel": "查看职位并投递",
+        "actionLabel": "查看原公告",
         "source": "<a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&amp;mid=2654571833&amp;idx=6&amp;sn=00a94c6b2d78d1b4a78bddda302153c3\" target=\"_blank\" rel=\"noopener\">福大就业创业12月20日推文</a>；招商基金官方岗位。",
         "majors": [
                 "新一代电子信息技术（含量子技术等）",
                 "交通运输工程",
                 "电气工程"
         ],
-        "reason": "按岗位公告专业及学历匹配；相近专业以招聘方确认为准。"
+        "reason": "按岗位公告专业及学历匹配；相近专业以招聘方确认为准。",
+        "note": "<br>卡片所载本批报名期限已过，未见延期。原公告保留供参考。"
 },
       {
         "addedDate": "2026-12-21",
@@ -1736,8 +1767,8 @@
       {
         "addedDate": "2026-12-19",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "深圳精智达技术股份有限公司",
         "title": "2027校招：电气工程师（南京）",
         "city": "南京",
@@ -1753,8 +1784,8 @@
         "duration": "平台列2026年12月31日截止。",
         "benefits": "职位页列15–20K×14薪，实际以录用约定为准。",
         "url": "https://www.nowcoder.com/jobs/detail/470402",
-        "actionLabel": "查看职位并申请",
-        "note": "在牛客单岗登录后点击“立即申请”。",
+        "actionLabel": "查看原公告",
+        "note": "在牛客单岗登录后点击“立即申请”。<br>卡片所载本批报名期限已过，未见延期。原公告保留供参考。",
         "source": "牛客校招企业招聘经理发布的单岗。",
         "majors": [
                 "电子信息工程"
@@ -4405,8 +4436,8 @@
       {
         "addedDate": "2026-11-28",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "company": "青海省交通规划设计研究院有限公司",
         "title": "2027校招第二批：智能交通、交通大数据、交通信息岗",
         "city": "青海省内",
@@ -4422,8 +4453,8 @@
         "duration": "2026年12月31日18:00截止，每人限报1岗。",
         "benefits": "附件列五险两金；硕士安家费7万元、3年人才公寓，签订5年服务协议；另有按政策执行的各类补贴。",
         "url": "http://rczp.qhjkjt.com:8091/zp.html#",
-        "actionLabel": "打开指定报名系统",
-        "note": "选择第二批的第17项。当前环境只能确认指定入口有响应，未验证登录后的提交。若入口加载不全，参照<a href=\"https://gsnfu.njfu.edu.cn/jyw/jyxx/zpgg/20261127/i368000.html\" target=\"_blank\" rel=\"noopener\">高校公告</a>及其所附岗位表核对报名二维码或岗位联系方式。",
+        "actionLabel": "查看原公告",
+        "note": "选择第二批的第17项。当前环境只能确认指定入口有响应，未验证登录后的提交。若入口加载不全，参照<a href=\"https://gsnfu.njfu.edu.cn/jyw/jyxx/zpgg/20261127/i368000.html\" target=\"_blank\" rel=\"noopener\">高校公告</a>及其所附岗位表核对报名二维码或岗位联系方式。<br>卡片所载本批报名期限已过，未见延期。原公告保留供参考。",
         "source": "南京林业大学研究生就业网招聘公告及第二批引才岗位表。",
         "majors": [
                 "交通运输工程"
@@ -9975,8 +10006,8 @@
       {
         "addedDate": "2026-11-05",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "district": "具体工作城市以岗位为准",
         "company": "新奥聚变",
         "title": "2027硕士及以上：电源 / 控制 / 聚变工程研发",
@@ -9993,11 +10024,11 @@
                 "新一代电子信息技术（含量子技术等）",
                 "电气工程"
         ],
-        "note": "<a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654569179&idx=6&sn=9bec8f56b5c6b870078ef19ce56a04bf\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-02）</a>。请查看原文中的企业网申、邮箱或二维码投递方式，逐岗核对学历、专业及开放情况。",
+        "note": "<a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654569179&idx=6&sn=9bec8f56b5c6b870078ef19ce56a04bf\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-02）</a>。请查看原文中的企业网申、邮箱或二维码投递方式，逐岗核对学历、专业及开放情况。<br>卡片所载本批报名期限已过，未见延期。原公告保留供参考。",
         "reason": "根据原文专业范围或相关技术方向整理；具体报名资格以企业岗位要求为准。",
         "source": "2026-11-05整理用户下载的福大就业创业HTML/Markdown及招聘海报；原文发布于2026-11-02。",
         "url": "https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654569179&idx=6&sn=9bec8f56b5c6b870078ef19ce56a04bf",
-        "actionLabel": "查看招聘原文与投递方式"
+        "actionLabel": "查看原公告"
 },
       {
         "addedDate": "2026-11-05",
@@ -10095,8 +10126,8 @@
       {
         "addedDate": "2026-11-05",
         "cityRank": 5,
-        "status": "投递时请确认招聘时效性",
-        "statusClass": "verify",
+        "status": "已截止仅参考",
+        "statusClass": "closed",
         "district": "珠海等，按具体职位确认",
         "company": "泰芯半导体",
         "title": "2027校招：嵌入式 / 芯片测试 / 模拟版图",
@@ -10117,11 +10148,11 @@
                 "微电子科学与工程",
                 "新一代电子信息技术（含量子技术等）"
         ],
-        "note": "<a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654569157&idx=6&sn=4e492f4a964a741ee5307f572bec4181\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-01）</a>。请查看原文中的企业网申、邮箱或二维码投递方式，逐岗核对学历、专业及开放情况。",
+        "note": "<a href=\"https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654569157&idx=6&sn=4e492f4a964a741ee5307f572bec4181\" target=\"_blank\" rel=\"noopener\">福大就业创业原文（2026-11-01）</a>。请查看原文中的企业网申、邮箱或二维码投递方式，逐岗核对学历、专业及开放情况。<br>卡片所载本批报名期限已过，未见延期。原公告保留供参考。",
         "reason": "根据原文专业范围或相关技术方向整理；具体报名资格以企业岗位要求为准。",
         "source": "2026-11-05整理用户下载的福大就业创业HTML/Markdown及招聘海报；原文发布于2026-11-01。",
         "url": "https://mp.weixin.qq.com/s?__biz=MzA5MTQ1OTM1OQ%3D%3D&mid=2654569157&idx=6&sn=4e492f4a964a741ee5307f572bec4181",
-        "actionLabel": "查看招聘原文与投递方式"
+        "actionLabel": "查看原公告"
 },
       {
         "addedDate": "2026-11-05",
@@ -20300,23 +20331,32 @@
         url: "https://www.iqitek.com/"
       },
       {
-        addedDate: "2026-09-24",
-        company: "浙江交通集团技术研究总院",
-        title: "2027届“科研星计划”校园招聘（交通方向）",
-        city: "杭州", district: "具体地点以岗位表为准", cityRank: 5,
-        status: "正在投递", statusClass: "open",
-        majors: ["交通运输工程"],
-        directions: ["交通规划", "智能交通", "数据处理"],
-        intro: "浙江省交通投资集团技术研究平台，开展交通领域科研和技术服务。",
-        requirements: "2027届硕士、博士；招聘公告列有交通运输工程专业，具体职位请在网申系统核对。",
-        content: "参与交通前沿技术研发、交通测试验证或相关科研工作，具体岗位职责以网申系统为准。",
-        duration: "公告报名截止时间：2026年12月31日。",
-        benefits: "公告列有五险一金、企业年金、补充医疗、带薪年假等；具体以录用通知为准。",
-        note: "请在浙江交通集团官方投递系统核对交通运输工程专业与岗位的具体要求。",
-        source: "华中科技大学就业网发布的企业2027届招聘公告，链接复核日期 2026-09-24",
-        actionLabel: "打开官方投递页",
-        url: "https://dhr.cncico.com:18443/noticeDetail/263846644221600550"
-      },
+        "addedDate": "2026-09-24",
+        "company": "浙江交通集团技术研究总院",
+        "title": "2027届“科研星计划”校园招聘（交通方向）",
+        "city": "杭州",
+        "district": "具体地点以岗位表为准",
+        "cityRank": 5,
+        "status": "已截止仅参考",
+        "statusClass": "closed",
+        "majors": [
+                "交通运输工程"
+        ],
+        "directions": [
+                "交通规划",
+                "智能交通",
+                "数据处理"
+        ],
+        "intro": "浙江省交通投资集团技术研究平台，开展交通领域科研和技术服务。",
+        "requirements": "2027届硕士、博士；招聘公告列有交通运输工程专业，具体职位请在网申系统核对。",
+        "content": "参与交通前沿技术研发、交通测试验证或相关科研工作，具体岗位职责以网申系统为准。",
+        "duration": "公告报名截止时间：2026年12月31日。",
+        "benefits": "公告列有五险一金、企业年金、补充医疗、带薪年假等；具体以录用通知为准。",
+        "note": "请在浙江交通集团官方投递系统核对交通运输工程专业与岗位的具体要求。<br>卡片所载本批报名期限已过，未见延期。原公告保留供参考。",
+        "source": "华中科技大学就业网发布的企业2027届招聘公告，链接复核日期 2026-09-24",
+        "actionLabel": "查看原公告",
+        "url": "https://dhr.cncico.com:18443/noticeDetail/263846644221600550"
+},
       {
         "addedDate": "2026-09-24",
         "company": "顺络集团",
@@ -21794,6 +21834,21 @@
 }
     ];
     const updateLogs = [
+      {
+        "date": "2027年1月2日",
+        "items": [
+                {
+                        "kind": "就业",
+                        "title": "深圳市永联科技股份有限公司",
+                        "detail": "新增：2027校招：测试工程师（J10189）。"
+                },
+                {
+                        "kind": "实习",
+                        "title": "上海波益科技设备有限公司",
+                        "detail": "新增：实习：物联网终端应用嵌入式。"
+                }
+        ]
+},
       {
         "date": "2027年1月1日",
         "items": [
